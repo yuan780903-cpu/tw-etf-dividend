@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.11.30.2">
+<meta name="app-version" content="v2026.11.30.3">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -1967,6 +1967,27 @@ button{-webkit-tap-highlight-color:transparent}
 .gxf-e h4{margin:0 0 2px;font-size:14px;display:flex;justify-content:space-between;gap:6px}.gxf-e h4 small{color:var(--sub);font-weight:600;white-space:nowrap}
 .gxf-e p{margin:2px 0 0}.gxf-e .no{color:var(--sub)}
 .gxf-tip{display:block;margin-top:3px;font-size:12.5px;color:var(--ink)}
+
+/* ===== ⚡ 今日盤勢總表:盤中走勢面板 ===== */
+#bdLive{grid-column:1/-1;margin-bottom:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:12px 14px}
+.blv-tabs{display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.blv-tabs button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:6px 14px;font-weight:800;font-size:13px;cursor:pointer}
+.blv-tabs button.on{background:var(--brand,#2F5BEA);border-color:var(--brand,#2F5BEA);color:#fff}
+.blv-tabs small{margin-left:auto;color:var(--sub);font-size:12px}
+.blv-g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.blv-cv svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.blv-tip{font-size:12.5px;color:var(--sub);min-height:18px;margin-top:2px}.blv-tip b{color:var(--ink)}
+.blv-q{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.blv-q div{border-radius:12px;padding:10px 8px;text-align:center;background:var(--soft)}
+.blv-q div.on{outline:2px solid var(--brand,#2F5BEA)}
+.blv-q small{display:block;font-size:12.5px;font-weight:800;color:var(--ink)}.blv-q b{display:block;font-size:21px;font-weight:900;font-variant-numeric:tabular-nums;margin:2px 0}.blv-q i{font-style:normal;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.blv-b{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.blv-b div{text-align:center;border:1px solid var(--line);border-radius:12px;padding:8px 4px}.blv-b small{display:block;font-size:12px;color:var(--sub);font-weight:700}.blv-b b{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}
+.blv-ad{margin-top:8px;height:10px;border-radius:99px;overflow:hidden;display:flex;background:var(--soft)}.blv-ad i{display:block;height:100%}
+.blv-adt{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin-top:3px}
+.blv-in{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.blv-in div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.blv-in small{display:block;font-size:12.5px;color:var(--sub);font-weight:700}.blv-in b{display:block;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}.blv-in i{font-style:normal;font-size:12px;color:var(--sub)}
+@media(max-width:860px){.blv-g{grid-template-columns:1fr}.blv-in{grid-template-columns:repeat(2,1fr)}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="巴菲遠">
@@ -1976,7 +1997,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.11.30.2</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.11.30.3</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2135,7 +2156,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.11.30.2</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.11.30.3</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -3081,7 +3102,7 @@ function renderMkt(){
   $("#mkt").innerHTML = `<div class="mk">
   <nav class="mk-nav" id="mkNav">${[["mk-brief", "🗞️ 摘要"], ["mk-board", "📋 總表"], ["mk-sum", "🧭 總結"], ["mk-news", "📰 快訊"], ["mk-heat", "🗺️ 熱力圖"], ["mk-key", "🔑 關鍵數字"], ["mk-mg", "🏦 法人・資券"], ["mk-fut", "🐻 外資空單"], ["mk-cpt", "🔥 族群"], ["mk-ptt", "💬 PTT"], ["mk-opt", "🧮 期權・ADR"], ["mk-fear", "😱 恐慌度"], ["mk-la", "📐 線型"], ["mk-fc", "🎯 區間"], ["mk-cards", "🚦 燈號"], ["mk-chart", "📈 疊圖"], ["mk-glob", "🌏 全球"], ["mk-gx", "🔎 各國區間"], ["mk-det", "📋 明細"], ["mk-ev", "🔬 回測"]].map(([id, n]) => `<button data-to="${id}">${n}</button>`).join("")}</nav>
   <div class="box" id="mk-brief"><div class="sk" style="height:150px"></div></div>
-  <div class="bd-wrap" id="mk-board"><div class="bd-hd"><h2>📋 今日盤勢總表</h2><span id="bdUpd"></span></div><div class="bd" id="bdTiles"><div class="sk" style="height:150px;grid-column:1/-1"></div></div>
+  <div class="bd-wrap" id="mk-board"><div class="bd-hd"><h2>📋 今日盤勢總表</h2><span id="bdUpd"></span></div><div id="bdLive"></div><div class="bd" id="bdTiles"><div class="sk" style="height:150px;grid-column:1/-1"></div></div>
     <details class="bd-say"><summary><b>白話</b>每張卡片怎麼看？</summary><p>「百分位」＝跟自己歷史比，例如第 90 百分位代表比過去 90% 的日子都高（偏熱／偏貴），第 10 百分位代表接近低檔。站上 200 日線比例＝股價在長期均線之上的股票占比，越低代表越多股票跌破長期趨勢、市場越悲觀。台指期夜盤＝下午 3 點到隔天清晨 5 點的期貨交易，可以提前反映美股與國際消息；正價差代表期貨比現貨高（偏樂觀），逆價差相反。點卡片可跳到下方詳細分析。</p></details></div>
 
   <div class="mk-hero" id="mk-sum">
@@ -5981,7 +6002,7 @@ async function boardUI(){
     OP && OP.adr && OP.adr.length ? (x => ({t: "🇺🇸 台積電 ADR 溢價", v: sgn(x[1], 1) + "%", col: x[1] >= 0 ? "#CF3A3A" : "#1A8F57", sub: `TSM ${fmt(x[2], 2)} 美元・${x[1] >= 15 ? "外資很看好" : x[1] >= 5 ? "正常偏多" : x[1] >= 0 ? "偏弱" : "折價：外資悲觀"}`, spark: OP.adr.map(r => r[1]), sc: "#C9A24E", go: "mk-opt"}))(OP.adr[OP.adr.length - 1]) : null,
     B.fear && B.fear.tw ? {t: "😱 台股恐慌度", v: `${B.fear.tw.v} 分`, col: fzc(B.fear.tw.v), bar: B.fear.tw.v, sub: `${B.fear.tw.lv}・前一日 ${B.fear.tw.prev ?? "—"}${B.fear.us ? `・美股 ${B.fear.us.v}` : ""}`, go: "mk-fear"} : null,
     {t: "📚 收錄標的", v: `<span class="bd-n">ETF ${typeof S != "undefined" && S ? S.length : "—"} 檔<br>個股 ${B.nStk ? fmt(B.nStk, 0) : "—"} 家</span>`, sub: ETFUPD ? `ETF ${ETFUPD.startsWith("即時") ? ETFUPD : "更新 " + ETFUPD}` : "", go: "mk-board"}].filter(Boolean);
-  $("#bdTiles").innerHTML = T.map(tile).join(""); $("#bdUpd").textContent = `資料更新 ${B.updated}`; bindTiles($("#bdTiles")); bdLiveTx();
+  $("#bdTiles").innerHTML = T.map(tile).join(""); $("#bdUpd").textContent = `資料更新 ${B.updated}`; bindTiles($("#bdTiles")); bdLiveTx(); blvInit(B);
 }
 async function etfBoard(){
   if (!$("#etfTiles") || typeof S == "undefined" || !S || !S.length) { setTimeout(etfBoard, 800); return; }
@@ -8409,6 +8430,70 @@ function gxFxMore(D){
     ${Y.length >= 2 ? `<div class="gx-tb-hd"><h3>📅 每年對照：台幣升貶 vs 台股漲跌</h3></div><div class="gx-tw" style="max-height:340px"><table class="gx-tb"><thead><tr><th>年份</th><th>年初→年底</th><th>台幣</th><th>台股</th><th>方向</th></tr></thead><tbody>
       ${Y.map(y => { const a = prev(y), b = yr[y][yr[y].length - 1], p = (a.c / b.c - 1) * 100, t = a.tx && b.tx ? (b.tx / a.tx - 1) * 100 : null;
         return `<tr><td><b>${y}</b></td><td class="num">${fmt(a.c, 3)} → ${fmt(b.c, 3)}</td><td class="num ${p >= 0 ? "pos" : "neg"}">${p >= 0 ? "升" : "貶"} ${Math.abs(p).toFixed(1)}%</td><td class="num ${t == null ? "" : pc(t)}">${t == null ? "—" : sgn(t, 1) + "%"}</td><td>${t == null ? "" : (p >= 0) == (t >= 0) ? "同向" : "反向"}</td></tr>`; }).join("")}</tbody></table></div>` : ""}`;
+}
+
+/* ================= ⚡ 今日盤勢總表:盤中走勢面板(Yahoo 即時,不另存資料;漲跌家數用每天收盤後的 board.json) ================= */
+var BLV = {tab: "px", B: null, T: null, q: null, t: 0};
+function blvInit(B){ BLV.B = B; if (!$("#bdLive")) return; blvPaint(); blvLoad(); clearInterval(BLV.t); BLV.t = setInterval(() => { if (!document.hidden && $("#bdLive") && $("#bdLive").offsetParent) blvLoad(); }, 30e3); }
+async function blvLoad(){
+  try {
+    const [c, q] = await Promise.all([yc("%5ETWII", "range=1d&interval=5m&includePrePost=false"),
+      fetch(PXY + encodeURIComponent("https://tw.stock.yahoo.com/_td-stock/api/resource/StockServices.stockList;fields=avgPrice;symbols=%5ETWII,WTX%26,%5ETWOII")).then(r => r.json()).catch(() => null)]);
+    const x = c.chart.result[0], m = x.meta, qt = x.indicators.quote[0], off = m.gmtoffset || 28800;
+    BLV.T = {prev: m.chartPreviousClose ?? m.previousClose, P: (x.timestamp || []).map((t, i) => ({t: new Date((t + off) * 1000).toISOString().slice(11, 16), c: qt.close[i], v: qt.volume ? qt.volume[i] : 0})).filter(p => p.c != null)};
+    const v = o => o && typeof o == "object" ? +o.raw : +o;
+    if (Array.isArray(q)) BLV.q = Object.fromEntries(q.map(z => [z.symbol, {px: v(z.price), ch: v(z.change), pc: parseFloat(z.changePercent), t: z.regularMarketTime}]));
+  } catch (e) {}
+  blvPaint();
+}
+function blvChart(){
+  const T = BLV.T; if (!T || T.P.length < 2) return `<p class="mknote">盤中走勢載入中（開盤後每 5 分鐘一點）…</p>`;
+  const sm = innerWidth < 700, W = sm ? 560 : 760, H = sm ? 250 : 230, VH = 46, P = {l: 6, r: sm ? 70 : 62, t: 10, b: 22};
+  const all = 271, pts = T.P, cs = pts.map(p => p.c).concat([T.prev]), lo = Math.min(...cs), hi = Math.max(...cs), pd = (hi - lo) * .08 || 10, y0 = lo - pd, y1 = hi + pd;
+  const mi = hm => (+hm.slice(0, 2) - 9) * 60 + +hm.slice(3, 5), X = hm => P.l + Math.max(0, Math.min(all, mi(hm))) / all * (W - P.l - P.r), Y = v => P.t + (1 - (v - y0) / (y1 - y0)) * (H - P.t - P.b);
+  let sv = 0, svp = 0; const avg = pts.map(p => { const w = p.v || 1; sv += w; svp += w * p.c; return svp / sv; });
+  const up = pts[pts.length - 1].c >= T.prev, col = up ? "#CF3A3A" : "#1A8F57", line = pts.map(p => `${X(p.t).toFixed(1)},${Y(p.c).toFixed(1)}`).join(" ");
+  const vm = Math.max(...pts.map(p => p.v || 0)), bw = (W - P.l - P.r) / 54 * .6;
+  const hiP = pts.reduce((a, b) => b.c > a.c ? b : a), loP = pts.reduce((a, b) => b.c < a.c ? b : a);
+  return `<svg viewBox="0 0 ${W} ${H + (vm ? VH : 0)}" id="blvSvg">
+    ${[hi, (hi + lo) / 2, lo].map(v => `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${W - P.r + 5}" y="${Y(v) + 4}" font-size="${sm ? 15 : 12}" fill="var(--sub)">${fmt(v, 0)}</text>`).join("")}
+    <line x1="${P.l}" x2="${W - P.r}" y1="${Y(T.prev)}" y2="${Y(T.prev)}" stroke="#C9A24E" stroke-dasharray="5 4"/><text x="${W - P.r + 5}" y="${Y(T.prev) + 4}" font-size="${sm ? 15 : 12}" fill="#B08A2E" font-weight="800">${fmt(T.prev, 0)}</text>
+    ${["09:00", "10:00", "11:00", "12:00", "13:00"].map(h => `<text x="${X(h)}" y="${H - 5}" font-size="${sm ? 15 : 12}" fill="var(--sub)" text-anchor="${h == "09:00" ? "start" : "middle"}">${h.slice(0, 2)}</text>`).join("")}
+    <polygon points="${X(pts[0].t)},${Y(T.prev)} ${line} ${X(pts[pts.length - 1].t)},${Y(T.prev)}" fill="${col}" opacity=".12"/>
+    <polyline points="${pts.map((p, i) => `${X(p.t).toFixed(1)},${Y(avg[i]).toFixed(1)}`).join(" ")}" fill="none" stroke="#94A3B8" stroke-width="1.6"/>
+    <polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>
+    <text x="${X(hiP.t)}" y="${Y(hiP.c) - 5}" font-size="${sm ? 14 : 11.5}" fill="#CF3A3A" text-anchor="middle">${fmt(hiP.c, 0)}</text><text x="${X(loP.t)}" y="${Y(loP.c) + 14}" font-size="${sm ? 14 : 11.5}" fill="#1A8F57" text-anchor="middle">${fmt(loP.c, 0)}</text>
+    ${vm ? pts.map(p => `<rect x="${(X(p.t) - bw / 2).toFixed(1)}" width="${bw.toFixed(1)}" y="${(H + VH - (p.v || 0) / vm * (VH - 4)).toFixed(1)}" height="${((p.v || 0) / vm * (VH - 4)).toFixed(1)}" fill="#3B82F6" opacity=".55"/>`).join("") : ""}
+    <line id="blvL" y1="${P.t}" y2="${H - P.b}" stroke="var(--ink)" opacity=".4" style="display:none"/>
+    <rect x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}" fill="transparent" id="blvHit"/></svg>`;
+}
+function blvPaint(){
+  const host = $("#bdLive"), B = BLV.B; if (!host || !B) return;
+  const q = BLV.q || {}, L = typeof LIVETX != "undefined" && LIVETX ? LIVETX : null, t = B.taiex, o = B.otc, br = B.breadth || {};
+  const card = (nm, px, ch, pc, d = 2, k = "") => `<div class="${k}"><small>${nm}</small><b style="color:${UPC(ch)}">${px == null || isNaN(px) ? "—" : fmt(px, d)}</b><i style="color:${UPC(ch)}">${ch == null || isNaN(ch) ? "" : `${ch >= 0 ? "+" : ""}${fmt(ch, d)}（${pc >= 0 ? "+" : ""}${fmt(pc, 2)}%）`}</i></div>`;
+  const tw = q["^TWII"] || (L ? {px: L.px, ch: L.px - L.y, pc: (L.px / L.y - 1) * 100} : {px: t.v, ch: t.chg, pc: t.pct}), tf = q["WTX&"], ot = q["^TWOII"] || (o ? {px: o.v, ch: o.chg, pc: o.pct} : {});
+  const lt = q["^TWII"] && q["^TWII"].t ? new Date(q["^TWII"].t).toLocaleTimeString("zh-TW", {timeZone: "Asia/Taipei", hour12: false, hour: "2-digit", minute: "2-digit"}) : "";
+  const adv = br.adv || 0, dec = br.dec || 0, tot = adv + dec || 1, bd = br.d ? `${+br.d.slice(5, 7)}/${+br.d.slice(8, 10)} 收盤` : "";
+  const I = typeof INSTD != "undefined" && INSTD ? INSTD : null;
+  host.innerHTML = `<div class="blv-tabs"><button data-t="px" class="${BLV.tab == "px" ? "on" : ""}">📈 盤中走勢・市場漲跌</button><button data-t="in" class="${BLV.tab == "in" ? "on" : ""}">🏦 法人資料</button><small>${lt ? `即時 ${lt}・盤中每 30 秒更新` : "資料來源 Yahoo 股市"}</small></div>
+    ${BLV.tab == "px" ? `<div class="blv-g"><div><div class="blv-cv" id="blvCv">${blvChart()}</div><div class="blv-tip" id="blvTip">金色虛線＝昨收・灰線＝盤中平均${BLV.T && BLV.T.P.some(p => p.v) ? "（依成交量加權）・藍柱＝每 5 分鐘成交量" : ""}・滑過看每 5 分鐘指數</div></div>
+      <div><div class="blv-q">${card("加權指", tw.px, tw.ch, tw.pc, 2, "on")}${card("台指近全", tf && tf.px, tf && tf.ch, tf && tf.pc, 0)}${card("櫃買指", ot.px, ot.ch, ot.pc, 2)}</div>
+        <div class="blv-b"><div><small>跌停</small><b style="color:#1A8F57">${br.ld ?? "—"}</b></div><div><small>創月新低</small><b style="color:#1A8F57">${br.ml ?? "—"}</b></div><div><small>創月新高</small><b style="color:#CF3A3A">${br.mh ?? "—"}</b></div><div><small>漲停</small><b style="color:#CF3A3A">${br.lu ?? "—"}</b></div></div>
+        <div class="blv-ad"><i style="width:${adv / tot * 100}%;background:#CF3A3A"></i><i style="width:${dec / tot * 100}%;background:#1A8F57"></i></div>
+        <div class="blv-adt"><span>上漲 <b style="color:#CF3A3A">${adv}</b> 家</span><span>${bd}・上市櫃</span><span>下跌 <b style="color:#1A8F57">${dec}</b> 家</span></div>
+        <p class="mknote" style="margin:8px 0 0">創月新高／新低＝收盤高於（低於）前 20 個交易日的最高（最低）收盤。漲跌家數每天收盤後更新。</p></div></div>`
+    : I ? (() => { const w = I.twse, c = v => `<b style="color:${UPC(v)}">${v >= 0 ? "+" : ""}${fmt(v, 1)}</b>`, F = typeof FUTD != "undefined" && FUTD ? FUTD : null;
+      return `<div class="blv-in"><div><small>外資</small>${c(w.fi)}<i>近 5 日 ${w.fi5 >= 0 ? "+" : ""}${fmt(w.fi5, 0)} 億</i></div><div><small>投信</small>${c(w.it)}<i>近 5 日 ${w.it5 >= 0 ? "+" : ""}${fmt(w.it5, 0)} 億</i></div><div><small>自營商</small>${c(w.dl)}<i>近 5 日 ${w.dl5 >= 0 ? "+" : ""}${fmt(w.dl5, 0)} 億</i></div><div><small>三大法人合計</small>${c(w.tot)}<i>連續 ${Math.abs(w.totS)} 天${w.totS >= 0 ? "買超" : "賣超"}</i></div></div>
+        <p class="mknote" style="margin:8px 0 0">單位：億元・上市・${w.d.slice(4, 6)}/${w.d.slice(6)}${F && F.now ? `・外資台指期淨${F.now.fi < 0 ? "空" : "多"}單 ${fmt(Math.abs(F.now.fi), 0)} 口` : ""}。<a href="#" onclick="document.getElementById('mk-mg').scrollIntoView({behavior:'smooth'});return false">看完整法人・資券 →</a></p>`; })()
+    : `<p class="mknote">法人資料載入中…</p>`}`;
+  host.querySelectorAll(".blv-tabs button").forEach(b => b.onclick = async () => { BLV.tab = b.dataset.t; if (BLV.tab == "in" && (typeof INSTD == "undefined" || !INSTD)) { window.INSTD = await getJ("inst"); window.FUTD = await getJ("futures"); } blvPaint(); });
+  const svg = $("#blvSvg"), T = BLV.T;
+  if (svg && T) { const hit = $("#blvHit"), W = svg.viewBox.baseVal.width, pts = T.P;
+    const show = e => { const r = svg.getBoundingClientRect(), x = ((e.touches ? e.touches[0].clientX : e.clientX) - r.left) / r.width * W, pl = svg.querySelectorAll("polyline")[1].points;
+      let k = 0, best = 1e9; for (let i = 0; i < pl.length; i++) { const d = Math.abs(pl[i].x - x); if (d < best) { best = d; k = i; } }
+      const p = pts[k], ch = p.c - T.prev; $("#blvL").setAttribute("x1", pl[k].x); $("#blvL").setAttribute("x2", pl[k].x); $("#blvL").style.display = "";
+      $("#blvTip").innerHTML = `<b>${p.t}</b>　加權 <b style="color:${UPC(ch)}">${fmt(p.c, 2)}</b>（${ch >= 0 ? "+" : ""}${fmt(ch, 2)}，${ch >= 0 ? "+" : ""}${fmt(ch / T.prev * 100, 2)}%）`; };
+    hit.addEventListener("mousemove", show); hit.addEventListener("touchmove", show, {passive: true}); }
 }
 </script>
 </body>

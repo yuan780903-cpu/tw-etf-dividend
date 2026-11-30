@@ -38,7 +38,7 @@ def main():
     br = L("breadth.json")
     if br:
         rows = [dict(zip(br["cols"], r)) for r in br["rows"]]; x = rows[-1]
-        B["breadth"] = dict(adv=x["adv"], dec=x["dec"], lu=x["lu"], ld=x["ld"], d=x["d"])
+        B["breadth"] = dict(adv=x["adv"], dec=x["dec"], lu=x["lu"], ld=x["ld"], d=x["d"], mh=x.get("mhN"), ml=x.get("mlN"))   # mh/ml=創月新高/新低家數
         a2 = [r["a200"] for r in rows]
         B["a200"] = dict(v=x["a200"], pct=pct(a2, x["a200"]), spark=a2[-60:], years=round(len(rows) / 250))
     try:
