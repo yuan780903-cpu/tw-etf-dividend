@@ -31,7 +31,7 @@ async function vapid(env, aud){
 }
 async function push(env, sub){
   const aud = new URL(sub.endpoint).origin, t = await vapid(env, aud);
-  const r = await fetch(sub.endpoint, {method: "POST", headers: {Authorization: `vapid t=${t}, k=${env.VAPID_PUBLIC}`, TTL: "600", Urgency: "high", "Content-Length": "0"}});
+  const r = await fetch(sub.endpoint, {method: "POST", headers: {Authorization: `vapid t=${t}, k=${env.VAPID_PUBLIC}`, TTL: "21600", Urgency: "high", "Content-Length": "0"}});
   if (r.status == 404 || r.status == 410) { await env.DB.prepare("DELETE FROM subs WHERE id=?").bind(sub.id).run(); return "gone"; }
   if (!r.ok) await env.DB.prepare("UPDATE subs SET fails=fails+1 WHERE id=?").bind(sub.id).run();
   return r.status;
@@ -627,7 +627,8 @@ export default {
       }
       if (p == "/pending") {                       // Service Worker 收到推播後來拿警示文字
         const s = await env.DB.prepare("SELECT id FROM subs WHERE endpoint=?").bind(u.searchParams.get("ep") || "").first(); if (!s) return J(req, {items: []});
-        const R = (await env.DB.prepare("SELECT id,ts,code,title,body,bad FROM alerts WHERE sub=? AND sent=0 AND ts>? ORDER BY ts DESC LIMIT 6").bind(s.id, Date.now() - 30 * 60e3).all()).results || [];
+        const R = (await env.DB.prepare("SELECT id,ts,code,title,body,bad FROM alerts WHERE sub=? AND sent=0 AND ts>? ORDER BY ts DESC LIMIT 6").bind(s.id, Date.now() - 6 * 3600e3).all()).results || [];   // 手機睡著晚收到也拿得到(最多 6 小時)
+        R.forEach(r => { if (Date.now() - r.ts > 20 * 60e3) r.title = `（${new Date(r.ts + 8 * 3600e3).toISOString().slice(11, 16)}）${r.title}`; });     // 晚到的標上原本時間
         if (R.length) await env.DB.prepare(`UPDATE alerts SET sent=1 WHERE sub=? AND id IN (${R.map(() => "?").join(",")})`).bind(s.id, ...R.map(r => r.id)).run();
         return J(req, {items: R});
       }

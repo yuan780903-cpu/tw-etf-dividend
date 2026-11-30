@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.11.30.8">
+<meta name="app-version" content="v2026.11.30.9">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -2047,7 +2047,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.11.30.8</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.11.30.9</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2206,7 +2206,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.11.30.8</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.11.30.9</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -5116,7 +5116,16 @@ async function admCfg(){
       <label>一日原價（選填，顯示刪除線）<input id="acOd" type="number" value="${(r.orig || {}).day || ""}"></label><label>月費原價（選填）<input id="acOm" type="number" value="${(r.orig || {}).month || ""}"></label>
       <label>聯絡人名稱<input id="acName" value="${esc(c.name)}"></label><label>LINE ID 或 LINE 連結<input id="acLine" value="${esc(c.line)}" placeholder="例如 @abc123 或 https://line.me/..."></label>
       <label>電話（選填）<input id="acTel" value="${esc(c.phone)}"></label><label class="w">付款說明<input id="acNote" value="${esc(c.note)}"></label>
-      <button id="acGo">💾 儲存</button></div><p class="mknote">儲存後，網站上的方案價格與聯絡方式會立即更新。</p>`;
+      <button id="acGo">💾 儲存</button></div><p class="mknote">儲存後，網站上的方案價格與聯絡方式會立即更新。</p>
+    <h3 class="mm-h3" style="margin-top:18px">🌐 重大事件（手動補充到經濟行事曆）</h3>
+    <div class="ad-f"><label>日期<input id="mjD" type="date"></label><label>重要度<select id="mjI"><option>高</option><option>中</option></select></label>
+      <label class="w">事件名稱<input id="mjN" placeholder="例如：黃仁勳出席參議院聽證會"></label><label class="w">對股市的影響（選填）<input id="mjW" placeholder="例如：聚焦出口管制，AI 供應鏈可能大幅波動"></label>
+      <label class="w">新聞連結（選填）<input id="mjU" placeholder="https://..."></label><button id="mjGo">＋ 新增事件</button></div>
+    <div id="mjL"></div>`;
+  const MJ = (r.majev && r.majev.list) || [], mjSave = async L => { const x = await admApi("cfg/set", {majev: {list: L}}); toast(x.ok ? "✅ 已更新重大事件" : "❌ " + x.reason, 1500); MCFG = null; if (x.ok) admCfg(); };
+  $("#mjL").innerHTML = MJ.length ? `<div class="gx-tw"><table class="gx-tb"><thead><tr><th>日期</th><th>重要度</th><th>事件</th><th></th></tr></thead><tbody>${MJ.slice().sort((a, b) => a.d < b.d ? -1 : 1).map(e => `<tr><td>${e.d}</td><td>${e.imp}</td><td>${esc(e.n)}${e.why ? `<small style="display:block;color:var(--sub)">${esc(e.why)}</small>` : ""}</td><td><button class="lgo" data-del="${esc(e.d + "|" + e.n)}">刪除</button></td></tr>`).join("")}</tbody></table></div>` : `<p class="mknote">還沒有手動新增的事件。新聞自動抓到的事件不用在這裡加。</p>`;
+  $("#mjGo").onclick = () => { const e = {d: $("#mjD").value, imp: $("#mjI").value, n: $("#mjN").value.trim(), why: $("#mjW").value.trim(), u: $("#mjU").value.trim()}; if (!e.d || !e.n) { toast("請填日期和事件名稱", 1500); return; } mjSave(MJ.concat(e)); };
+  $("#mjL").querySelectorAll("[data-del]").forEach(b => b.onclick = () => mjSave(MJ.filter(e => e.d + "|" + e.n != b.dataset.del)));
   $("#acGo").onclick = async () => {
     const r2 = await admApi("cfg/set", {prices: {day: +$("#acDay").value, month: +$("#acMon").value}, orig: {day: +$("#acOd").value || 0, month: +$("#acOm").value || 0}, contact: {name: $("#acName").value.trim(), line: $("#acLine").value.trim(), phone: $("#acTel").value.trim(), note: $("#acNote").value.trim()}});
     toast(r2.ok ? "✅ 已儲存" : "❌ " + r2.reason, 1500); MCFG = null;
@@ -6948,6 +6957,9 @@ let SMART = null, FILL = null, PTT = null; getJ("smart").then(j => SMART = j); g
 let CALF = "all";
 async function calUI(){
   const host = $("#calBody"); if (!host) return; const C = await getJ("calendar");
+  try { await memCfg(); const td0 = new Date().toLocaleDateString("sv", {timeZone: "Asia/Taipei"});              // 站長手動補充的重大事件
+    if (C && C.ev && !C.mjDone) { C.mjDone = 1; ((MCFG && MCFG.majev) || []).filter(e => e.d >= td0).forEach(e => C.ev.push({d: e.d, t: "", c: "GL", n: "🌐 " + e.n, imp: e.imp || "高", why: e.why || "", u: e.u || "", key: "MAJ", src: "站長補充", man: 1}));
+      C.ev.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0); } } catch (e) {}
   if (!C || !C.ev) { host.innerHTML = `<p class="mknote">行事曆資料尚未產生（每天自動更新）。</p>`; return; }
   const td = new Date().toLocaleDateString("sv", {timeZone: "Asia/Taipei"}), W = "日一二三四五六", IC = {極高: "#CF3A3A", 高: "#EA580C", 中高: "#B7791F", 中: "#2F7FE0", 中低: "#94A3B8"};
   const paint = () => {
@@ -6955,7 +6967,7 @@ async function calUI(){
     L.forEach(e => (g[e.d] = g[e.d] || []).push(e));
     host.querySelector(".cal-l").innerHTML = Object.entries(g).map(([d, es]) => { const dd = new Date(d + "T00:00:00"), dn = (dd - new Date(td + "T00:00:00")) / 864e5;
       return `<div class="cal-d ${d == td ? "today" : d < td ? "past" : ""}"><div class="cal-h"><b>${+d.slice(5, 7)}/${+d.slice(8)}（${W[dd.getDay()]}）</b>${d == td ? "<em>今天</em>" : dn == 1 ? "<em>明天</em>" : dn > 1 && dn <= 7 ? `<i>${dn} 天後</i>` : ""}</div>
-        ${es.map(e => `<div class="cal-e ${/HOL|HALF|TWCLOSE|TWOPEN/.test(e.key || "") ? "hol" : ""}"><span class="cal-t">${e.t || "—"}</span><span class="cal-i" style="--c:${IC[e.imp] || "#64748B"}">${e.imp}</span><div><b>${esc(e.n)}</b>${e.approx ? `<small class="cal-ap">約</small>` : ""}${e.prev ? `<small class="cal-p">${esc(e.prev)}</small>` : ""}<p>${esc(e.why || "")}${e.u ? ` <a href="${esc(e.u)}" target="_blank" rel="noopener">看新聞 ↗</a>` : ""}${e.key == "MAJ" ? `<small style="display:block;color:var(--sub)">由新聞自動整理，日期以官方公告為準</small>` : ""}</p>${e.dir && e.key != "MAJ" ? `<p class="cal-eff"><span class="cal-dir" style="--c:${({偏多: "#CF3A3A", 偏空: "#1A8F57", 偏空風險: "#1A8F57", 波動大: "#B45309", 量縮: "#64748B", 看數據: "#2F5BEA", 中性: "#64748B"})[e.dir] || "#64748B"}">🔮 ${e.dir}</span>${esc(e.eff || "")}</p>` : ""}</div></div>`).join("")}</div>`; }).join("") || `<p class="mknote">這個篩選沒有事件</p>`;
+        ${es.map(e => `<div class="cal-e ${/HOL|HALF|TWCLOSE|TWOPEN/.test(e.key || "") ? "hol" : ""}"><span class="cal-t">${e.t || "—"}</span><span class="cal-i" style="--c:${IC[e.imp] || "#64748B"}">${e.imp}</span><div><b>${esc(e.n)}</b>${e.approx ? `<small class="cal-ap">約</small>` : ""}${e.prev ? `<small class="cal-p">${esc(e.prev)}</small>` : ""}<p>${esc(e.why || "")}${e.u ? ` <a href="${esc(e.u)}" target="_blank" rel="noopener">看新聞 ↗</a>` : ""}${e.key == "MAJ" ? `<small style="display:block;color:var(--sub)">${e.man ? "站長補充" : "由新聞自動整理，日期以官方公告為準"}</small>` : ""}</p>${e.dir && e.key != "MAJ" ? `<p class="cal-eff"><span class="cal-dir" style="--c:${({偏多: "#CF3A3A", 偏空: "#1A8F57", 偏空風險: "#1A8F57", 波動大: "#B45309", 量縮: "#64748B", 看數據: "#2F5BEA", 中性: "#64748B"})[e.dir] || "#64748B"}">🔮 ${e.dir}</span>${esc(e.eff || "")}</p>` : ""}</div></div>`).join("")}</div>`; }).join("") || `<p class="mknote">這個篩選沒有事件</p>`;
   };
   host.innerHTML = `<div class="cal-f">${[["all", "全部"], ["imp", "⭐ 只看重要"], ["MAJ", "🌐 重大事件"], ["US", "🇺🇸 美國"], ["TW", "🇹🇼 台灣"], ["past", "⏪ 過去 7 天"]].map(([k, n]) => `<button data-f="${k}" class="${CALF == k ? "on" : ""}">${n}</button>`).join("")}</div><div class="cal-l"></div><p class="mknote">${esc(C.note || "")} 更新 ${C.updated}</p>`;
   host.querySelector(".cal-f").onclick = e => { const b = e.target.closest("button"); if (!b) return; CALF = b.dataset.f; host.querySelectorAll(".cal-f button").forEach(x => x.classList.toggle("on", x == b)); paint(); };

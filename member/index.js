@@ -35,7 +35,7 @@ export default {
     const body = req.method == "POST" ? await req.json().catch(() => ({})) : {};
     try {
       /* ---------- 公開 ---------- */
-      if (p == "/cfg") { const c = await getCfg(env); return J(req, {ok: true, prices: c.prices, orig: c.orig, contact: c.contact}); }
+      if (p == "/cfg") { const c = await getCfg(env); return J(req, {ok: true, prices: c.prices, orig: c.orig, contact: c.contact, majev: (c.majev && c.majev.list) || []}); }
 
       if (p == "/redeem" && req.method == "POST") {          // 同一個輸入框:通關碼→開通;折扣碼→回傳折抵
         const code = norm(body.code), dev = String(body.dev || "").slice(0, 64);
@@ -124,7 +124,8 @@ export default {
         if (A == "ping") return J(req, {ok: true});
         if (A == "cfg") return J(req, {ok: true, ...(await getCfg(env))});
         if (A == "cfg/set") {                                 // {prices:{day,month}, orig:{...}, contact:{...}}
-          for (const k of ["prices", "orig", "contact"]) if (body[k]) await env.DB.prepare("INSERT INTO settings (k, v) VALUES (?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(k, JSON.stringify(body[k])).run();
+          if (body.majev && Array.isArray(body.majev.list)) body.majev = {list: body.majev.list.slice(0, 60).map(e => ({d: String(e.d || "").slice(0, 10), n: String(e.n || "").slice(0, 120), imp: e.imp == "高" ? "高" : "中", why: String(e.why || "").slice(0, 300), u: /^https?:\/\//.test(e.u || "") ? String(e.u).slice(0, 300) : ""})).filter(e => /^\d{4}-\d\d-\d\d$/.test(e.d) && e.n)};   // 站長手動新增的重大事件
+          for (const k of ["prices", "orig", "contact", "majev"]) if (body[k]) await env.DB.prepare("INSERT INTO settings (k, v) VALUES (?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(k, JSON.stringify(body[k])).run();
           return J(req, {ok: true});
         }
         if (A == "disc/create") {                             // {code?, amount, reuse, exp?, note?}
