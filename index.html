@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.11.30.9">
+<meta name="app-version" content="v2026.12.01.1">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -1657,7 +1657,6 @@ button{-webkit-tap-highlight-color:transparent}
 .ev-y{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ev-y span{background:var(--hover);border-radius:10px;padding:6px 10px;font-size:13px;font-weight:700}
 /* ===== 💸 ETF 即時折溢價總表 ===== */
 .box.pz{margin-bottom:18px}
-#pg-etf > .cats, #pg-etf > .main{display:none}
 .pz-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pz-hd h2.sec{margin:0 0 6px}
 .pz-hd h2.sec{display:block}.pz-upd{font-size:12px;color:var(--sub);font-weight:600;margin:-2px 0 6px}
 .pz-rf{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;padding:6px 12px;font-weight:800;font-size:13px;cursor:pointer}.pz-rf:disabled{opacity:.5}
@@ -2047,7 +2046,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.11.30.9</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.01.1</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2125,37 +2124,6 @@ button{-webkit-tap-highlight-color:transparent}
     <button class="o2-more" id="o2More" type="button" style="display:none"></button>
     <p class="o2-note">💡 <b>近一年殖利率</b>＝過去 12 個月所有配息加起來 ÷ 現在股價（整年合計，不是單次）。<b>折溢價、資金進出</b>是證交所即時資料（盤中每 2 分鐘更新）。<b>除息月</b>：金色圓點＝會除息的月份，藍框＝本月。<b>估價位階</b> 0～100，越低越便宜。點任一列看詳細。</p>
   </section>
-  <div class="cats" id="cats"><div class="sk sk-cat"></div><div class="sk sk-cat"></div><div class="sk sk-cat"></div><div class="sk sk-cat"></div><div class="sk sk-cat"></div><div class="sk sk-cat"></div><div class="sk sk-cat"></div><div class="sk sk-cat"></div><div class="sk sk-cat"></div><div class="sk sk-cat"></div><div class="sk sk-cat"></div><div class="sk sk-cat"></div></div>
-
-  <div class="main">
-    <section>
-      <div class="bar">
-        <input id="q" placeholder="🔍 搜尋代號或名稱，例如 00878、高股息、半導體">
-        <select id="sort">
-          <option value="aum">規模大→小</option>
-          <option value="ttmYield">近一年殖利率高→低</option>
-          <option value="annYield">年化殖利率高→低</option>
-          <option value="ret1y">近一年漲幅高→低</option>
-          <option value="ta">技術面分數高→低</option>
-          <option value="val">估價位階低→高（便宜優先）</option>
-          <option value="id">代號</option>
-        </select>
-      </div>
-      <div class="bar">
-        <div class="flt"><b class="fl">配息</b><div class="chips" id="freqChips"></div>
-        <b class="fl" style="margin-left:8px">市場</b><div class="chips" id="regChips"></div>
-        <b class="fl" style="margin-left:8px">估價</b><div class="chips" id="valChips"></div></div>
-      </div>
-      <div class="bar exbar">
-        <div class="flt"><b class="fl">除息月</b><div class="chips" id="exChips"></div></div>
-        <span class="count" id="count"></span>
-        <div class="vt" id="vt"><button data-v="card">▦ 卡片</button><button data-v="list">☰ 清單</button></div>
-      </div>
-      <p class="ynote">💡 「近一年殖利率」＝過去 12 個月<b>所有配息加起來</b> ÷ 現在股價，是<b>整年合計</b>，不是單次配息。例如季配息就是最近 4 次配息的總和；想看單次配多少，點進 ETF 的「配息」分頁。</p>
-      <div class="grid" id="grid"><div class="sk-card"><div class="sk" style="height:74px;border-radius:0"></div><div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px"><div class="sk" style="height:30px;width:55%"></div><div class="sk" style="height:42px"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div></div><div class="sk" style="height:40px"></div></div></div><div class="sk-card"><div class="sk" style="height:74px;border-radius:0"></div><div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px"><div class="sk" style="height:30px;width:55%"></div><div class="sk" style="height:42px"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div></div><div class="sk" style="height:40px"></div></div></div><div class="sk-card"><div class="sk" style="height:74px;border-radius:0"></div><div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px"><div class="sk" style="height:30px;width:55%"></div><div class="sk" style="height:42px"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div></div><div class="sk" style="height:40px"></div></div></div><div class="sk-card"><div class="sk" style="height:74px;border-radius:0"></div><div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px"><div class="sk" style="height:30px;width:55%"></div><div class="sk" style="height:42px"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div></div><div class="sk" style="height:40px"></div></div></div><div class="sk-card"><div class="sk" style="height:74px;border-radius:0"></div><div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px"><div class="sk" style="height:30px;width:55%"></div><div class="sk" style="height:42px"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div></div><div class="sk" style="height:40px"></div></div></div><div class="sk-card"><div class="sk" style="height:74px;border-radius:0"></div><div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px"><div class="sk" style="height:30px;width:55%"></div><div class="sk" style="height:42px"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div></div><div class="sk" style="height:40px"></div></div></div></div>
-    </section>
-    <aside id="side"></aside>
-  </div>
   <details class="o2-old"><summary>🧾 ETN 與原版折溢價總表</summary>
   <div class="box pz" id="pzBox">
     <div class="pz-hd"><h2 class="sec"><span class="pz-tt">💸 ETF 即時折溢價總表</span></h2><button class="pz-rf" id="pzRf" type="button">⟳ 更新</button></div><div class="pz-upd" id="pzUpd"></div>
@@ -2206,7 +2174,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.11.30.9</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.01.1</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -2264,42 +2232,13 @@ function save(){ try{ localStorage.setItem("etf_pf", JSON.stringify(PF)) }catch(
 fetch("data/summary.json?" + Date.now()).then(r => r.json()).then(d => {
   S = d.etfs; TX = d.taiex; STAMP = d.updated;
   ETFUPD = d.updated; if ($("#bdTiles")) setTimeout(boardUI, 0);
-  buildCats(); buildChips(); render(); renderPF(); renderPlan(); o2Init();
+  renderPF(); renderPlan(); o2Init();
   fetch("data/upcoming.json?" + Date.now()).then(r => r.ok ? r.json() : []).then(u => {
-    (u || []).forEach(x => { if (!UP[x.id] || x.ex < UP[x.id].ex) UP[x.id] = x; }); buildChips(); render(); o2Paint();
+    (u || []).forEach(x => { if (!UP[x.id] || x.ex < UP[x.id].ex) UP[x.id] = x; }); o2Paint();
   }).catch(() => {});
 });
 
-function buildCats(){
-  const by = {};
-  S.forEach(e => (by[e.category] = by[e.category] || []).push(e));
-  const all = Object.keys(CAT).filter(c => by[c]);
-  $("#cats").innerHTML = [`<div class="cat ${curCat=="全部"?"on":""}" data-c="全部" style="background:linear-gradient(135deg,#0E1726,#26355E)">
-      <span class="ic">🗂️</span><div><h3>全部 ETF</h3><small><b class="num">${S.length}</b> 檔・<b class="num">${S.filter(e=>e.perYear).length}</b> 檔有配息</small></div></div>`]
-    .concat(all.map(c => {
-      const l = by[c], pay = l.filter(e => e.ttmYield > 0);
-      const avg = pay.length ? pay.reduce((a,e)=>a+e.ttmYield,0)/pay.length : 0;
-      return `<div class="cat ${curCat==c?"on":""}" data-c="${c}" style="background:${grad(c)}">
-        <span class="ic">${CAT[c].ic}</span><div><h3>${c}</h3><small><b class="num">${l.length}</b> 檔${avg ? `・殖利率 <b class="num">${avg.toFixed(1)}%</b>` : ""}</small></div></div>`;
-    })).join("");
-  document.querySelectorAll(".cat").forEach(el => el.onclick = () => { curCat = el.dataset.c; buildCats(); render(); });
-}
 
-function buildChips(){
-  const mk = (id, list, get, set) => {
-    $(id).innerHTML = list.map(x => `<span class="chip ${get()==x?"on":""}">${x}</span>`).join("");
-    $(id).querySelectorAll(".chip").forEach(el => el.onclick = () => { set(el.textContent); buildChips(); render(); });
-  };
-  mk("#freqChips", ["全部","月配","季配","半年配","年配","不配息"], () => curFreq, v => curFreq = v);
-  mk("#regChips", ["全部","台股","海外"], () => curReg, v => curReg = v);
-  mk("#valChips", ["全部","便宜","合理","偏貴","昂貴"], () => curVal, v => { curVal = v; if (v != "全部") evLoad().then(() => render()); });
-  const nSoon = S ? S.filter(e => { const n = nextEx(e); return n && dayDiff(n.ex) <= 30; }).length : 0;
-  const ex = [["全部","全部"], ["soon", `💧 即將除息${nSoon ? " " + nSoon : ""}`],
-    ...[...Array(12)].map((_, i) => { const m = (THIS_M - 1 + i) % 12 + 1; return [String(m), m + "月" + (i == 0 ? "・本月" : i == 1 ? "・下月" : "")]; })];
-  $("#exChips").innerHTML = ex.map(([v, t]) => `<span class="chip ${curEx==v?"on":""} ${v=="soon"?"soon":""}" data-v="${v}">${t}</span>`).join("");
-  $("#exChips").querySelectorAll(".chip").forEach(el => el.onclick = () => { curEx = el.dataset.v; buildChips(); render(); });
-}
-$("#q").oninput = render; $("#sort").onchange = () => { if ($("#sort").value == "val") evLoad().then(() => render()); else render(); };
 
 function spark(m, color){
   if (!m || m.length < 2) return "";
@@ -2317,81 +2256,11 @@ function exBadge(e, short){            // 已公告的下次除息日
   return short ? `<span class="exs">💧${md} 除息</span>` : `<div class="exb">💧 <b>${md}</b> 除息（${when}）${n.cash ? `・每股 <b>${n.cash}</b> 元` : "・金額待公告"}</div>`;
 }
 
-let VIEW = (() => { try { return localStorage.getItem("etf_view") } catch(e) {} })() || (matchMedia("(max-width:700px)").matches ? "list" : "card");
-let L = [], shown = 0, moreObs = null;
-const PAGE = () => VIEW == "list" ? 50 : 24;
-function cardHTML(e){
-  const c = col(e.category), up = e.chg >= 0;
-  return `<div class="card" data-id="${e.id}">
-      <div class="hd" style="background:${grad(e.category)}">
-        <div class="code">${e.id} · ${e.category} · ${e.region}</div>
-        <div class="nm">${e.name}</div>
-        <span class="freq" style="color:${c}">${e.freq}</span>
-      </div>
-      <div class="bd">
-        <div class="pr"><b class="num">${fmt(e.price,2)}</b><span class="num" style="color:${up?"var(--up)":"var(--down)"}">${up?"▲":"▼"} ${fmt(Math.abs(e.chg),2)} (${fmt(e.chgPct,2)}%)</span></div>${navBadge(e)}${evBadge(e)}
-        ${spark(e.monthly, c)}
-        ${taBadge(e)}
-        <div class="kpis">
-          <div class="kpi"><small>近一年殖利率</small><b class="num">${e.ttmYield?e.ttmYield+"%":"—"}</b></div>
-          <div class="kpi"><small>規模</small><b class="num">${yi(e.aum)}</b></div>
-          <div class="kpi"><small>近一年漲跌</small><b class="num" style="color:${e.ret1y>=0?"var(--up)":"var(--down)"}">${fmt(e.ret1y,1)}%</b></div>
-        </div>
-        ${exBadge(e)}
-        ${e.perYear ? `<div class="mrows"><div class="mrow"><span>除息</span>${monthsRow(e.exMonths || [], c, "ex")}</div><div class="mrow"><span>入帳</span>${monthsRow(e.payMonths, c)}</div></div>` : ""}
-        ${e.annYield > 15 ? `<div class="warn">⚠️ 年化 ${e.annYield}% 偏高，配息可能含本金</div>` : ""}
-        <button class="add" style="background:${grad(e.category)}" data-add="${e.id}">＋ 加入我的試算</button>
-      </div></div>`;
-}
-function rowHTML(e){
-  const c = col(e.category), up = e.chg >= 0, sc = (e.ta || {}).score;
-  const tc = sc == null ? "#8a93a8" : sc >= 70 ? "#13a05f" : sc >= 50 ? "#d4a000" : sc >= 35 ? "#f07b14" : "#e5383b";
-  return `<div class="lr" data-id="${e.id}">
-      <span class="cb" style="background:${grad(e.category)}"></span>
-      <div class="nm"><b><span class="lr-id">${e.id}</span> ${e.name}</b><small>${exBadge(e, 1)}${(e.exMonths||[]).length && e.perYear ? `除息 ${e.exMonths.join("・")} 月・` : ""}${e.freq}・規模 ${yi(e.aum)}</small></div>
-      <div class="sp">${spark(e.monthly, c)}</div>
-      <div class="v"><b class="num">${fmt(e.price,2)}</b><small class="num" style="color:${up?"var(--up)":"var(--down)"}">${up?"▲":"▼"}${fmt(Math.abs(e.chgPct),2)}%</small>${navBadge(e, 1)}${evBadge(e)}</div>
-      <div class="v vy" title="近 12 個月所有配息加起來 ÷ 現在股價（整年合計，不是單次配息）"><b class="num" style="color:${e.annYield > 15 ? "#b25e00" : "inherit"}">${e.ttmYield ? e.ttmYield + "%" : "—"}</b><small>近一年殖利率</small></div>
-      <div class="v r1"><b class="num" style="color:${e.ret1y>=0?"var(--up)":"var(--down)"}">${fmt(e.ret1y,1)}%</b><small>近一年</small></div>
-      <div class="ta" style="background:${tc}1f;color:${tc}">${sc == null ? "—" : sc + " 分"}</div>
-      <button class="ad" style="background:${grad(e.category)}" data-add="${e.id}" title="加入我的試算">＋</button>
-    </div>`;
-}
-function render(){                      // 篩選/排序改變 -> 重新從第一批開始
-  const q = $("#q").value.trim().toLowerCase(), key = $("#sort").value;
-  const exOk = e => { if (curEx == "全部") return true; if (curEx == "soon") { const n = nextEx(e); return n && dayDiff(n.ex) <= 30; }
-    const m = +curEx, n = nextEx(e); return (e.exMonths || []).includes(m) || (n && +n.ex.slice(5,7) == m); };
-  L = S.filter(e => (curCat=="全部"||e.category==curCat) && (curFreq=="全部"||e.freq==curFreq) && (curReg=="全部"||e.region==curReg) && exOk(e) && (curVal=="全部"||evZ(e.id)==curVal)
-      && (!q || (e.id+e.name+e.category+(e.issuer||"")+(e.top3||[]).join("")).toLowerCase().includes(q)));
-  L.sort((a,b) => key=="id" ? a.id.localeCompare(b.id) : key=="val" ? evP(a.id) - evP(b.id) : key=="ta" ? ((b.ta||{}).score||0) - ((a.ta||{}).score||0) : (b[key]||0) - (a[key]||0));
-  if (curEx == "soon") L.sort((a,b) => nextEx(a).ex.localeCompare(nextEx(b).ex));
-  $("#count").textContent = `共 ${L.length} 檔`;
-  document.querySelectorAll("#vt button").forEach(b => b.classList.toggle("on", b.dataset.v == VIEW));
-  $("#grid").className = "grid" + (VIEW == "list" ? " list" : "");
-  $("#grid").innerHTML = VIEW == "list" ? `<div class="lr hdr"><span></span><span>ETF</span><span>近 5 年走勢</span><span style="text-align:right">股價</span><span style="text-align:right" title="近 12 個月所有配息加起來 ÷ 現在股價（整年合計，不是單次配息）">近一年殖利率</span><span style="text-align:right">漲跌</span><span style="text-align:center">技術面</span><span></span></div>` : "";
-  shown = 0; loadMore();
-}
 function added(btn){                  // 按下加入:按鈕變勾勾+彈跳
   const html = btn.innerHTML; btn.classList.remove("done"); void btn.offsetWidth; btn.classList.add("done");
   btn.innerHTML = btn.classList.contains("ad") ? "✓" : "✓ 已加入試算"; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.innerHTML = btn._h || html; }, 1100);
   btn._h = btn._h || html;
 }
-function loadMore(){                    // 分批載入:捲到底自動接下一批
-  const old = $("#more"); if (old) old.remove();
-  const next = L.slice(shown, shown + PAGE()); shown += next.length;
-  $("#grid").insertAdjacentHTML("beforeend", next.map(VIEW == "list" ? rowHTML : cardHTML).join("") +
-    (shown < L.length ? `<div class="more" id="more" style="grid-column:1/-1"><button>顯示更多（還有 ${L.length - shown} 檔）</button></div>`
-      : L.length ? "" : `<div class="empty" style="grid-column:1/-1">找不到符合的 ETF，換個關鍵字或分類試試</div>`));
-  const m = $("#more"); if (!m) return;
-  m.querySelector("button").onclick = loadMore;
-  if (!moreObs) moreObs = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && x.target.id == "more" && loadMore()), {rootMargin: "600px"});
-  moreObs.observe(m);
-}
-$("#grid").onclick = ev => {
-  const a = ev.target.closest("[data-add]"); if (a) { addPF(a.dataset.add); added(a); return; }
-  const it = ev.target.closest("[data-id]"); if (it) openDetail(it.dataset.id);
-};
-$("#vt").onclick = ev => { const b = ev.target.closest("[data-v]"); if (!b || b.dataset.v == VIEW) return; VIEW = b.dataset.v; try{ localStorage.setItem("etf_view", VIEW) }catch(e){} render(); };
 
 /* ---------- 我的持股 & 每月配息 ----------
    每檔可選「配息參考」:最近一次 / 近一年 / 近年平均 / 某一年殖利率 / 自行輸入殖利率
@@ -2408,7 +2277,7 @@ const MODES = () => {
 function addPF(id){
   const x = PF.find(p => p.id == id); x ? x.lots++ : PF.push({id, lots:1, mode:"auto"}); save(); renderPF();
   const e = S.find(v => v.id == id), lots = (x || PF[PF.length-1]).lots;
-  if ($("#side").contains($("#boxSum"))) { const b = $("#boxSum"); b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash"); }
+  if ($("#side") && $("#side").contains($("#boxSum"))) { const b = $("#boxSum"); b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash"); }
   else if (getComputedStyle($("#mbar")).display != "none") { const b = $("#mbar"); b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash"); }
   else if (!$("#pg-calc").classList.contains("on")) toast(`✅ 已加入 ${id} ${e ? e.name : ""}（共 ${lots} 張）<br>到上方「💰 我的配息試算」看每月領多少`, 2600);
 }
@@ -2825,8 +2694,7 @@ const WIDE = matchMedia("(min-width:1100px)");
 function placeCalc(){       // 總覽頁(寬螢幕)右側直接顯示試算;試算頁則展開成兩欄。同一組元件搬來搬去 -> 兩邊永遠同步
   const side = false;          // 新版 ETF 總覽不放右側欄(改成表格上方的試算摘要條 #o2Sum)
   const B = ["#boxSum", "#boxMon", "#boxHold"].map(q => $(q));
-  if (side) B.forEach(b => $("#side").appendChild(b));
-  else { $("#colA").append(B[0]); if ($("#pfNtfBox")) $("#colA").append($("#pfNtfBox")); $("#colA").append(B[2]); $("#colB").append(B[1]); if ($("#pfDmBox")) $("#colB").append($("#pfDmBox")); }
+  { $("#colA").append(B[0]); if ($("#pfNtfBox")) $("#colA").append($("#pfNtfBox")); $("#colA").append(B[2]); $("#colB").append(B[1]); if ($("#pfDmBox")) $("#colB").append($("#pfDmBox")); }
 }
 WIDE.addEventListener("change", placeCalc);
 function go(tab, scroll = true){
@@ -3114,7 +2982,7 @@ let STAMP = "";
 $("#btnUp").onclick = async () => {
   const b = $("#btnUp"); b.disabled = true; b.innerHTML = "⏳ <span class=\"t\">更新中…</span>";
   const {n, t, nv, tx} = await liveQuotes();
-  buildCats(); render(); renderPF(); renderPlan();
+  renderPF(); renderPlan();
   if (n) ETFUPD = `即時報價 ${t}`;
   const how = await triggerCloud();
   toast(`✅ 即時更新完成${t ? "（" + t + "）" : ""}：ETF ${n} 檔${tx ? `、加權指數 ${fmt(tx.px, 2)}` : ""}${nv ? `、選股 ${nv} 檔（價位與安全邊際已重算）` : ""}<br>${{started: "☁️ 已通知雲端快速更新（大盤、三大法人、籌碼、風險股、期權、行事曆），約 10～15 分鐘，右下角會顯示進度、完成自動重新載入。財報與配息每天排程會完整更新", running: "☁️ 雲端已經在更新中，右下角會顯示進度，完成會自動重新載入", recent: "☁️ 雲端 10 分鐘內剛更新過，資料已是最新；若還在跑，完成會自動重新載入", manual: "☁️ 已開啟 GitHub 頁面，按綠色「Run workflow」就會重抓全部資料，完成後這頁會自動重新載入"}[how]}`, 9000);
@@ -4289,15 +4157,6 @@ function profHTML(code, opt = {}){
     ${opt.short ? "" : `<div class="pf-biz"><small>主要經營業務（公司申報）</small><p>${p.biz || "—"}</p></div>`}
     <div class="pf-kv">${[["產業", p.ind], ["所屬集團", p.group], ["成立", p.est], ["董事長", p.chair], ["毛利率", p.gm != null ? fmt(p.gm, 1) + "%" : null], ["營業利益率", p.om != null ? fmt(p.om, 1) + "%" : null]].filter(x => x[1] && x[1] != "-").map(([k, v]) => `<span><small>${k}</small>${v}</span>`).join("")}
       ${p.web && /^https?:/.test(p.web) ? `<span><small>官網</small><a href="${p.web}" target="_blank" rel="noopener">${p.web.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a></span>` : ""}</div></div>`;
-}
-async function openStockOld(code){
-  await loadProf(); const p = PROF[code] || {};
-  $("#dlg").innerHTML = `<div class="dhd" style="background:linear-gradient(135deg,#0E1726,#1B2C55)"><i class="grab"></i><button class="x" onclick="closeDetail()" aria-label="關閉">✕</button>
-    <div><div style="opacity:.8;font-weight:700">${code}${p.mkt ? "・" + p.mkt : ""}</div><h2>${p.name || code}</h2><div class="tags">${p.ind ? `<span>${p.ind}</span>` : ""}${p.group && p.group != "-" ? `<span>${p.group}集團</span>` : ""}</div></div></div>
-    <div class="dbd" style="display:block"><div class="box">${profHTML(code)}
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="lgo" id="stLa">📐 看這檔的線型分析</button><a class="lgo" style="text-decoration:none" href="https://tw.stock.yahoo.com/quote/${code}" target="_blank" rel="noopener">Yahoo 股市即時報價 ↗</a></div></div></div>`;
-  $("#ov").classList.add("on"); document.body.style.overflow = "hidden"; $("#dlg").scrollTop = 0;
-  $("#stLa").onclick = () => { closeDetail(); go("mkt"); const t0 = Date.now(), iv = setInterval(() => { if ($("#laHead")) { clearInterval(iv); laLoad(code); setTimeout(() => window.scrollTo({top: $("#mk-la").getBoundingClientRect().top + scrollY - (innerWidth > 700 ? 150 : 60), behavior: "smooth"}), 600); } if (Date.now() - t0 > 8000) clearInterval(iv); }, 300); };
 }
 
 /* ---------- 國內外盤勢快訊:全球即時報價 + 新聞標題 ---------- */
@@ -6061,8 +5920,6 @@ async function boardUI(){
   const t = B.taiex, o = B.otc, tv = B.turn, br = B.breadth, a2 = B.a200, pe = B.pe, fo = B.foreign, mg = B.margin, tx = B.tx;
   const sg = (v, d = 2) => v == null ? "—" : (v > 0 ? "+" : "") + fmt(v, d), md = s => s ? `${+s.slice(4, 6)}/${+s.slice(6, 8)}` : "";
   const T = [
-    false && {id: "bdTx", t: "加權指數", v: fmt(t.v, 2), c: `${sg(t.chg)}（${sg(t.pct)}%）`, col: UPC(t.chg), sub: `距近 5 年高點 ${t.fromHi}%`, spark: t.spark, sc: UPC(t.chg), go: "mk-sum"},
-    false && o ? {t: "櫃買指數", v: fmt(o.v, 2), c: `${sg(o.chg)}（${sg(o.pct)}%）`, col: UPC(o.chg), sub: `本月以來 ${sg(o.mtd, 1)}%`, spark: o.spark, sc: UPC(o.chg)} : null,
     tx && tx.day ? {t: `台指期・一般盤（${+tx.month.slice(4)} 月）${md(tx.day.d || "")} 收盤`, v: fmt(tx.day.last, 0), c: `${sg(tx.day.chg, 0)}（${sg(tx.day.pct)}%）`, col: UPC(tx.day.chg), sub: `${tx.basis == null ? "期交所資料晚一天更新，價差待更新" : `${tx.basis >= 0 ? "正" : "逆"}價差 ${fmt(Math.abs(tx.basis), 0)} 點`}・未平倉 ${fmt(tx.day.oi, 0)} 口`} : null,
     tx && tx.night ? {t: "🌙 台指期・夜盤", v: fmt(tx.night.last, 0), c: `${sg(tx.night.chg, 0)}（${sg(tx.night.pct)}%）`, col: UPC(tx.night.chg), sub: `${md(tx.night.d)} 交易日夜盤（前一晚 15:00～清晨 5:00）・高 ${fmt(tx.night.hi, 0)}／低 ${fmt(tx.night.lo, 0)}・${fmt(tx.night.vol, 0)} 口`} : null,
     tv ? {t: "成交金額（上市）", v: fmt(tv.v, 0) + " 億", sub: `近 20 日平均的 <b>${tv.ratio}</b> 倍${tv.ratio >= 1.3 ? "（爆量）" : tv.ratio <= .7 ? "（量縮）" : ""}`, spark: tv.spark, sc: "#64748B"} : null,
