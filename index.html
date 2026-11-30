@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.11.30.6">
+<meta name="app-version" content="v2026.11.30.7">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -2047,7 +2047,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.11.30.6</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.11.30.7</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2206,7 +2206,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.11.30.6</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.11.30.7</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -6052,9 +6052,9 @@ async function boardUI(){
   const t = B.taiex, o = B.otc, tv = B.turn, br = B.breadth, a2 = B.a200, pe = B.pe, fo = B.foreign, mg = B.margin, tx = B.tx;
   const sg = (v, d = 2) => v == null ? "—" : (v > 0 ? "+" : "") + fmt(v, d), md = s => s ? `${+s.slice(4, 6)}/${+s.slice(6, 8)}` : "";
   const T = [
-    {id: "bdTx", t: "加權指數", v: fmt(t.v, 2), c: `${sg(t.chg)}（${sg(t.pct)}%）`, col: UPC(t.chg), sub: `距近 5 年高點 ${t.fromHi}%`, spark: t.spark, sc: UPC(t.chg), go: "mk-sum"},
-    o ? {t: "櫃買指數", v: fmt(o.v, 2), c: `${sg(o.chg)}（${sg(o.pct)}%）`, col: UPC(o.chg), sub: `本月以來 ${sg(o.mtd, 1)}%`, spark: o.spark, sc: UPC(o.chg)} : null,
-    tx && tx.day ? {t: `台指期・一般盤（${+tx.month.slice(4)} 月）`, v: fmt(tx.day.last, 0), c: `${sg(tx.day.chg, 0)}（${sg(tx.day.pct)}%）`, col: UPC(tx.day.chg), sub: `${tx.basis >= 0 ? "正" : "逆"}價差 ${fmt(Math.abs(tx.basis), 0)} 點・未平倉 ${fmt(tx.day.oi, 0)} 口`} : null,
+    false && {id: "bdTx", t: "加權指數", v: fmt(t.v, 2), c: `${sg(t.chg)}（${sg(t.pct)}%）`, col: UPC(t.chg), sub: `距近 5 年高點 ${t.fromHi}%`, spark: t.spark, sc: UPC(t.chg), go: "mk-sum"},
+    false && o ? {t: "櫃買指數", v: fmt(o.v, 2), c: `${sg(o.chg)}（${sg(o.pct)}%）`, col: UPC(o.chg), sub: `本月以來 ${sg(o.mtd, 1)}%`, spark: o.spark, sc: UPC(o.chg)} : null,
+    tx && tx.day ? {t: `台指期・一般盤（${+tx.month.slice(4)} 月）${md(tx.day.d || "")} 收盤`, v: fmt(tx.day.last, 0), c: `${sg(tx.day.chg, 0)}（${sg(tx.day.pct)}%）`, col: UPC(tx.day.chg), sub: `${tx.basis == null ? "期交所資料晚一天更新，價差待更新" : `${tx.basis >= 0 ? "正" : "逆"}價差 ${fmt(Math.abs(tx.basis), 0)} 點`}・未平倉 ${fmt(tx.day.oi, 0)} 口`} : null,
     tx && tx.night ? {t: "🌙 台指期・夜盤", v: fmt(tx.night.last, 0), c: `${sg(tx.night.chg, 0)}（${sg(tx.night.pct)}%）`, col: UPC(tx.night.chg), sub: `${md(tx.night.d)} 交易日夜盤（前一晚 15:00～清晨 5:00）・高 ${fmt(tx.night.hi, 0)}／低 ${fmt(tx.night.lo, 0)}・${fmt(tx.night.vol, 0)} 口`} : null,
     tv ? {t: "成交金額（上市）", v: fmt(tv.v, 0) + " 億", sub: `近 20 日平均的 <b>${tv.ratio}</b> 倍${tv.ratio >= 1.3 ? "（爆量）" : tv.ratio <= .7 ? "（量縮）" : ""}`, spark: tv.spark, sc: "#64748B"} : null,
     br ? {t: "上漲／下跌家數（上市櫃）", v: `<span style="color:#CF3A3A">${br.adv}</span> / <span style="color:#1A8F57">${br.dec}</span>`, sub: `漲停 <b style="color:#CF3A3A">${br.lu}</b>・跌停 <b style="color:#1A8F57">${br.ld}</b>`, go: "mk-fear"} : null,
@@ -8501,12 +8501,15 @@ var BLV = {tab: "px", B: null, T: null, q: null, t: 0};
 function blvInit(B){ BLV.B = B; if (!$("#bdLive")) return; blvPaint(); blvLoad(); clearInterval(BLV.t); BLV.t = setInterval(() => { if (!document.hidden && $("#bdLive") && $("#bdLive").offsetParent) blvLoad(); }, 30e3); }
 async function blvLoad(){
   try {
-    const [c, q] = await Promise.all([yc("%5ETWII", "range=1d&interval=5m&includePrePost=false"),
-      fetch(PXY + encodeURIComponent("https://tw.stock.yahoo.com/_td-stock/api/resource/StockServices.stockList;fields=avgPrice;symbols=%5ETWII,WTX%26,%5ETWOII")).then(r => r.json()).catch(() => null)]);
+    const mis = async () => { for (let k = 0; k < 2; k++) { try { const j = await fetch(PXY + encodeURIComponent("https://mis.twse.com.tw/stock/api/getStockInfo.jsp?json=1&delay=0&ex_ch=tse_t00.tw|otc_o00.tw")).then(r => r.ok ? r.json() : null); if (j && j.msgArray && j.msgArray.length) return j.msgArray; } catch (e) {} } return null; };
+    const [c, q, M] = await Promise.all([yc("%5ETWII", "range=1d&interval=5m&includePrePost=false"),
+      fetch(PXY + encodeURIComponent("https://tw.stock.yahoo.com/_td-stock/api/resource/StockServices.stockList;fields=avgPrice;symbols=%5ETWII,WTX%26,%5ETWOII")).then(r => r.json()).catch(() => null), mis()]);
     const x = c.chart.result[0], m = x.meta, qt = x.indicators.quote[0], off = m.gmtoffset || 28800;
     BLV.T = {prev: m.chartPreviousClose ?? m.previousClose, P: (x.timestamp || []).map((t, i) => ({t: new Date((t + off) * 1000).toISOString().slice(11, 16), c: qt.close[i], v: qt.volume ? qt.volume[i] : 0})).filter(p => p.c != null)};
     const v = o => o && typeof o == "object" ? +o.raw : +o;
-    if (Array.isArray(q)) BLV.q = Object.fromEntries(q.map(z => [z.symbol, {px: v(z.price), ch: v(z.change), pc: parseFloat(z.changePercent), t: z.regularMarketTime}]));
+    if (Array.isArray(q)) BLV.q = Object.fromEntries(q.map(z => [z.symbol, {px: v(z.price), ch: v(z.change), pc: parseFloat(z.changePercent), t: Date.parse(z.regularMarketTime), src: "Yahoo"}]));
+    if (M) { BLV.q = BLV.q || {}; M.forEach(m => { const px = parseFloat(m.z), y = parseFloat(m.y), k = m.c == "t00" ? "^TWII" : m.c == "o00" ? "^TWOII" : null;    // 證交所官方即時指數優先
+      if (k && px > 0 && y > 0) BLV.q[k] = {px, ch: px - y, pc: (px / y - 1) * 100, t: Date.parse(`${m.d.slice(0, 4)}-${m.d.slice(4, 6)}-${m.d.slice(6)}T${m.t}+08:00`), src: "證交所"}; }); }
   } catch (e) {}
   blvPaint();
 }
@@ -8534,14 +8537,15 @@ function blvChart(){
 function blvPaint(){
   const host = $("#bdLive"), B = BLV.B; if (!host || !B) return;
   const q = BLV.q || {}, L = typeof LIVETX != "undefined" && LIVETX ? LIVETX : null, t = B.taiex, o = B.otc, br = B.breadth || {};
-  const card = (nm, px, ch, pc, d = 2, k = "") => `<div class="${k}"><small>${nm}</small><b style="color:${UPC(ch)}">${px == null || isNaN(px) ? "—" : fmt(px, d)}</b><i style="color:${UPC(ch)}">${ch == null || isNaN(ch) ? "" : `${ch >= 0 ? "+" : ""}${fmt(ch, d)}（${pc >= 0 ? "+" : ""}${fmt(pc, 2)}%）`}</i></div>`;
+  const ses = typeof rdSession == "function" ? rdSession() : {open: false}, qq = x => x && x.t ? `${x.src || ""} ${new Date(x.t).toLocaleTimeString("zh-TW", {timeZone: "Asia/Taipei", hour12: false, hour: "2-digit", minute: "2-digit"})}${ses.open && Date.now() - x.t > 180e3 ? " ⚠️延遲" : ""}` : "";
+  const card = (nm, px, ch, pc, d = 2, k = "", z = null) => `<div class="${k}"><small>${nm}</small><b style="color:${UPC(ch)}">${px == null || isNaN(px) ? "—" : fmt(px, d)}</b><i style="color:${UPC(ch)}">${ch == null || isNaN(ch) ? "" : `${ch >= 0 ? "+" : ""}${fmt(ch, d)}（${pc >= 0 ? "+" : ""}${fmt(pc, 2)}%）`}</i>${z ? `<small style="font-size:10.5px;font-weight:600;color:var(--sub);margin-top:2px">${qq(z)}</small>` : ""}</div>`;
   const tw = q["^TWII"] || (L ? {px: L.px, ch: L.px - L.y, pc: (L.px / L.y - 1) * 100} : {px: t.v, ch: t.chg, pc: t.pct}), tf = q["WTX&"], ot = q["^TWOII"] || (o ? {px: o.v, ch: o.chg, pc: o.pct} : {});
   const lt = q["^TWII"] && q["^TWII"].t ? new Date(q["^TWII"].t).toLocaleTimeString("zh-TW", {timeZone: "Asia/Taipei", hour12: false, hour: "2-digit", minute: "2-digit"}) : "";
   const adv = br.adv || 0, dec = br.dec || 0, tot = adv + dec || 1, bd = br.d ? `${+br.d.slice(5, 7)}/${+br.d.slice(8, 10)} 收盤` : "";
   const I = typeof INSTD != "undefined" && INSTD ? INSTD : null;
-  host.innerHTML = `<div class="blv-tabs"><button data-t="px" class="${BLV.tab == "px" ? "on" : ""}">📈 盤中走勢・市場漲跌</button><button data-t="in" class="${BLV.tab == "in" ? "on" : ""}">🏦 法人資料</button><small>${lt ? `即時 ${lt}・盤中每 30 秒更新` : "資料來源 Yahoo 股市"}</small></div>
+  host.innerHTML = `<div class="blv-tabs"><button data-t="px" class="${BLV.tab == "px" ? "on" : ""}">📈 盤中走勢・市場漲跌</button><button data-t="in" class="${BLV.tab == "in" ? "on" : ""}">🏦 法人資料</button><small>${lt ? `盤中每 30 秒更新・指數以證交所官方即時為主（連不上時改用 Yahoo）` : "資料來源：證交所／Yahoo 股市"}</small></div>
     ${BLV.tab == "px" ? `<div class="blv-g"><div><div class="blv-cv" id="blvCv">${blvChart()}</div><div class="blv-tip" id="blvTip">金色虛線＝昨收・灰線＝盤中平均${BLV.T && BLV.T.P.some(p => p.v) ? "（依成交量加權）・藍柱＝每 5 分鐘成交量" : ""}・滑過看每 5 分鐘指數</div></div>
-      <div><div class="blv-q">${card("加權指", tw.px, tw.ch, tw.pc, 2, "on")}${card("台指近全", tf && tf.px, tf && tf.ch, tf && tf.pc, 0)}${card("櫃買指", ot.px, ot.ch, ot.pc, 2)}</div>
+      <div><div class="blv-q">${card("加權指", tw.px, tw.ch, tw.pc, 2, "on", q["^TWII"])}${card("台指近全", tf && tf.px, tf && tf.ch, tf && tf.pc, 0, "", tf)}${card("櫃買指", ot.px, ot.ch, ot.pc, 2, "", q["^TWOII"])}</div>
         <div class="blv-b"><div><small>跌停</small><b style="color:#1A8F57">${br.ld ?? "—"}</b></div><div><small>創月新低</small><b style="color:#1A8F57">${br.ml ?? "—"}</b></div><div><small>創月新高</small><b style="color:#CF3A3A">${br.mh ?? "—"}</b></div><div><small>漲停</small><b style="color:#CF3A3A">${br.lu ?? "—"}</b></div></div>
         <div class="blv-ad"><i style="width:${adv / tot * 100}%;background:#CF3A3A"></i><i style="width:${dec / tot * 100}%;background:#1A8F57"></i></div>
         <div class="blv-adt"><span>上漲 <b style="color:#CF3A3A">${adv}</b> 家</span><span>${bd}・上市櫃</span><span>下跌 <b style="color:#1A8F57">${dec}</b> 家</span></div>
@@ -8670,7 +8674,8 @@ async function sigTick(){
   if (!ses.open) { SIG.last = ses.pre ? "盤前：09:00 開盤後開始偵測" : "非交易時間：盤中 09:00～13:30 網頁開著才會偵測"; sigPaint(); return; }
   const U = sigUniverse(), chs = U.map(([c, m]) => `${m}_${c}.tw`), Q = {};
   for (let i = 0; i < chs.length; i += 40) {
-    try { const j = await fetch(PXY + encodeURIComponent("https://mis.twse.com.tw/stock/api/getStockInfo.jsp?json=1&delay=0&ex_ch=" + chs.slice(i, i + 40).join("|"))).then(r => r.json());
+    try { const u = PXY + encodeURIComponent("https://mis.twse.com.tw/stock/api/getStockInfo.jsp?json=1&delay=0&ex_ch=" + chs.slice(i, i + 40).join("|"));
+      let j = await fetch(u).then(r => r.ok ? r.json() : null).catch(() => null); if (!j || !j.msgArray) j = await fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({}));   // 證交所偶爾擋雲端,重試一次
       (j.msgArray || []).forEach(m => { const a1 = parseFloat((m.a || "").split("_")[0]), b1 = parseFloat((m.b || "").split("_")[0]), y = parseFloat(m.y); if (!(y > 0)) return;
         const px = parseFloat(m.z) > 0 ? parseFloat(m.z) : parseFloat(m.pz) > 0 ? parseFloat(m.pz) : b1 > 0 && a1 > 0 ? (a1 + b1) / 2 : null;   // 兩筆成交之間 z 會是「-」,改用上一筆或買賣價中間
         Q[m.c] = {nm: m.n, px, y, h: parseFloat(m.h), l: parseFloat(m.l), u: parseFloat(m.u), w: parseFloat(m.w), tv: parseInt(m.tv) || 0, a: parseFloat((m.a || "").split("_")[0]), b: parseFloat((m.b || "").split("_")[0]), v: parseInt(m.v) || 0, t: m.t}; }); } catch (e) {}

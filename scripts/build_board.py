@@ -76,7 +76,10 @@ def main():
                 x = next((y for y in tx if y["ContractMonth(Week)"] == near and y["TradingSession"] == name), None)
                 return None if not x else dict(last=N(x["Last"]), chg=N(x["Change"]), pct=N(x["%"]), hi=N(x["High"]), lo=N(x["Low"]), op=N(x["Open"]), vol=N(x["Volume"]), oi=N(x["OpenInterest"]), d=x["Date"])
             day, night = sess("一般"), sess("盤後")
-            B["tx"] = dict(month=near, day=day, night=night, basis=round(day["last"] - last["tx"], 2) if day and day["last"] else None)
+            same = day and day.get("d") == last["d"].replace("-", "")        # 期交所 openapi 常晚一天才更新:日期不同就不算價差(避免拿前一天期貨比今天現貨)
+            B["tx"] = dict(month=near, day=day, night=night, basis=round(day["last"] - last["tx"], 2) if same and day["last"] else None)
+            old = (L("board.json") or {}).get("tx") or {}
+            if (old.get("day") or {}).get("d", "") > (day or {}).get("d", ""): B["tx"] = old   # 不要用比較舊的資料蓋掉上一版
     # 恐慌度、收錄個股數
     ma = L("market_analysis.json") or {}
     B["fear"] = {k: dict(v=x.get("score"), lv=x.get("level"), prev=x.get("prev")) for k, x in (ma.get("fear") or {}).items() if isinstance(x, dict)}
