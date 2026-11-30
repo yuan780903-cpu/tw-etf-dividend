@@ -112,7 +112,47 @@ for code, m in series.items():
         groups[key].append(r)
 for k, L in groups.items():                                # 排序:剛突破/跌破優先,其次離頸線近
     L.sort(key=lambda r: (not r.get("fresh", False), abs(r["px"] / r.get("neck", r.get("line", r.get("ma60", r["px"])) or r["px"]) - 1)))
-out = dict(updated=dt.datetime.now().strftime("%Y-%m-%d %H:%M"), date=days[-1], scanned=scanned,
+# ---- 🎯 四關買進(收盤價初篩;網頁點進個股時再用完整 K 線精算 SSL/QQE/箱型/EMA200) ----
+def ema(c, n):
+    k, e, out_ = 2 / (n + 1), c[0], []
+    for v in c: e = e + (v - e) * k; out_.append(e)
+    return out_
+def qqe(c):                                           # QQE MOD 近似:RSI(6) 再 EMA(5) 平滑,減 50;>5 藍柱(多頭)、<-5 紅柱、其餘灰柱
+    g = l = 0; R = []
+    for i in range(1, len(c)):
+        ch = c[i] - c[i - 1]; gg, ll = max(ch, 0), max(-ch, 0)
+        g, l = ((g * 5 + gg) / 6, (l * 5 + ll) / 6) if i > 6 else (g + gg / 6, l + ll / 6)
+        R.append(100 - 100 / (1 + g / l) if l else 100)
+    return [x - 50 for x in ema(R, 5)]
+try: CH = json.load(open(os.path.join(DATA, "chips.json")))["stocks"]
+except Exception: CH = {}
+fun = {"活躍": 0, "跌幅": 0, "箱型": 0, "均線": 0, "籌碼": 0, "點火": 0}; four = []
+for code, m in series.items():
+    if len(m) < 200 or (N - 1) not in m: continue
+    ks = sorted(m); c = [m[k] for k in ks]
+    if c[-1] < 10 or code not in CH: continue
+    fun["活躍"] += 1
+    hi = max(c[-250:]); fromhi = (1 - c[-1] / hi) * 100
+    if fromhi < 25: continue
+    fun["跌幅"] += 1
+    bh, bl = max(c[-30:]), min(c[-30:]); box = (bh / bl - 1) * 100
+    g1 = box <= 20
+    s10 = [sum(c[i - 9:i + 1]) / 10 for i in range(len(c) - 4, len(c))]
+    g3 = c[-1] > s10[-1]; flip = g3 and any(c[-k - 1] <= s10[-k - 1] for k in range(1, 4))
+    x = CH.get(code) or {}; g2 = (x.get("b4w") or 0) > 0 or (x.get("bd20") or 0) >= 8
+    q = qqe(c[-120:]); g4 = q[-1] > 5
+    if g1: fun["箱型"] += 1
+    if g1 and g3: fun["均線"] += 1
+    if g1 and g3 and g2: fun["籌碼"] += 1
+    if g1 and g3 and g2 and g4: fun["點火"] += 1
+    if g1:
+        e200 = ema(c, 200)[-1]
+        four.append([code, names.get(code, "") or x.get("n", ""), int(g1) + int(g2) + int(g3) + int(g4), int(g1), int(g2), int(g3), int(g4), int(flip), c[-1], round((c[-1] / c[-2] - 1) * 100, 2),
+                     round(fromhi, 1), round(box, 1), bl, bh, round(e200, 2), x.get("b4w"), x.get("bd20"), round(q[-1], 1)])
+four.sort(key=lambda r: (-r[2], r[11]))
+out_four = dict(funnel=[[k, v] for k, v in fun.items()], cols=["代號", "名稱", "符合", "箱型", "籌碼", "均線", "點火", "近3日翻多", "股價", "漲跌%", "距高回檔%", "30日箱幅%", "箱底", "箱頂", "EMA200", "400張4週", "法人買超天", "QQE"], list=four[:200])
+print("四關漏斗:" + " → ".join(f"{k} {v}" for k, v in fun.items()))
+out = dict(updated=dt.datetime.now().strftime("%Y-%m-%d %H:%M"), date=days[-1], scanned=scanned, four=out_four,
            labels={k: dict(name=v[0], sig=v[1], n=len(groups[k])) for k, v in LABEL.items()},
            groups={k: L[:150] for k, L in groups.items()})
 fh.save(os.path.join(DATA, "patterns.json"), out)

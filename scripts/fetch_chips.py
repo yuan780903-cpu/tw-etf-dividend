@@ -133,7 +133,8 @@ def main():
         stocks[c] = dict(n=(F.get(c) or {}).get("name", ""), fS=streak(0), tS=streak(1), f5=s5[0], t5=s5[1], d5=s5[2], a5=s5[3], f20=s20[0], t20=s20[1], a20=s20[3],
                          mg=m_now, mgD=(m_now - m_y) if m_y is not None else None, mg20=(m_now - m_0) if m_0 is not None else None,
                          mg20p=round((m_now / m_0 - 1) * 100, 1) if m_0 else None, sh=ms[-1][1] if ms else None, ssr=round(ms[-1][1] / ms[-1][0] * 100, 1) if ms and ms[-1][0] else None,
-                         big=big[-1][0] if big else None, bigW=round(big[-1][0] - big[-2][0], 2) if len(big) >= 2 else None, b400=big[-1][1] if big else None, hold=big[-1][2] if big else None)
+                         big=big[-1][0] if big else None, bigW=round(big[-1][0] - big[-2][0], 2) if len(big) >= 2 else None, b400=big[-1][1] if big else None, hold=big[-1][2] if big else None,
+                         b4w=round(big[-1][1] - big[-5][1], 2) if len(big) >= 5 else None, bd20=sum(1 for v in ser if v[3] > 0))   # b4w=400張大戶4週變化(百分點);bd20=近20日三大法人買超天數(四關選股用)
     out = dict(updated=dt.datetime.now().strftime("%Y-%m-%d %H:%M"), days=[f"{x[0]:%Y-%m-%d}" for x in days], tdcc=day, weeks=[h[0] for h in tdh], stocks=stocks,
                note="法人買賣超單位為張;大戶＝集保持股 1,000 張以上")
     fh.save(os.path.join(DATA, "chips.json"), out)

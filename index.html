@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.11.30.5">
+<meta name="app-version" content="v2026.11.30.6">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -2016,6 +2016,28 @@ button{-webkit-tap-highlight-color:transparent}
 .sig-c svg{width:70px;height:30px}
 .sig-c .lb{font-weight:900;font-size:14px;text-align:right}
 .sig-st{font-size:12.5px;color:var(--sub);margin:4px 0}
+
+/* ⑤ 四關買進選股＋風控(線型視窗) */
+.fr-box{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--panel)}
+.fr-fun{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12.5px;color:var(--sub);margin:4px 0 8px}.fr-fun b{color:var(--ink)}.fr-fun i{font-style:normal;color:var(--sub)}
+.fr-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.fr-tabs button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;padding:5px 12px;font-weight:800;font-size:13px;cursor:pointer}.fr-tabs button.on{background:var(--brand,#2F5BEA);color:#fff;border-color:var(--brand,#2F5BEA)}
+.fr-ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;max-height:300px;overflow:auto}
+.fr-it{border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;font-size:12.5px;line-height:1.55;background:var(--panel)}.fr-it:hover,.fr-it.on{border-color:var(--brand,#2F5BEA)}
+.fr-it .t{display:flex;justify-content:space-between;font-size:14px;font-weight:900}.fr-it .t span{font-size:12px;border-radius:99px;padding:0 8px;background:var(--soft)}.fr-it .t span.ok{background:#2F5BEA;color:#fff}
+.fr-it .m{display:flex;justify-content:space-between;color:var(--sub)}.fr-it .m b{color:var(--ink);font-variant-numeric:tabular-nums}
+.fr-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:10px 0}
+.fr-ck{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--panel);text-align:left}
+.fr-ck h4{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between}.fr-ck h4 span{font-size:12.5px;border-radius:99px;padding:1px 10px;background:var(--soft)}
+.fr-g4{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:6px}
+.fr-g4 .d{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;background:#94A3B8}.fr-g4.ok .d{background:#2F5BEA}
+.fr-g4 b{display:block;font-size:14px}.fr-g4 small{color:var(--sub);font-size:12.5px}.fr-g4 em{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;border-radius:6px;padding:1px 7px;background:var(--soft);white-space:nowrap}.fr-g4.ok em{background:#2F5BEA;color:#fff}
+.fr-rk label{display:block;font-size:12.5px;color:var(--sub);margin-top:6px}.fr-rk input{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-weight:800;font-size:15px}
+.fr-rk .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fr-warn{background:#FFF7E6;border:1px solid #F5C26B;color:#8a5a00;border-radius:10px;padding:6px 10px;font-size:12.5px;margin:6px 0}
+.fr-out{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:8px;font-size:12.5px;color:var(--sub)}.fr-out b{display:block;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.fr-tg{display:inline-flex;gap:4px;margin-left:6px}.fr-tg button{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:1px 8px;font-size:12px;font-weight:800;cursor:pointer;color:var(--ink)}.fr-tg button.on{background:#2F5BEA;color:#fff}
+.fr-act{display:flex;gap:6px;margin-top:8px}.fr-act button{flex:1;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:7px;font-weight:800;cursor:pointer;color:var(--ink)}
+@media(max-width:860px){.fr-g{grid-template-columns:1fr}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="巴菲遠">
@@ -2025,7 +2047,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.11.30.5</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.11.30.6</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2184,7 +2206,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.11.30.5</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.11.30.6</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -3852,7 +3874,7 @@ function keyUI(){
 /* ================= 線型分析(民間常用技術分析) =================
    輸入日 K [{d,o,h,l,c,v}],自動找:轉折點、趨勢線、W底/M頭/頭肩/三角收斂/箱型、均線排列、扣抵、葛蘭碧八大法則、跳空缺口、K線組合、量價、黃金分割
    輸出:findings(白話講解) + shapes(畫在 K 線圖上) */
-const LA = {bars: null, name: "", code: "TAIEX", n: 120, show: {ma: true, tl: true, pat: true, gap: true, fib: false}, tf: "D", D: null, ma: laLS("bfy_la_ma", [5, 10, 20]), sub: laLS("bfy_la_sub", ["VOL", "KD"]), inst: null};
+const LA = {bars: null, name: "", code: "TAIEX", n: 120, show: {ma: true, tl: true, pat: true, gap: true, fib: false, four: true}, tf: "D", D: null, ma: laLS("bfy_la_ma", [5, 10, 20]), sub: laLS("bfy_la_sub", ["VOL", "KD"]), inst: null};
 function laLS(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) && v.length ? v : d; } catch (e) { return d; } }
 function laSMA(c, n){ return c.map((_, i) => i >= n - 1 ? c.slice(i - n + 1, i + 1).reduce((s, x) => s + x, 0) / n : null); }
 function laPivots(B, thr){            // ZigZag:價格反轉超過 thr 才確認一個轉折點
@@ -4016,6 +4038,7 @@ function laChart(el, B, R){
     if (pts.length > 1) g += `<polyline points="${pts.map(p => `${X(p.i)},${Y(p.p)}`).join(" ")}" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>` + pts.map(p => `<circle cx="${X(p.i)}" cy="${Y(p.p)}" r="4.5" fill="#7c3aed"/>`).join("");
     g += `<line x1="${X(Math.max(o, s.pts[0].i))}" x2="${W - P.r}" y1="${Y(s.neck)}" y2="${Y(s.neck)}" stroke="#7c3aed" stroke-width="1.8"/><text x="${X(Math.max(o, s.pts[0].i)) + 4}" y="${Y(s.neck) - 5}" font-size="12" font-weight="800" fill="#7c3aed">頸線 ${f0(s.neck)}・${s.lb}</text>
       ${s.out ? `<text x="${W - P.r - 4}" y="${s.target < lo ? P.t + H1 - 6 : P.t + 14}" text-anchor="end" font-size="11.5" font-weight="700" fill="#7c3aed">${s.target < lo ? "↓" : "↑"} 型態滿足點 ${f0(s.target)}（圖外）</text>` : `<line x1="${W - P.r - 90}" x2="${W - P.r}" y1="${Y(s.target)}" y2="${Y(s.target)}" stroke="#7c3aed" stroke-dasharray="3 3"/><text x="${W - P.r - 4}" y="${Y(s.target) - 4}" text-anchor="end" font-size="11" fill="#7c3aed">滿足點 ${f0(s.target)}</text>`}`; });
+  if (LA.show.four) g += fourOverlay(B, o, V, X, Y, xs, P, W, f0);
   R.S.filter(s => s.k == "h").forEach(s => g += `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(s.y)}" y2="${Y(s.y)}" stroke="${s.c}" stroke-dasharray="7 5" opacity=".8"/><text x="${P.l + 4}" y="${Y(s.y) + (s.c == "#16a34a" ? 14 : -5)}" font-size="11.5" font-weight="700" fill="${s.c}">${s.lb}</text>`);
   R.P.filter(p => p.i >= o && !p.open).forEach(p => g += `<text x="${X(p.i)}" y="${p.t == "H" ? Y(p.p) - 7 : Y(p.p) + 15}" text-anchor="middle" font-size="10.5" style="fill:var(--sub)">${f0(p.p)}</text>`);
   g += laSubSvg(SUB, IND, B, o, V, X, xs, P.t + H1, G, H2, W, P);
@@ -4047,7 +4070,7 @@ async function laLoad(code){
       if (!LA.names) LA.names = fetch("https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInfo").then(r => r.json()).then(j => Object.fromEntries((j.data || []).map(x => [x.stock_id, x.stock_name]))).catch(() => ({}));
       name = (await LA.names)[code] || code;
     }
-    LA.D = B; LA.code = code; LA.name = name; LA.inst = null; LA.h60 = null; $("#laMsg").textContent = ""; await laTfBars(); laDraw();
+    LA.D = B; LA.code = code; LA.name = name; LA.inst = null; LA.h60 = null; $("#laMsg").textContent = ""; await laTfBars(); laDraw(); fourPanel(); fourList();
   } catch (e) { $("#laMsg").textContent = "載入失敗：" + e.message; }
 }
 function laDraw(){
@@ -4067,13 +4090,15 @@ function laUI(){
     <div class="la-bar"><div class="chips" id="laQ">${quick.map(([c, n]) => `<span class="chip ${LA.code == c ? "on" : ""}" data-c="${c}">${n}</span>`).join("")}</div>
       <form id="laF" class="la-f"><input id="laIn" placeholder="輸入股票代號，例如 2603" inputmode="numeric" autocomplete="off"><button>分析</button></form></div>
     <div class="la-bar"><div class="chips" id="laN">${[[60, "3 個月"], [120, "半年"], [250, "1 年"]].map(([k, n]) => `<span class="chip ${LA.n == k ? "on" : ""}" data-n="${k}">${n}</span>`).join("")}</div>
-      <div class="chips" id="laS">${[["ma", "均線"], ["tl", "趨勢線"], ["pat", "型態"], ["gap", "缺口"], ["fib", "黃金分割"]].map(([k, n]) => `<span class="chip ${LA.show[k] ? "on" : ""}" data-s="${k}">${n}</span>`).join("")}</div></div>
+      <div class="chips" id="laS">${[["ma", "均線"], ["four", "四關線"], ["tl", "趨勢線"], ["pat", "型態"], ["gap", "缺口"], ["fib", "黃金分割"]].map(([k, n]) => `<span class="chip ${LA.show[k] ? "on" : ""}" data-s="${k}">${n}</span>`).join("")}</div></div>
     <div class="la-bar"><div class="chips" id="laTf">${[["D", "日 K"], ["W", "週 K"], ["M", "月 K"], ["60", "60 分 K"]].map(([k, n]) => `<span class="chip ${LA.tf == k ? "on" : ""}" data-t="${k}">${n}</span>`).join("")}</div>
       <div class="chips" id="laSub"><small style="color:var(--sub);font-weight:700">副圖（最多 2 個）</small>${LASUB.map(([k, n]) => `<span class="chip ${LA.sub.includes(k) ? "on" : ""}" data-u="${k}">${n}</span>`).join("")}</div></div>
+    <div id="laFourList" class="fr-box"></div>
     <div id="laHead" class="la-head"></div><span id="laMsg" class="mknote"></span>
     <div class="la-leg" id="laLeg"></div>
     <div class="chart" id="laChart"></div>
     <div class="legend" style="flex-wrap:wrap"><span><i style="background:#dc2626"></i>上升趨勢線</span><span><i style="background:#16a34a"></i>下降趨勢線</span><span>紅K漲・綠K跌</span></div>
+    <div id="laFour"></div>
     <div id="laTags" class="la-tags"></div><div id="laProf" class="la-prof"></div>
     <h3 class="la-tt">👨‍🏫 老師講解（依序看：趨勢 → 型態 → 均線 → 扣抵 → 葛蘭碧 → 缺口 → K 線 → 量價 → 黃金分割）</h3><div id="laTalk"></div>`;
   $("#laQ").onclick = e => { const c = e.target.closest("[data-c]"); if (!c) return; $("#laQ").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x == c)); laLoad(c.dataset.c); };
@@ -8536,7 +8561,7 @@ function blvPaint(){
 }
 
 /* ================= ③ 專業技術線圖(「📐 線型」視窗):週期、自訂均線、副圖指標 ================= */
-const LAC = ["#f59e0b", "#0ea5e9", "#d946ef"], LASUB = [["VOL", "成交量"], ["KD", "KD"], ["RSI", "RSI"], ["MACD", "MACD"], ["INST", "外資・投信"]];
+const LAC = ["#f59e0b", "#0ea5e9", "#d946ef"], LASUB = [["VOL", "成交量"], ["KD", "KD"], ["RSI", "RSI"], ["MACD", "MACD"], ["QQE", "QQE"], ["INST", "外資・投信"]];
 function laSubs(){ return LA.sub.filter(k => LASUB.some(x => x[0] == k)).slice(0, 2); }
 async function laTfBars(){
   const D = LA.D || [];
@@ -8590,6 +8615,9 @@ function laSubSvg(SUB, I, B, o, V, X, xs, top, G, H2, W, P){
     if (k == "RSI" && I.R6) g += lab("RSI") + lvl(70, 0, 100, "70") + lvl(30, 0, 100, "30") + line(I.R6, 0, 100, "#f59e0b") + line(I.R12, 0, 100, "#0ea5e9");
     if (k == "MACD" && I.DIF) { const vs = V.map((_, j) => [I.DIF[o + j], I.DEM[o + j], I.OSC[o + j]]).flat(), m = Math.max(...vs.map(Math.abs)) || 1, z = y1 - H2 / 2;
       g += lab("MACD(12,26,9)") + `<line x1="${P.l}" x2="${W - P.r}" y1="${z}" y2="${z}" stroke="var(--line)"/>` + V.map((_, j) => { const v = I.OSC[o + j], h = Math.abs(v) / m * H2 / 2; return `<rect x="${X(o + j) - w / 2}" y="${v >= 0 ? z - h : z}" width="${w}" height="${h}" fill="${v >= 0 ? "#ef4444" : "#16a34a"}" opacity=".5"/>`; }).join("") + line(I.DIF, -m, m, "#f59e0b") + line(I.DEM, -m, m, "#0ea5e9"); }
+    if (k == "QQE") { const Q = fourQQE(B.map(b => b.c)), vs = V.map((_, j) => Q[o + j] || 0), m = Math.max(10, ...vs.map(Math.abs)), z = y1 - H2 / 2;
+      g += lab("QQE MOD（藍＝多頭、灰＝盤整、紅＝空頭）") + `<line x1="${P.l}" x2="${W - P.r}" y1="${z}" y2="${z}" stroke="var(--line)"/>` + V.map((_, j) => { const v = Q[o + j]; if (v == null) return ""; const hh = Math.abs(v) / m * H2 / 2;
+        return `<rect x="${X(o + j) - w / 2}" y="${v >= 0 ? z - hh : z}" width="${w}" height="${hh}" fill="${v > 5 ? "#2563eb" : v < -5 ? "#dc2626" : "#9ca3af"}" opacity=".75"/>`; }).join(""); }
     if (k == "INST") { g += lab(LA.code == "TAIEX" ? "外資・投信（億元）" : "外資・投信（張）");
       if (!I.FI) g += `<text x="${(W - P.r) / 2}" y="${y0 + H2 / 2}" font-size="13" fill="var(--sub)" text-anchor="middle">${LA.tf == "60" ? "60 分 K 沒有法人資料" : "載入中…"}</text>`;
       else { const vs = V.map((_, j) => [I.FI[o + j] || 0, I.IT[o + j] || 0]).flat(), m = Math.max(...vs.map(Math.abs)) || 1, z = y1 - H2 / 2, ww = w / 2;
@@ -8601,7 +8629,7 @@ function laTipInd(I, i, f0){
   let t = I.ma.map((m, q) => m[i] != null ? `<span style="color:${LAC[q]}">MA${LA.ma[q]} ${f0(m[i])}</span>` : "").filter(Boolean).join("　");
   t = t ? "<br>" + t : "";
   if (I.K) t += `<br>K ${fmt(I.K[i], 1)}　D ${fmt(I.D[i], 1)}`; if (I.R6) t += `<br>RSI6 ${fmt(I.R6[i], 1)}　RSI12 ${fmt(I.R12[i], 1)}`;
-  if (I.DIF) t += `<br>DIF ${fmt(I.DIF[i], 2)}　MACD ${fmt(I.DEM[i], 2)}`; if (I.FI && I.FI[i] != null) t += `<br>外資 ${sgn(I.FI[i], 0)}　投信 ${sgn(I.IT[i] || 0, 0)}`;
+  if (I.DIF) t += `<br>DIF ${fmt(I.DIF[i], 2)}　MACD ${fmt(I.DEM[i], 2)}`; if (I.FI && I.FI[i] != null) t += `<br>外資 ${sgn(I.FI[i], 0)}　投信 ${sgn(I.IT[i] || 0, 0)}`; if (LA.sub.includes("QQE")) { const Q = fourQQE(LA.bars.map(b => b.c)); if (Q[i] != null) t += `<br>QQE ${sgn(Q[i], 1)}`; }
   return t;
 }
 function laLeg(I, i, f0){
@@ -8687,6 +8715,90 @@ function sigPaint(){
   host.querySelectorAll(".sig-ls button").forEach(b => b.onclick = () => { SIG.side = b.dataset.s; SIG.cat = "ALL"; sigPaint(); });
   host.querySelectorAll(".sig-cat button").forEach(b => b.onclick = () => { SIG.cat = b.dataset.k; sigPaint(); });
   host.querySelectorAll(".sig-c").forEach(b => b.onclick = () => openStock(b.dataset.c));
+}
+
+/* ================= ⑤ 🎯 四關買進選股＋部位風控(「📐 線型」視窗) =================
+   每天收盤後 scan_patterns.py 用收盤價初篩(patterns.json 的 four);點個股再用完整 K 線精算:
+   ① 右下角橫盤箱型(距一年高點回檔 ≥25%、30 日箱幅 ≤20%) ② 籌碼積累(400 張大戶 4 週增加 或 20 日法人買超 ≥8 天)
+   ③ SSL 趨勢翻多(10 日高低均線通道) ④ QQE 動能點火(RSI6 平滑後 −50 > 5 藍柱)。自選/持股清單存在本機。 */
+var FR = {tab: "fire", P: null, CH: null, tg: "ema", cap: +(localStorage.getItem("bfy_fr_cap") || 300000), risk: +(localStorage.getItem("bfy_fr_risk") || 2)};
+function frLS(k){ try { return JSON.parse(localStorage.getItem(k) || "[]"); } catch (e) { return []; } }
+function frSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function fourEMA(c, n){ const k = 2 / (n + 1); let e = c[0]; return c.map(v => e = e + (v - e) * k); }
+function fourQQE(c){ if (c.length < 10) return c.map(() => null); let g = 0, l = 0; const R = [null];
+  for (let i = 1; i < c.length; i++) { const ch = c[i] - c[i - 1], gg = Math.max(ch, 0), ll = Math.max(-ch, 0); if (i > 6) { g = (g * 5 + gg) / 6; l = (l * 5 + ll) / 6; } else { g += gg / 6; l += ll / 6; } R.push(l ? 100 - 100 / (1 + g / l) : 100); }
+  const k = 2 / 6; let e = 50; return R.map((v, i) => { if (v == null) return null; e = i == 1 ? v : e + (v - e) * k; return i < 7 ? null : e - 50; }); }
+function fourSSL(B){ const n = 10, out = []; let hlv = 0;
+  B.forEach((b, i) => { if (i < n - 1) { out.push(null); return; } const w = B.slice(i - n + 1, i + 1), sh = w.reduce((s, x) => s + x.h, 0) / n, sl = w.reduce((s, x) => s + x.l, 0) / n;
+    hlv = b.c > sh ? 1 : b.c < sl ? -1 : hlv; out.push({up: hlv < 0 ? sl : sh, dn: hlv < 0 ? sh : sl, hlv}); }); return out; }
+function fourCalc(D){
+  if (!D || D.length < 60) return null;
+  const c = D.map(b => b.c), L = D.length - 1, px = c[L], e200 = fourEMA(c, Math.min(200, c.length))[L], hi = Math.max(...D.slice(-250).map(b => b.h)), fromHi = (1 - px / hi) * 100;
+  const W30 = D.slice(-30), bh = Math.max(...W30.map(b => b.h)), bl = Math.min(...W30.map(b => b.l)), box = (bh / bl - 1) * 100;
+  const S = fourSSL(D), s0 = S[L], flip = s0 && s0.hlv > 0 && S.slice(-4, -1).some(x => x && x.hlv < 0), Q = fourQQE(c), q = Q[L];
+  const x = (FR.CH || {})[LA.code] || {}, g2a = (x.b4w || 0) > 0, g2b = (x.bd20 || 0) >= 8;
+  const G = [{ok: fromHi >= 25 && box <= 20, t: "右下角橫盤箱型", d: `距高回檔 ${fmt(fromHi, 1)}%・30 日箱幅 ${fmt(box, 1)}%`},
+    {ok: g2a || g2b, t: "籌碼積累", d: x.b400 != null ? `400 張大戶 ${x.b400}%${x.b4w != null ? `（4 週 ${sgn(x.b4w, 2)}）` : ""}・20 日法人買超 ${x.bd20 ?? "—"} 天` : "（集保／法人資料只有上市櫃普通股）"},
+    {ok: !!(s0 && s0.hlv > 0), t: "SSL 趨勢翻多", d: s0 ? (s0.hlv > 0 ? `多頭${flip ? "（近 3 日翻多）" : ""}` : "空頭") : "資料不足"},
+    {ok: q != null && q > 5, t: "QQE 動能點火", d: q == null ? "資料不足" : `${q > 5 ? "藍柱多頭" : q < -5 ? "紅柱空頭" : "灰柱盤整"}（${sgn(q, 1)}）`}];
+  const stop = +(bl * .98).toPrecision(4), tgtE = e200 > px ? e200 : bh + (bh - bl);
+  return {px, e200, fromHi, bh, bl, box, G, n: G.filter(g => g.ok).length, stop, tgtE, flip, q, S, d: D[L].d};
+}
+function fourTarget(F, entry, stop){ return FR.tg == "2R" ? entry + 2 * (entry - stop) : FR.tg == "3R" ? entry + 3 * (entry - stop) : F.tgtE; }
+function fourOverlay(B, o, V, X, Y, xs, P, W, f0){
+  if (LA.code == "TAIEX" || !LA.D) return ""; const F = fourCalc(LA.D); if (!F) return "";
+  const c = B.map(b => b.c), E = fourEMA(c, Math.min(200, c.length)), S = fourSSL(B), entry = FR.entry || F.px, stop = FR.stop || F.stop, tgt = fourTarget(F, entry, stop), safe = (tgt + 1.5 * stop) / 2.5;
+  const inR = v => v != null && Y(v) >= P.t - 1 && Y(v) <= P.t + 341, path = (A0, col, wd, da) => { const A = A0.map(v => inR(v) ? v : null);   // 超出圖面的部分不畫
+    return `<path d="${V.map((_, j) => A[o + j] == null ? "" : `${j && A[o + j - 1] != null ? "L" : "M"}${X(o + j).toFixed(1)},${Y(A[o + j]).toFixed(1)}`).join("")}" fill="none" stroke="${col}" stroke-width="${wd}"${da ? ` stroke-dasharray="${da}"` : ""}/>`; };
+  const hl = (v, col, t, da) => `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${col}" stroke-width="1.4" stroke-dasharray="${da}"/><rect x="${W - P.r + 2}" y="${Y(v) - 9}" width="66" height="17" rx="3" fill="${col}"/><text x="${W - P.r + 35}" y="${Y(v) + 4}" font-size="10.5" fill="#fff" text-anchor="middle" font-weight="800">${t} ${f0(v)}</text>`;
+  const n30 = Math.min(30, B.length), x1 = X(Math.max(o, B.length - n30)) - xs / 2, x2 = X(B.length - 1) + xs / 2;
+  return path(E, "#E07B20", 2) + path(S.map(s => s && s.up), "#2563eb", 1.8) + path(S.map(s => s && s.dn), "#94a3b8", 1.2, "4 3") +
+    (LA.tf == "D" ? `<rect x="${x1}" y="${Y(F.bh)}" width="${x2 - x1}" height="${Y(F.bl) - Y(F.bh)}" fill="none" stroke="var(--ink)" stroke-dasharray="3 3" opacity=".5"/>` : "") +
+    hl(tgt, "#0e9488", "停利", "6 4") + hl(stop, "#7c3aed", "停損", "6 4") + (safe < tgt && safe > stop ? hl(safe, "#C9A24E", "安全上限", "2 3") : "");
+}
+async function fourList(){
+  const host = $("#laFourList"); if (!host) return;
+  if (!FR.P) { const j = await getJ("patterns"); FR.P = (j && j.four) || {funnel: [], list: [], cols: []}; FR.date = j && j.date; }
+  const L = FR.P.list || [], wl = frLS("bfy_fr_wl"), hd = frLS("bfy_fr_hold"), byC = Object.fromEntries(L.map(r => [r[0], r]));
+  const rows = FR.tab == "fire" ? L.filter(r => r[2] == 4) : FR.tab == "watch" ? L.filter(r => r[2] >= 2 && r[2] < 4) : (FR.tab == "wl" ? wl : hd).map(c => byC[c] || [c, (NAMES || []).find(x => x[0] == c)?.[1] || "", null]);
+  const cnt = {fire: L.filter(r => r[2] == 4).length, watch: L.filter(r => r[2] >= 2 && r[2] < 4).length, wl: wl.length, hold: hd.length};
+  host.innerHTML = `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><b style="font-size:15px">🎯 四關買進選股</b><small style="color:var(--sub)">${FR.date ? FR.date + " 收盤後掃描・" : ""}排序：符合關數多 → 箱型窄</small></div>
+    ${FR.P.funnel && FR.P.funnel.length ? `<div class="fr-fun">${FR.P.funnel.map(([k, v], i) => `${i ? "<i>→</i>" : ""}<span>${k} <b>${v}</b></span>`).join("")}</div>` : `<p class="mknote">每天收盤後雲端更新完才會有全市場名單（今天第一次，約 15:40 後）。也可以直接在上面輸入代號看單一檔的四關檢核。</p>`}
+    <div class="fr-tabs">${[["fire", "🔥 點火"], ["watch", "👀 觀察"], ["wl", "⭐ 自選"], ["hold", "💼 持股"]].map(([k, n]) => `<button data-t="${k}" class="${FR.tab == k ? "on" : ""}">${n}（${cnt[k]}）</button>`).join("")}</div>
+    ${rows.length ? `<div class="fr-ls">${rows.map(r => `<div class="fr-it ${r[0] == LA.code ? "on" : ""}" data-c="${r[0]}"><div class="t">${r[0]} ${esc(r[1] || "")}${r[2] != null ? `<span class="${r[2] == 4 ? "ok" : ""}">${r[2]}/4</span>` : ""}</div>
+      ${r[8] != null ? `<div class="m"><b style="color:${UPC(r[9])}">${fmt(r[8], 2)}（${sgn(r[9], 2)}%）</b></div><div class="m"><span>回檔 <b>${r[10]}%</b></span><span>箱幅 <b>${r[11]}%</b></span><span>QQE <b>${sgn(r[17], 1)}</b></span></div>` : `<div class="m"><span>不在今天的箱型名單，點開看即時檢核</span></div>`}</div>`).join("")}</div>`
+      : `<p class="mknote">${FR.tab == "fire" ? "今天沒有四關全部符合的股票（點火 0）。可以看「觀察」名單。" : FR.tab == "watch" ? "目前沒有觀察名單。" : "還沒有加入任何股票。點開個股後，在下方檢核區按「加入自選／加入持股」。"}</p>`}`;
+  host.querySelectorAll(".fr-tabs button").forEach(b => b.onclick = () => { FR.tab = b.dataset.t; fourList(); });
+  host.querySelectorAll(".fr-it").forEach(b => b.onclick = () => { FR.entry = FR.stop = null; $("#laQ").querySelectorAll(".chip").forEach(x => x.classList.remove("on")); laLoad(b.dataset.c); });
+}
+async function fourPanel(){
+  const host = $("#laFour"); if (!host) return;
+  if (LA.code == "TAIEX" || !LA.D) { host.innerHTML = ""; return; }
+  if (!FR.CH) { const j = await getJ("chips"); FR.CH = (j && j.stocks) || {}; }
+  const F = fourCalc(LA.D); if (!F) { host.innerHTML = ""; return; }
+  const entry = FR.entry || F.px, stop = FR.stop || F.stop, tgt = fourTarget(F, entry, stop), safe = (tgt + 1.5 * stop) / 2.5, risk = entry - stop;
+  const maxLoss = FR.cap * FR.risk / 100, sh = risk > 0 ? Math.min(Math.floor(maxLoss / risk), Math.floor(FR.cap / entry)) : 0, lots = Math.floor(sh / 1000), odd = sh - lots * 1000, rr = risk > 0 ? (tgt - entry) / risk : null, sw = risk / entry * 100;
+  const wl = frLS("bfy_fr_wl"), hd = frLS("bfy_fr_hold"), f2 = v => fmt(v, v >= 100 ? 1 : 2);
+  host.innerHTML = `<div class="fr-g"><div class="fr-ck"><h4>四關買進邏輯檢核 <span style="${F.n == 4 ? "background:#2F5BEA;color:#fff" : ""}">${F.n} / 4 ${F.n == 4 ? "滿分點火" : F.n == 3 ? "蓄勢待發" : F.n == 2 ? "觀察中" : "條件不足"}</span></h4>
+      ${F.G.map((g, i) => `<div class="fr-g4 ${g.ok ? "ok" : ""}"><div class="d">${g.ok ? "✓" : i + 1}</div><div><b>${i + 1}. ${g.t}</b><small>${g.d}</small></div><em>${g.ok ? "達標" : "未達標"}</em></div>`).join("")}
+      <p class="mknote" style="margin:4px 0 0">參考：EMA200 ${f2(F.e200)}（${F.px >= F.e200 ? "股價在上方" : `距上方 ${sgn((F.e200 / F.px - 1) * 100, 1)}%`}）・箱型 ${f2(F.bl)}～${f2(F.bh)}・資料 ${F.d}</p>
+      <div class="fr-act"><button id="frWl">${wl.includes(LA.code) ? "✓ 已在自選" : "⭐ 加入自選"}</button><button id="frHd">${hd.includes(LA.code) ? "✓ 已在持股" : "💼 加入持股"}</button></div></div>
+    <div class="fr-ck fr-rk"><h4>部位風控計算機 <span>風報比 1 : ${rr != null ? fmt(rr, 1) : "—"}</span></h4>
+      ${sw > 10 ? `<div class="fr-warn">停損過寬（−${fmt(sw, 1)}%），建議等股價靠近箱底再進場</div>` : ""}${entry > safe && safe > stop ? `<div class="fr-warn">進場價高於安全買進上限 ${f2(safe)}（風報比會低於 1 : 1.5）</div>` : ""}
+      <div class="r2"><div><label>總本金（元）</label><input id="frCap" type="number" value="${FR.cap}"></div><div><label>單筆最大虧損（%）</label><input id="frRisk" type="number" step=".5" value="${FR.risk}"></div></div>
+      <div class="r2"><div><label>進場價</label><input id="frEn" type="number" step=".01" value="${+entry.toFixed(2)}"></div><div><label>停損價（預設箱底 −2%）</label><input id="frSt" type="number" step=".01" value="${+stop.toFixed(2)}"></div></div>
+      <label>目標停利價 <span class="fr-tg">${[["ema", "依 EMA200"], ["2R", "2R"], ["3R", "3R"]].map(([k, n]) => `<button data-g="${k}" class="${FR.tg == k ? "on" : ""}">${n}</button>`).join("")}</span></label>
+      <div class="fr-out"><div>目標停利<b style="color:#0e9488">${f2(tgt)}（${sgn((tgt / entry - 1) * 100, 1)}%）</b></div><div>停損風險<b style="color:#7c3aed">−${fmt(sw, 2)}%</b></div>
+        <div>建議股數<b>${fmt(sh, 0)} 股（${lots ? lots + " 張" : ""}${lots && odd ? "＋" : ""}${odd ? odd + " 股零股" : ""}${!sh ? "—" : ""}）</b></div><div>預計投入<b>$${fmt(sh * entry, 0)}（${fmt(sh * entry / FR.cap * 100, 1)}%）</b></div>
+        <div>預估獲利<b style="color:#CF3A3A">+$${fmt(sh * (tgt - entry), 0)}</b></div><div>預估停損<b style="color:#1A8F57">−$${fmt(sh * risk, 0)}</b></div></div>
+      <p class="mknote" style="margin:6px 0 0">允許最大虧損 $${fmt(maxLoss, 0)}。安全買進上限＝讓風報比至少 1 : 1.5 的最高進場價（${f2(safe)}）。只是計算工具，不構成投資建議。</p></div></div>`;
+  const re = () => { fourPanel(); laDraw(); };
+  $("#frCap").onchange = e => { FR.cap = Math.max(1000, +e.target.value || 0); localStorage.setItem("bfy_fr_cap", FR.cap); re(); };
+  $("#frRisk").onchange = e => { FR.risk = Math.min(20, Math.max(.1, +e.target.value || 2)); localStorage.setItem("bfy_fr_risk", FR.risk); re(); };
+  $("#frEn").onchange = e => { FR.entry = +e.target.value || null; re(); }; $("#frSt").onchange = e => { FR.stop = +e.target.value || null; re(); };
+  host.querySelectorAll(".fr-tg button").forEach(b => b.onclick = () => { FR.tg = b.dataset.g; re(); });
+  $("#frWl").onclick = () => { const a = frLS("bfy_fr_wl"); frSet("bfy_fr_wl", a.includes(LA.code) ? a.filter(x => x != LA.code) : a.concat(LA.code)); fourPanel(); fourList(); };
+  $("#frHd").onclick = () => { const a = frLS("bfy_fr_hold"); frSet("bfy_fr_hold", a.includes(LA.code) ? a.filter(x => x != LA.code) : a.concat(LA.code)); fourPanel(); fourList(); };
 }
 </script>
 </body>
