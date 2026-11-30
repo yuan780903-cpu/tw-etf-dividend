@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.11.30.4">
+<meta name="app-version" content="v2026.11.30.5">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -1994,6 +1994,28 @@ button{-webkit-tap-highlight-color:transparent}
 .la-leg button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:2px 9px;font-weight:800;font-size:12.5px;cursor:pointer}
 .la-mae{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.la-mae input{width:52px;padding:3px 6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-weight:800}
 #laSub small{margin-right:4px}
+
+/* ④ 全市場盤中多空訊號(盤中雷達視窗下方) */
+#sigBox .box{margin-top:14px}
+.sig-hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.sig-ls{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px}
+.sig-ls button{border:0;background:transparent;border-radius:999px;padding:7px 22px;font-weight:900;font-size:15px;cursor:pointer;color:var(--sub)}
+.sig-ls button.on.l{background:#E5484D;color:#fff}.sig-ls button.on.s{background:#1A8F57;color:#fff}
+.sig-cat{display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none}
+.sig-cat button{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:6px 11px;font-weight:800;font-size:13px;cursor:pointer;position:relative}
+.sig-cat button.on{background:var(--brand,#2F5BEA);color:#fff;border-color:var(--brand,#2F5BEA)}
+.sig-cat button i{font-style:normal;font-size:11px;margin-left:4px;opacity:.75}
+.sig-tl{position:relative;margin-top:6px;max-height:560px;overflow:auto;padding-left:18px}
+.sig-tl:before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.sig-it{position:relative;margin:0 0 8px}.sig-it:before{content:"";position:absolute;left:-16px;top:6px;width:10px;height:10px;border-radius:50%;background:#F5B940;box-shadow:0 0 0 3px var(--panel)}
+.sig-it time{font-size:12.5px;color:var(--sub);font-weight:700}
+.sig-c{display:grid;grid-template-columns:minmax(0,1.1fr) 70px minmax(0,1fr);gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--panel);cursor:pointer;margin-top:3px}
+.sig-c:hover{border-color:var(--gold)}
+.sig-c .nm b{display:block;font-size:15px;font-weight:900}.sig-c .nm small{color:var(--sub);font-size:12px}
+.sig-c .px{text-align:right;font-weight:900;font-variant-numeric:tabular-nums;font-size:15px}.sig-c .px small{display:block;font-size:12.5px}
+.sig-c svg{width:70px;height:30px}
+.sig-c .lb{font-weight:900;font-size:14px;text-align:right}
+.sig-st{font-size:12.5px;color:var(--sub);margin:4px 0}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="巴菲遠">
@@ -2003,7 +2025,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.11.30.4</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.11.30.5</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2162,7 +2184,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.11.30.4</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.11.30.5</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -6287,7 +6309,7 @@ async function rdTick(force){
 function rdLoop(){ clearInterval(RD.t); RD.t = setInterval(() => rdTick(false), 30e3); rdTick(!rdSession().open); }
 async function rdWake(on){ try { if (on && navigator.wakeLock) RD.wake = await navigator.wakeLock.request("screen"); else if (RD.wake) { await RD.wake.release(); RD.wake = null; } } catch (e) { toast("這個瀏覽器不支援螢幕常亮", 1600); } rdPaint(); }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && RD.wake) rdWake(true); if (!document.hidden && RD.on) rdTick(false); });
-async function loadRd(){ if (!TECH) TECH = await getJ("tech"); await loadNames(); rdPaint(); rdTick(true); if (CP.on) cpRecent(); }
+async function loadRd(){ if (!TECH) TECH = await getJ("tech"); await loadNames(); rdPaint(); rdTick(true); if (CP.on) cpRecent(); sigStart(); }
 function rdPaint(){
   const host = $("#xpRd"); if (!host || host.style.display == "none") return;
   const codes = rdCodes(), ses = rdSession(), perm = window.Notification ? Notification.permission : "unsupported", cf = RD.cfg;
@@ -6309,7 +6331,7 @@ function rdPaint(){
         <p class="mknote">固定會提醒：跌破開盤 15 分鐘低點、跌破今日支撐 S1、跌破月線、跌破 20 日支撐。每檔每種警示一天提醒一次（急跌、賣壓 20～30 分鐘可再提醒）。</p></div></details></div>
     ${codes.length ? `<div class="gx-tw" style="max-height:none"><table class="gx-tb rd-tb"><thead><tr><th>股票</th><th>即時價</th><th>漲跌</th><th>當沖偏向</th><th>買點（日線）</th><th>均價線</th><th>開盤區間</th><th>S2</th><th>S1</th><th>樞紐 P</th><th>R1</th><th>R2</th><th>委買/委賣</th><th>今日高/低</th><th>提示</th><th>🎯 價位提醒</th><th></th></tr></thead><tbody>
       ${codes.map(c => { const v = rdView(c), r = RD.ref[c] || {}, b = RD.bars[c] || {};
-        if (!v) return `<tr data-c="${c}"><td><b>${c} ${nm(c)}</b></td><td colspan="14" class="mknote">${RD.on || !ses.open ? "載入中…" : "按「開始監控」或「立即更新」取得報價"}</td><td><button class="wl-del" data-x="${c}">✕</button></td></tr>`;
+        if (!v) return `<tr data-c="${c}"><td><b>${c} ${nm(c)}</b></td><td colspan="14" class="mknote">${RD.on || !ses.open ? "載入中…" : "按「開始監控」或「立即更新」取得報價"}</td><td><button class="wl-del" data-x="${c}">✕</button></td></tr><div id="sigBox"></div>`; sigPaint();
         return `<tr data-c="${c}" class="${v.sc <= -3 ? "rd-bad" : v.sc >= 3 ? "rd-good" : ""}"><td><b>${c} ${nm(c)}</b>${riskTag(c)}<small class="rd-t">${v.q.live ? v.q.t || "" : "尚未成交・顯示昨收"}</small></td><td class="num"><b class="${pc(v.pct)}">${P2(v.px)}</b></td><td class="num ${pc(v.pct)}">${sgn(v.pct, 2)}%</td>
           <td><span class="rd-bias" style="--c:${v.bias[1]}">${v.bias[0]}</span></td><td>${bpBadge(c)}</td>${lvl(v.px, b.vwap)}<td class="num">${b.orL ? `${P2(b.orL)}～${P2(b.orH)}` : "09:15 後"}</td>
           ${lvl(v.px, r.S2)}${lvl(v.px, r.S1)}${lvl(v.px, r.P)}${lvl(v.px, r.R1)}${lvl(v.px, r.R2)}<td class="num ${v.ratio == null ? "" : v.ratio < 1 ? "neg" : "pos"}">${v.ratio == null ? "—" : fmt(v.ratio, 2)}</td>
@@ -8588,6 +8610,83 @@ function laLeg(I, i, f0){
   $("#laMaBtn").onclick = () => { el.innerHTML = `<span class="la-mae">均線天數：${LA.ma.map((k, q) => `<input type="number" min="2" max="240" value="${k}" style="border-color:${LAC[q]}">`).join("")}<button id="laMaOk">套用</button><button id="laMaRs">預設 5/10/20</button></span>`;
     $("#laMaOk").onclick = () => { const v = [...el.querySelectorAll("input")].map(x => Math.round(+x.value)).filter(x => x >= 2 && x <= 240); if (v.length) { LA.ma = v; try { localStorage.setItem("bfy_la_ma", JSON.stringify(v)); } catch (e) {} } laDraw(); };
     $("#laMaRs").onclick = () => { LA.ma = [5, 10, 20]; try { localStorage.removeItem("bfy_la_ma"); } catch (e) {} laDraw(); }; };
+}
+
+/* ================= ④ 📡 全市場盤中多空訊號(盤中雷達視窗下方;資料：證交所 MIS 即時,網頁開著才偵測,紀錄只存在這台裝置當天) =================
+   參考線來自 tech.json:週線(5日均)、月線、10日高低(還沒有時用 20 日支撐/壓力)。每檔每種訊號一天只記一次(大單 10 分鐘一次)。 */
+const SIGT = {L: [["MA5", "股價突破週線"], ["MA20", "股價突破月線"], ["NH", "股價創10日新高"], ["RUN", "連續拉升"], ["JMP", "瞬間急拉2%"], ["LDO", "跌停打開"], ["BIG", "外盤大單≥500張"]],
+              S: [["MA5", "股價跌破週線"], ["MA20", "股價跌破月線"], ["NL", "股價創10日新低"], ["RUN", "連續殺低"], ["JMP", "瞬間急殺2%"], ["LUO", "漲停打開"], ["BIG", "內盤大單≥500張"]]};
+var SIG;
+function sigDay(){ return new Date().toLocaleDateString("sv", {timeZone: "Asia/Taipei"}); }
+function sigInit(){
+  if (SIG && SIG.day == sigDay()) return; let L = [];
+  try { const o = JSON.parse(localStorage.getItem("bfy_sig") || "null"); if (o && o.day == sigDay()) L = o.L || []; } catch (e) {}
+  SIG = {day: sigDay(), L, side: "L", cat: "ALL", h: {}, fired: new Set(L.map(x => x.c + x.side + x.k + (x.k == "BIG" ? x.t.slice(0, 4) : ""))), t: 0, n: 0, last: ""};
+}
+function sigSave(){ try { localStorage.setItem("bfy_sig", JSON.stringify({day: SIG.day, L: SIG.L.slice(0, 400)})); } catch (e) {} }
+function sigUniverse(){
+  const S2 = (typeof SCREEN != "undefined" && SCREEN) ? SCREEN : null, out = new Map();
+  (TECH && TECH.s ? Object.keys(TECH.s) : []).forEach(c => out.set(c, 0));
+  const cap = (SIG.scr || []).slice().sort((a, b) => (b[16] || 0) - (a[16] || 0)).slice(0, 300).map(r => [r[0], r[3]]);
+  const pick = new Map(); cap.forEach(([c, m]) => pick.set(c, m == "上櫃" ? "otc" : "tse"));
+  (typeof rdCodes == "function" ? rdCodes() : []).forEach(c => { if (!pick.has(c)) pick.set(c, (RD.mk && RD.mk[c]) || "tse"); });
+  return [...pick.entries()];
+}
+async function sigStart(){
+  sigInit(); if (!SIG.scr) { const j = await getJ("stk_screen"); SIG.scr = j ? j.stocks : []; }
+  clearInterval(SIG.t); SIG.t = setInterval(sigTick, 30e3); sigTick();
+}
+async function sigTick(){
+  sigInit(); const ses = rdSession(), host = $("#sigBox");
+  if (!host || !host.offsetParent || document.hidden) return;
+  if (!ses.open) { SIG.last = ses.pre ? "盤前：09:00 開盤後開始偵測" : "非交易時間：盤中 09:00～13:30 網頁開著才會偵測"; sigPaint(); return; }
+  const U = sigUniverse(), chs = U.map(([c, m]) => `${m}_${c}.tw`), Q = {};
+  for (let i = 0; i < chs.length; i += 40) {
+    try { const j = await fetch(PXY + encodeURIComponent("https://mis.twse.com.tw/stock/api/getStockInfo.jsp?json=1&delay=0&ex_ch=" + chs.slice(i, i + 40).join("|"))).then(r => r.json());
+      (j.msgArray || []).forEach(m => { const a1 = parseFloat((m.a || "").split("_")[0]), b1 = parseFloat((m.b || "").split("_")[0]), y = parseFloat(m.y); if (!(y > 0)) return;
+        const px = parseFloat(m.z) > 0 ? parseFloat(m.z) : parseFloat(m.pz) > 0 ? parseFloat(m.pz) : b1 > 0 && a1 > 0 ? (a1 + b1) / 2 : null;   // 兩筆成交之間 z 會是「-」,改用上一筆或買賣價中間
+        Q[m.c] = {nm: m.n, px, y, h: parseFloat(m.h), l: parseFloat(m.l), u: parseFloat(m.u), w: parseFloat(m.w), tv: parseInt(m.tv) || 0, a: parseFloat((m.a || "").split("_")[0]), b: parseFloat((m.b || "").split("_")[0]), v: parseInt(m.v) || 0, t: m.t}; }); } catch (e) {}
+  }
+  const now = Date.now(), tm = new Date().toLocaleTimeString("zh-TW", {timeZone: "Asia/Taipei", hour12: false, hour: "2-digit", minute: "2-digit"});
+  const col = n => TECH && TECH.cols ? TECH.cols.indexOf(n) : -1, iM5 = col("週線"), iM20 = col("月線"), iH = col("10日高") >= 0 ? col("10日高") : col("20日壓力"), iL = col("10日低") >= 0 ? col("10日低") : col("20日支撐");
+  let neu = 0;
+  for (const [c, q] of Object.entries(Q)) {
+    if (!q.px) continue;
+    const H = SIG.h[c] = (SIG.h[c] || []).filter(x => now - x[0] <= 15 * 60e3), p = H.length ? H[H.length - 1] : null, T = TECH && TECH.s ? TECH.s[c] : null;
+    const fire = (side, k, extra) => { const key = c + side + k + (k == "BIG" ? tm.slice(0, 4) : ""); if (SIG.fired.has(key)) return; SIG.fired.add(key);
+      SIG.L.unshift({t: tm, c, nm: q.nm, px: q.px, pc: (q.px / q.y - 1) * 100, side, k, x: extra || "", sp: H.map(z => z[1]).concat(q.px).slice(-20)}); neu++; };
+    if (p) {
+      const cross = (lv, k) => { if (!(lv > 0)) return; if (p[1] < lv && q.px >= lv) fire("L", k); else if (p[1] > lv && q.px <= lv) fire("S", k); };
+      if (T) { cross(iM5 >= 0 ? T[iM5] : null, "MA5"); cross(T[iM20], "MA20");
+        if (T[iH] > 0 && p[1] <= T[iH] && q.px > T[iH]) fire("L", "NH"); if (T[iL] > 0 && p[1] >= T[iL] && q.px < T[iL]) fire("S", "NL"); }
+      const mn = Math.min(...H.filter(x => now - x[0] <= 5 * 60e3).map(x => x[1])), mx = Math.max(...H.filter(x => now - x[0] <= 5 * 60e3).map(x => x[1]));
+      if (isFinite(mn) && q.px >= mn * 1.02) fire("L", "JMP"); if (isFinite(mx) && q.px <= mx * .98) fire("S", "JMP");
+      const r3 = H.slice(-3).map(x => x[1]).concat(q.px);
+      if (r3.length == 4 && r3.every((v, i) => !i || v > r3[i - 1]) && q.px / r3[0] >= 1.008) fire("L", "RUN");
+      if (r3.length == 4 && r3.every((v, i) => !i || v < r3[i - 1]) && q.px / r3[0] <= .992) fire("S", "RUN");
+      if (q.w > 0 && p[1] <= q.w && q.px > q.w) fire("L", "LDO"); if (q.u > 0 && p[1] >= q.u && q.px < q.u) fire("S", "LUO");
+      if (q.tv >= 500 && q.v != p[2]) { if (q.a > 0 && q.px >= q.a) fire("L", "BIG", `${fmt(q.tv, 0)} 張`); else if (q.b > 0 && q.px <= q.b) fire("S", "BIG", `${fmt(q.tv, 0)} 張`); }
+    }
+    H.push([now, q.px, q.v]);
+  }
+  SIG.n = Object.keys(Q).length; SIG.last = `${tm} 更新・監看 ${SIG.n} 檔（市值前 300 大＋你的雷達名單）`;
+  if (neu) sigSave(); sigPaint();
+}
+function sigSpark(a, up){ if (!a || a.length < 2) return ""; const lo = Math.min(...a), hi = Math.max(...a), r = hi - lo || 1;
+  return `<svg viewBox="0 0 70 30"><polyline points="${a.map((v, i) => `${(i / (a.length - 1) * 68 + 1).toFixed(1)},${(28 - (v - lo) / r * 26).toFixed(1)}`).join(" ")}" fill="none" stroke="${up ? "#CF3A3A" : "#1A8F57"}" stroke-width="1.6"/></svg>`; }
+function sigPaint(){
+  const host = $("#sigBox"); if (!host || !SIG) return;
+  const T = SIGT[SIG.side], L = SIG.L.filter(x => x.side == SIG.side), cnt = k => L.filter(x => x.k == k).length, show = (SIG.cat == "ALL" ? L : L.filter(x => x.k == SIG.cat)).slice(0, 150);
+  host.innerHTML = `<div class="box"><div class="sig-hd"><h2 class="sec" style="margin:0">📡 全市場盤中訊號 <small>不用加入雷達，自動掃描大型股的多空訊號</small></h2>
+      <div class="sig-ls"><button class="l ${SIG.side == "L" ? "on" : ""}" data-s="L">多</button><button class="s ${SIG.side == "S" ? "on" : ""}" data-s="S">空</button></div></div>
+    <div class="sig-cat"><button data-k="ALL" class="${SIG.cat == "ALL" ? "on" : ""}">綜合<i>${L.length}</i></button>${T.map(([k, n]) => `<button data-k="${k}" class="${SIG.cat == k ? "on" : ""}">${n.replace("股價", "")}<i>${cnt(k)}</i></button>`).join("")}</div>
+    <p class="sig-st">${SIG.last || "載入中…"}</p>
+    ${show.length ? `<div class="sig-tl">${show.map(x => `<div class="sig-it"><time>${x.t}</time><div class="sig-c" data-c="${x.c}"><div class="nm"><b>${esc(x.nm || x.c)}</b><small>${x.c}</small></div>${sigSpark(x.sp, x.pc >= 0)}<div><div class="px" style="color:${UPC(x.pc)}">${fmt(x.px, x.px >= 100 ? 1 : 2)}<small>${x.pc >= 0 ? "+" : ""}${fmt(x.pc, 2)}%</small></div><div class="lb" style="color:${SIG.side == "L" ? "#CF3A3A" : "#1A8F57"}">${(T.find(z => z[0] == x.k) || [, ""])[1]}${x.x ? `（${x.x}）` : ""}</div></div></div></div>`).join("")}</div>`
+      : `<p class="mknote">${rdSession().open ? "還沒有訊號。開著這一頁，每 30 秒掃描一次，出現訊號會即時列在這裡。" : "今天還沒有紀錄。盤中打開這一頁就會開始偵測。"}</p>`}
+    <p class="mknote">👶 白話：突破／跌破週線、月線＝股價穿過 5 日或 20 日平均成本；創 10 日新高／新低＝比前 10 天收盤都高（低）；連續拉升／殺低＝連 3 次報價都往同方向走；瞬間急拉／急殺＝5 分鐘內漲跌 2%；外盤／內盤大單＝單筆 500 張以上、以賣價（買價）成交。訊號是即時抓到就記下，不代表一定會續漲續跌，只是提醒你「有動靜」。</p></div>`;
+  host.querySelectorAll(".sig-ls button").forEach(b => b.onclick = () => { SIG.side = b.dataset.s; SIG.cat = "ALL"; sigPaint(); });
+  host.querySelectorAll(".sig-cat button").forEach(b => b.onclick = () => { SIG.cat = b.dataset.k; sigPaint(); });
+  host.querySelectorAll(".sig-c").forEach(b => b.onclick = () => openStock(b.dataset.c));
 }
 </script>
 </body>

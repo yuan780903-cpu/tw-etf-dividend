@@ -53,7 +53,7 @@ def analyze(c):
     trend = "多頭排列" if bull else "空頭排列" if bear else "均線糾結" if max(m5, m10, m20) / min(m5, m10, m20) < 1.015 else "整理"
     R = lambda x, n=2: None if x is None else round(x, n)
     return [sc, s, trend, R(r, 0), R(dist, 1), R((px / c[-6] - 1) * 100, 1), R((px / c[-21] - 1) * 100, 1), R(m20), R(m60), R(lo20), R(hi20),
-            "gold" if gold else "dead" if dead else "", R(m120)]
+            "gold" if gold else "dead" if dead else "", R(m120), R(m5), R(max(c[-10:])), R(min(c[-10:]))]   # 週線、10日最高/最低收盤(盤中多空訊號用)
 
 def main():
     if not os.path.isdir(RAW): print("沒有 breadth raw,略過 tech.json"); return
@@ -70,7 +70,7 @@ def main():
         if a: out[code] = a
     cnt = {k: sum(1 for v in out.values() if v[1] == k) for k in SIG}
     fh.save(os.path.join(DATA, "tech.json"), dict(updated=dt.datetime.now().strftime("%Y-%m-%d %H:%M"), d=files[-1][:10], sig=SIG,
-            cols=["技術分數", "訊號", "均線", "RSI", "離月線%", "5日%", "20日%", "月線", "季線", "20日支撐", "20日壓力", "MACD交叉", "半年線"], s=out, cnt=cnt,
+            cols=["技術分數", "訊號", "均線", "RSI", "離月線%", "5日%", "20日%", "月線", "季線", "20日支撐", "20日壓力", "MACD交叉", "半年線", "週線", "10日高", "10日低"], s=out, cnt=cnt,
             note="以每日收盤價計算;月線=20日均線、季線=60日均線、半年線=120日均線;支撐/壓力=近20日最低/最高收盤"))
     print("tech.json:", len(out), "檔", "、".join(f"{SIG[k]} {v}" for k, v in cnt.items()))
 
