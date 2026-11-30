@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.11.30.3">
+<meta name="app-version" content="v2026.11.30.4">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -1988,6 +1988,12 @@ button{-webkit-tap-highlight-color:transparent}
 .blv-in{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.blv-in div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
 .blv-in small{display:block;font-size:12.5px;color:var(--sub);font-weight:700}.blv-in b{display:block;font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}.blv-in i{font-style:normal;font-size:12px;color:var(--sub)}
 @media(max-width:860px){.blv-g{grid-template-columns:1fr}.blv-in{grid-template-columns:repeat(2,1fr)}}
+
+/* ③ 線型視窗:專業技術線圖 */
+.la-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;font-weight:700;margin:4px 0 2px;align-items:center;font-variant-numeric:tabular-nums}
+.la-leg button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:2px 9px;font-weight:800;font-size:12.5px;cursor:pointer}
+.la-mae{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.la-mae input{width:52px;padding:3px 6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-weight:800}
+#laSub small{margin-right:4px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="巴菲遠">
@@ -1997,7 +2003,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.11.30.3</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.11.30.4</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2156,7 +2162,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.11.30.3</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.11.30.4</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -3824,7 +3830,8 @@ function keyUI(){
 /* ================= 線型分析(民間常用技術分析) =================
    輸入日 K [{d,o,h,l,c,v}],自動找:轉折點、趨勢線、W底/M頭/頭肩/三角收斂/箱型、均線排列、扣抵、葛蘭碧八大法則、跳空缺口、K線組合、量價、黃金分割
    輸出:findings(白話講解) + shapes(畫在 K 線圖上) */
-const LA = {bars: null, name: "", code: "TAIEX", n: 120, show: {ma: true, tl: true, pat: true, gap: true, fib: false}};
+const LA = {bars: null, name: "", code: "TAIEX", n: 120, show: {ma: true, tl: true, pat: true, gap: true, fib: false}, tf: "D", D: null, ma: laLS("bfy_la_ma", [5, 10, 20]), sub: laLS("bfy_la_sub", ["VOL", "KD"]), inst: null};
+function laLS(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) && v.length ? v : d; } catch (e) { return d; } }
 function laSMA(c, n){ return c.map((_, i) => i >= n - 1 ? c.slice(i - n + 1, i + 1).reduce((s, x) => s + x, 0) / n : null); }
 function laPivots(B, thr){            // ZigZag:價格反轉超過 thr 才確認一個轉折點
   const P = []; let dir = 0, hiI = 0, loI = 0, ext = 0;
@@ -3962,7 +3969,7 @@ function laAnalyze(B){
 
 /* ---------- K 線圖 ---------- */
 function laChart(el, B, R){
-  const N = Math.min(LA.n, B.length), o = B.length - N, V = B.slice(o), W = 1000, H1 = 340, H2 = 80, G = 14, P = {l: 8, r: 70, t: 12}, H = P.t + H1 + G + H2 + 22;
+  const N = Math.min(LA.n, B.length), o = B.length - N, V = B.slice(o), SUB = laSubs(), W = 1000, H1 = 340, H2 = 86, G = 22, P = {l: 8, r: 70, t: 12}, H = P.t + H1 + SUB.length * (G + H2) + 22, IND = laInd(B);
   const xs = (W - P.l - P.r) / N, X = i => P.l + (i - o + .5) * xs;
   let lo = Math.min(...V.map(b => b.l)), hi = Math.max(...V.map(b => b.h));
   const span0 = hi - lo;                               // 滿足點太遠就不納入縱軸(避免整張圖被壓扁),改在邊緣標示
@@ -3978,8 +3985,8 @@ function laChart(el, B, R){
   if (LA.show.fib) R.S.filter(s => s.k == "fib").forEach(s => s.levels.forEach((v, j) => g += `<line x1="${X(Math.max(o, s.x1))}" x2="${W - P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#d97706" stroke-dasharray="2 4"/><text x="${X(Math.max(o, s.x1)) + 4}" y="${Y(v) - 3}" font-size="11" fill="#d97706">${s.r[j]} ・ ${f0(v)}</text>`));
   V.forEach((b, j) => { const i = o + j, up = b.c >= b.o, col = up ? "#ef4444" : "#16a34a", w = Math.max(1.2, xs * .62);
     g += `<line x1="${X(i)}" x2="${X(i)}" y1="${Y(b.h)}" y2="${Y(b.l)}" stroke="${col}" stroke-width="1"/><rect x="${X(i) - w / 2}" y="${Y(Math.max(b.o, b.c))}" width="${w}" height="${Math.max(1, Math.abs(Y(b.o) - Y(b.c)))}" fill="${col}"/>`;
-    if (b.v) g += `<rect x="${X(i) - w / 2}" y="${YV(b.v)}" width="${w}" height="${P.t + H1 + G + H2 - YV(b.v)}" fill="${col}" opacity=".45"/>`; });
-  if (LA.show.ma) [[5, "#f59e0b"], [20, "#7c3aed"], [60, "#0ea5e9"]].forEach(([k, c]) => { const m = R.ma[k];
+    });
+  if (LA.show.ma) LA.ma.forEach((k, q) => { const m = IND.ma[q], c = LAC[q];
     g += `<path d="${V.map((_, j) => m[o + j] == null ? "" : `${j && m[o + j - 1] != null ? "L" : "M"}${X(o + j).toFixed(1)},${Y(m[o + j]).toFixed(1)}`).join("")}" fill="none" stroke="${c}" stroke-width="1.6"/>`; });
   if (LA.show.tl) R.S.filter(s => s.k == "tl").forEach(s => { const x1 = Math.max(o, s.x1), y1 = s.y1 + (s.y2 - s.y1) * (x1 - s.x1) / ((s.x2 - s.x1) || 1);
     g += `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(s.x2)}" y2="${Y(s.y2)}" stroke="${s.c}" stroke-width="2.4"/><text x="${X(s.x2) - 4}" y="${Y(s.y2) - 6}" text-anchor="end" font-size="12" font-weight="700" fill="${s.c}">${s.lb}</text>`; });
@@ -3989,6 +3996,7 @@ function laChart(el, B, R){
       ${s.out ? `<text x="${W - P.r - 4}" y="${s.target < lo ? P.t + H1 - 6 : P.t + 14}" text-anchor="end" font-size="11.5" font-weight="700" fill="#7c3aed">${s.target < lo ? "↓" : "↑"} 型態滿足點 ${f0(s.target)}（圖外）</text>` : `<line x1="${W - P.r - 90}" x2="${W - P.r}" y1="${Y(s.target)}" y2="${Y(s.target)}" stroke="#7c3aed" stroke-dasharray="3 3"/><text x="${W - P.r - 4}" y="${Y(s.target) - 4}" text-anchor="end" font-size="11" fill="#7c3aed">滿足點 ${f0(s.target)}</text>`}`; });
   R.S.filter(s => s.k == "h").forEach(s => g += `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(s.y)}" y2="${Y(s.y)}" stroke="${s.c}" stroke-dasharray="7 5" opacity=".8"/><text x="${P.l + 4}" y="${Y(s.y) + (s.c == "#16a34a" ? 14 : -5)}" font-size="11.5" font-weight="700" fill="${s.c}">${s.lb}</text>`);
   R.P.filter(p => p.i >= o && !p.open).forEach(p => g += `<text x="${X(p.i)}" y="${p.t == "H" ? Y(p.p) - 7 : Y(p.p) + 15}" text-anchor="middle" font-size="10.5" style="fill:var(--sub)">${f0(p.p)}</text>`);
+  g += laSubSvg(SUB, IND, B, o, V, X, xs, P.t + H1, G, H2, W, P);
   const step = Math.max(1, Math.round(N / 6));
   V.forEach((b, j) => { if (j % step == 0) g += `<text x="${X(o + j)}" y="${H - 5}" font-size="11" text-anchor="middle" style="fill:var(--sub)">${b.d.slice(2, 7).replace("-", "/")}</text>`; });
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%">${g}<line class="hv" y1="${P.t}" y2="${H - 20}" style="stroke:var(--ink)" opacity="0"/><rect class="hit" x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}" fill="transparent"/></svg>`;
@@ -3997,8 +4005,9 @@ function laChart(el, B, R){
     const i = Math.max(o, Math.min(B.length - 1, o + Math.floor((x - P.l) / xs))), b = B[i];
     hv.setAttribute("x1", X(i)); hv.setAttribute("x2", X(i)); hv.setAttribute("opacity", .3);
     tip.style.display = "block"; tip.style.left = Math.min(cx + 14, innerWidth - 200) + "px"; tip.style.top = ((ev.touches ? ev.touches[0].clientY : ev.clientY) - 10) + "px";
-    tip.innerHTML = `${b.d}<br>開 ${f0(b.o)}　高 ${f0(b.h)}<br>低 ${f0(b.l)}　收 <b>${f0(b.c)}</b>${b.v ? `<br>量 ${fmt(b.v)}` : ""}${R.ma[20][i] ? `<br>月線 ${f0(R.ma[20][i])}　季線 ${R.ma[60][i] ? f0(R.ma[60][i]) : "—"}` : ""}`; };
-  const hide = () => { tip.style.display = "none"; hv.setAttribute("opacity", 0); };
+    tip.innerHTML = `${b.d}<br>開 ${f0(b.o)}　高 ${f0(b.h)}<br>低 ${f0(b.l)}　收 <b>${f0(b.c)}</b>${b.v ? `<br>量 ${fmt(b.v)}` : ""}${laTipInd(IND, i, f0)}`; laLeg(IND, i, f0); };
+  const hide = () => { tip.style.display = "none"; hv.setAttribute("opacity", 0); laLeg(IND, B.length - 1, f0); };
+  laLeg(IND, B.length - 1, f0);
   const hit = el.querySelector(".hit"); hit.onmousemove = show; hit.onmouseleave = hide; hit.ontouchmove = show; hit.ontouchend = hide;
 }
 
@@ -4009,14 +4018,14 @@ async function laLoad(code){
     let B, name;
     if (code == "TAIEX") { const t = await getJ("taiex"); B = t.map(r => ({d: r[0], o: r[1], h: r[2], l: r[3], c: r[4], v: r[5] / 1e5})); name = "加權指數"; }
     else {
-      const st0 = new Date(Date.now() - 560 * 864e5).toISOString().slice(0, 10);
+      const st0 = new Date(Date.now() - ({M: 4400, W: 1500}[LA.tf] || 560) * 864e5).toISOString().slice(0, 10);   // 週 K 抓 4 年、月 K 抓 12 年
       const d = await fetch(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=${encodeURIComponent(code)}&start_date=${st0}`).then(r => r.json());
       if (!d.data || d.data.length < 80) throw new Error(d.msg && d.msg != "success" ? d.msg : "找不到這個代號，或上市時間太短");
       B = d.data.filter(r => r.close > 0).map(r => ({d: r.date, o: r.open, h: r.max, l: r.min, c: r.close, v: r.Trading_Volume / 1000}));
       if (!LA.names) LA.names = fetch("https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInfo").then(r => r.json()).then(j => Object.fromEntries((j.data || []).map(x => [x.stock_id, x.stock_name]))).catch(() => ({}));
       name = (await LA.names)[code] || code;
     }
-    LA.bars = B; LA.code = code; LA.name = name; $("#laMsg").textContent = ""; laDraw();
+    LA.D = B; LA.code = code; LA.name = name; LA.inst = null; LA.h60 = null; $("#laMsg").textContent = ""; await laTfBars(); laDraw();
   } catch (e) { $("#laMsg").textContent = "載入失敗：" + e.message; }
 }
 function laDraw(){
@@ -4037,15 +4046,23 @@ function laUI(){
       <form id="laF" class="la-f"><input id="laIn" placeholder="輸入股票代號，例如 2603" inputmode="numeric" autocomplete="off"><button>分析</button></form></div>
     <div class="la-bar"><div class="chips" id="laN">${[[60, "3 個月"], [120, "半年"], [250, "1 年"]].map(([k, n]) => `<span class="chip ${LA.n == k ? "on" : ""}" data-n="${k}">${n}</span>`).join("")}</div>
       <div class="chips" id="laS">${[["ma", "均線"], ["tl", "趨勢線"], ["pat", "型態"], ["gap", "缺口"], ["fib", "黃金分割"]].map(([k, n]) => `<span class="chip ${LA.show[k] ? "on" : ""}" data-s="${k}">${n}</span>`).join("")}</div></div>
+    <div class="la-bar"><div class="chips" id="laTf">${[["D", "日 K"], ["W", "週 K"], ["M", "月 K"], ["60", "60 分 K"]].map(([k, n]) => `<span class="chip ${LA.tf == k ? "on" : ""}" data-t="${k}">${n}</span>`).join("")}</div>
+      <div class="chips" id="laSub"><small style="color:var(--sub);font-weight:700">副圖（最多 2 個）</small>${LASUB.map(([k, n]) => `<span class="chip ${LA.sub.includes(k) ? "on" : ""}" data-u="${k}">${n}</span>`).join("")}</div></div>
     <div id="laHead" class="la-head"></div><span id="laMsg" class="mknote"></span>
+    <div class="la-leg" id="laLeg"></div>
     <div class="chart" id="laChart"></div>
-    <div class="legend" style="flex-wrap:wrap"><span><i style="background:#f59e0b"></i>5 日線</span><span><i style="background:#7c3aed"></i>月線</span><span><i style="background:#0ea5e9"></i>季線</span><span><i style="background:#dc2626"></i>上升趨勢線</span><span><i style="background:#16a34a"></i>下降趨勢線</span><span>紅K漲・綠K跌</span></div>
+    <div class="legend" style="flex-wrap:wrap"><span><i style="background:#dc2626"></i>上升趨勢線</span><span><i style="background:#16a34a"></i>下降趨勢線</span><span>紅K漲・綠K跌</span></div>
     <div id="laTags" class="la-tags"></div><div id="laProf" class="la-prof"></div>
     <h3 class="la-tt">👨‍🏫 老師講解（依序看：趨勢 → 型態 → 均線 → 扣抵 → 葛蘭碧 → 缺口 → K 線 → 量價 → 黃金分割）</h3><div id="laTalk"></div>`;
   $("#laQ").onclick = e => { const c = e.target.closest("[data-c]"); if (!c) return; $("#laQ").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x == c)); laLoad(c.dataset.c); };
   $("#laN").onclick = e => { const c = e.target.closest("[data-n]"); if (!c) return; LA.n = +c.dataset.n; $("#laN").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x == c)); if (LA.bars) laDraw(); };
   $("#laS").onclick = e => { const c = e.target.closest("[data-s]"); if (!c) return; LA.show[c.dataset.s] = !LA.show[c.dataset.s]; c.classList.toggle("on"); if (LA.bars) laDraw(); };
   $("#laF").onsubmit = e => { e.preventDefault(); const v = $("#laIn").value.trim().toUpperCase(); if (v) { $("#laQ").querySelectorAll(".chip").forEach(x => x.classList.remove("on")); laLoad(v); } };
+  $("#laTf").onclick = async e => { const c = e.target.closest("[data-t]"); if (!c || LA.tf == c.dataset.t) return; const old = LA.tf; LA.tf = c.dataset.t; $("#laTf").querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x == c));
+    if (LA.code != "TAIEX" && (LA.tf == "M" || LA.tf == "W") && old != LA.tf) laLoad(LA.code); else { await laTfBars(); laDraw(); } };
+  $("#laSub").onclick = async e => { const c = e.target.closest("[data-u]"); if (!c) return; const k = c.dataset.u;
+    LA.sub = LA.sub.includes(k) ? LA.sub.filter(x => x != k) : LA.sub.concat(k).slice(-2); try { localStorage.setItem("bfy_la_sub", JSON.stringify(LA.sub)); } catch (e) {}
+    $("#laSub").querySelectorAll("[data-u]").forEach(x => x.classList.toggle("on", LA.sub.includes(x.dataset.u))); if (LA.sub.includes("INST") && !LA.inst) await laInstLoad(); if (LA.bars) laDraw(); };
   laLoad(LA.code);
   scrUI();
 }
@@ -8494,6 +8511,83 @@ function blvPaint(){
       const p = pts[k], ch = p.c - T.prev; $("#blvL").setAttribute("x1", pl[k].x); $("#blvL").setAttribute("x2", pl[k].x); $("#blvL").style.display = "";
       $("#blvTip").innerHTML = `<b>${p.t}</b>　加權 <b style="color:${UPC(ch)}">${fmt(p.c, 2)}</b>（${ch >= 0 ? "+" : ""}${fmt(ch, 2)}，${ch >= 0 ? "+" : ""}${fmt(ch / T.prev * 100, 2)}%）`; };
     hit.addEventListener("mousemove", show); hit.addEventListener("touchmove", show, {passive: true}); }
+}
+
+/* ================= ③ 專業技術線圖(「📐 線型」視窗):週期、自訂均線、副圖指標 ================= */
+const LAC = ["#f59e0b", "#0ea5e9", "#d946ef"], LASUB = [["VOL", "成交量"], ["KD", "KD"], ["RSI", "RSI"], ["MACD", "MACD"], ["INST", "外資・投信"]];
+function laSubs(){ return LA.sub.filter(k => LASUB.some(x => x[0] == k)).slice(0, 2); }
+async function laTfBars(){
+  const D = LA.D || [];
+  if (LA.tf == "60") {
+    if (!LA.h60) { try { const sy = LA.code == "TAIEX" ? ["%5ETWII"] : [LA.code + ".TW", LA.code + ".TWO"]; let x = null;
+        for (const s of sy) { const j = await yc(s, "range=3mo&interval=60m"); x = j && j.chart && j.chart.result && j.chart.result[0]; if (x && x.timestamp && x.timestamp.length) break; }
+        const q = x.indicators.quote[0], off = x.meta.gmtoffset || 28800;
+        LA.h60 = x.timestamp.map((t, i) => ({d: new Date((t + off) * 1000).toISOString().slice(0, 16).replace("T", " "), o: q.open[i], h: q.high[i], l: q.low[i], c: q.close[i], v: (q.volume[i] || 0) / (LA.code == "TAIEX" ? 1e5 : 1000)})).filter(b => b.c != null && b.o != null);
+      } catch (e) { LA.h60 = []; } }
+    LA.bars = LA.h60.length > 20 ? LA.h60 : D; if (LA.h60.length <= 20) $("#laMsg").textContent = "60 分 K 暫時抓不到，先顯示日 K";
+    return;
+  }
+  if (LA.tf == "D") { LA.bars = D; return; }
+  const key = d => { if (LA.tf == "M") return d.slice(0, 7); const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7)); return t.toISOString().slice(0, 10); };
+  const out = []; let cur = null;
+  D.forEach(b => { const k = key(b.d); if (!cur || cur.k != k) { cur = {k, d: b.d, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v || 0}; out.push(cur); } else { cur.h = Math.max(cur.h, b.h); cur.l = Math.min(cur.l, b.l); cur.c = b.c; cur.v += b.v || 0; cur.d = b.d; } });
+  LA.bars = out;
+}
+function laInd(B){
+  const C = B.map(b => b.c), n = B.length, I = {ma: LA.ma.map(k => C.map((_, i) => i + 1 >= k ? C.slice(i + 1 - k, i + 1).reduce((a, b) => a + b, 0) / k : null))};
+  const subs = laSubs();
+  if (subs.includes("KD")) { let k = 50, d = 50; I.K = []; I.D = []; B.forEach((b, i) => { const w = B.slice(Math.max(0, i - 8), i + 1), hh = Math.max(...w.map(x => x.h)), ll = Math.min(...w.map(x => x.l)), rsv = hh > ll ? (b.c - ll) / (hh - ll) * 100 : 50; k = k * 2 / 3 + rsv / 3; d = d * 2 / 3 + k / 3; I.K.push(k); I.D.push(d); }); }
+  if (subs.includes("RSI")) { const rsi = p => { let ag = 0, al = 0; return C.map((c, i) => { if (!i) return null; const ch = c - C[i - 1], g = Math.max(ch, 0), l = Math.max(-ch, 0);
+      if (i <= p) { ag += g / p; al += l / p; return i < p ? null : al ? 100 - 100 / (1 + ag / al) : 100; } ag = (ag * (p - 1) + g) / p; al = (al * (p - 1) + l) / p; return al ? 100 - 100 / (1 + ag / al) : 100; }); }; I.R6 = rsi(6); I.R12 = rsi(12); }
+  if (subs.includes("MACD")) { const ema = (A, p) => { let e = null; return A.map(v => e = e == null ? v : e + (v - e) * 2 / (p + 1)); }, e12 = ema(C, 12), e26 = ema(C, 26); I.DIF = C.map((_, i) => e12[i] - e26[i]); I.DEM = ema(I.DIF, 9); I.OSC = I.DIF.map((v, i) => v - I.DEM[i]); }
+  if (subs.includes("INST") && LA.inst) { const key = d => LA.tf == "M" ? d.slice(0, 7) : LA.tf == "W" ? (t => { t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7)); return t.toISOString().slice(0, 10); })(new Date(d.slice(0, 10) + "T00:00:00Z")) : d.slice(0, 10);
+    const agg = {}; Object.entries(LA.inst).forEach(([d, v]) => { const k = key(d); agg[k] = agg[k] || [0, 0]; agg[k][0] += v[0]; agg[k][1] += v[1]; });
+    I.FI = B.map(b => (agg[key(b.d)] || [null])[0]); I.IT = B.map(b => (agg[key(b.d)] || [null, null])[1]); if (LA.tf == "60") { I.FI = B.map(() => null); I.IT = B.map(() => null); } }
+  return I;
+}
+async function laInstLoad(){
+  try {
+    const st = new Date(Date.now() - ({M: 4400, W: 1500}[LA.tf] || 560) * 864e5).toISOString().slice(0, 10), T = LA.code == "TAIEX";
+    const j = await fetch(`https://api.finmindtrade.com/api/v4/data?dataset=${T ? "TaiwanStockTotalInstitutionalInvestors" : "TaiwanStockInstitutionalInvestorsBuySell&data_id=" + encodeURIComponent(LA.code)}&start_date=${st}`).then(r => r.json());
+    const o = {}; (j.data || []).forEach(r => { const v = (r.buy - r.sell) / (T ? 1e8 : 1000), x = o[r.date] = o[r.date] || [0, 0];
+      if (/^Foreign_Investor$|^Foreign_Dealer_Self$/.test(r.name)) x[0] += v; else if (r.name == "Investment_Trust") x[1] += v; });
+    LA.inst = o;
+  } catch (e) { LA.inst = {}; }
+}
+function laSubSvg(SUB, I, B, o, V, X, xs, top, G, H2, W, P){
+  let g = "";
+  SUB.forEach((k, q) => {
+    const y0 = top + G + q * (G + H2), y1 = y0 + H2, w = Math.max(1.2, xs * .62), lab = (t, c) => `<text x="${P.l + 2}" y="${y0 - 6}" font-size="12" font-weight="800" fill="${c || "var(--sub)"}">${t}</text>`;
+    g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y1}" y2="${y1}" stroke="var(--line)"/>`;
+    const line = (A, lo, hi, c) => `<path d="${V.map((_, j) => A[o + j] == null ? "" : `${j && A[o + j - 1] != null ? "L" : "M"}${X(o + j).toFixed(1)},${(y1 - (A[o + j] - lo) / ((hi - lo) || 1) * H2).toFixed(1)}`).join("")}" fill="none" stroke="${c}" stroke-width="1.5"/>`;
+    const lvl = (v, lo, hi, t) => `<line x1="${P.l}" x2="${W - P.r}" y1="${y1 - (v - lo) / (hi - lo) * H2}" y2="${y1 - (v - lo) / (hi - lo) * H2}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${W - P.r + 6}" y="${y1 - (v - lo) / (hi - lo) * H2 + 4}" font-size="11" fill="var(--sub)">${t}</text>`;
+    if (k == "VOL") { const vm = Math.max(...V.map(b => b.v || 0)) || 1; g += lab("成交量");
+      V.forEach((b, j) => { if (b.v) g += `<rect x="${X(o + j) - w / 2}" y="${y1 - b.v / vm * H2}" width="${w}" height="${b.v / vm * H2}" fill="${b.c >= b.o ? "#ef4444" : "#16a34a"}" opacity=".55"/>`; });
+      g += `<text x="${W - P.r + 6}" y="${y0 + 10}" font-size="11" fill="var(--sub)">${fmt(vm, 0)}</text>`; }
+    if (k == "KD" && I.K) g += lab("KD(9)") + lvl(80, 0, 100, "80") + lvl(20, 0, 100, "20") + line(I.K, 0, 100, "#f59e0b") + line(I.D, 0, 100, "#0ea5e9");
+    if (k == "RSI" && I.R6) g += lab("RSI") + lvl(70, 0, 100, "70") + lvl(30, 0, 100, "30") + line(I.R6, 0, 100, "#f59e0b") + line(I.R12, 0, 100, "#0ea5e9");
+    if (k == "MACD" && I.DIF) { const vs = V.map((_, j) => [I.DIF[o + j], I.DEM[o + j], I.OSC[o + j]]).flat(), m = Math.max(...vs.map(Math.abs)) || 1, z = y1 - H2 / 2;
+      g += lab("MACD(12,26,9)") + `<line x1="${P.l}" x2="${W - P.r}" y1="${z}" y2="${z}" stroke="var(--line)"/>` + V.map((_, j) => { const v = I.OSC[o + j], h = Math.abs(v) / m * H2 / 2; return `<rect x="${X(o + j) - w / 2}" y="${v >= 0 ? z - h : z}" width="${w}" height="${h}" fill="${v >= 0 ? "#ef4444" : "#16a34a"}" opacity=".5"/>`; }).join("") + line(I.DIF, -m, m, "#f59e0b") + line(I.DEM, -m, m, "#0ea5e9"); }
+    if (k == "INST") { g += lab(LA.code == "TAIEX" ? "外資・投信（億元）" : "外資・投信（張）");
+      if (!I.FI) g += `<text x="${(W - P.r) / 2}" y="${y0 + H2 / 2}" font-size="13" fill="var(--sub)" text-anchor="middle">${LA.tf == "60" ? "60 分 K 沒有法人資料" : "載入中…"}</text>`;
+      else { const vs = V.map((_, j) => [I.FI[o + j] || 0, I.IT[o + j] || 0]).flat(), m = Math.max(...vs.map(Math.abs)) || 1, z = y1 - H2 / 2, ww = w / 2;
+        g += `<line x1="${P.l}" x2="${W - P.r}" y1="${z}" y2="${z}" stroke="var(--line)"/>` + V.map((_, j) => [[I.FI[o + j], "#2563eb", -ww / 2], [I.IT[o + j], "#d946ef", ww / 2]].map(([v, c, dx]) => { if (!v) return ""; const h = Math.abs(v) / m * H2 / 2; return `<rect x="${X(o + j) + dx - ww / 2}" y="${v >= 0 ? z - h : z}" width="${ww}" height="${h}" fill="${c}" opacity=".7"/>`; }).join("")).join(""); } }
+  });
+  return g;
+}
+function laTipInd(I, i, f0){
+  let t = I.ma.map((m, q) => m[i] != null ? `<span style="color:${LAC[q]}">MA${LA.ma[q]} ${f0(m[i])}</span>` : "").filter(Boolean).join("　");
+  t = t ? "<br>" + t : "";
+  if (I.K) t += `<br>K ${fmt(I.K[i], 1)}　D ${fmt(I.D[i], 1)}`; if (I.R6) t += `<br>RSI6 ${fmt(I.R6[i], 1)}　RSI12 ${fmt(I.R12[i], 1)}`;
+  if (I.DIF) t += `<br>DIF ${fmt(I.DIF[i], 2)}　MACD ${fmt(I.DEM[i], 2)}`; if (I.FI && I.FI[i] != null) t += `<br>外資 ${sgn(I.FI[i], 0)}　投信 ${sgn(I.IT[i] || 0, 0)}`;
+  return t;
+}
+function laLeg(I, i, f0){
+  const el = $("#laLeg"); if (!el) return;
+  el.innerHTML = `${LA.show.ma ? I.ma.map((m, q) => `<span style="color:${LAC[q]}">MA${LA.ma[q]} ${m[i] != null ? f0(m[i]) : "—"}</span>`).join("") : ""}<button id="laMaBtn">⚙️ 均線天數</button>${I.K ? `<span>K <b style="color:#f59e0b">${fmt(I.K[i], 1)}</b> D <b style="color:#0ea5e9">${fmt(I.D[i], 1)}</b></span>` : ""}${I.R6 ? `<span>RSI6 <b style="color:#f59e0b">${fmt(I.R6[i], 1)}</b> RSI12 <b style="color:#0ea5e9">${fmt(I.R12[i], 1)}</b></span>` : ""}${I.DIF ? `<span>DIF <b style="color:#f59e0b">${fmt(I.DIF[i], 2)}</b> MACD <b style="color:#0ea5e9">${fmt(I.DEM[i], 2)}</b></span>` : ""}${I.FI && I.FI[i] != null ? `<span><b style="color:#2563eb">外資 ${sgn(I.FI[i], 0)}</b> <b style="color:#d946ef">投信 ${sgn(I.IT[i] || 0, 0)}</b></span>` : ""}`;
+  $("#laMaBtn").onclick = () => { el.innerHTML = `<span class="la-mae">均線天數：${LA.ma.map((k, q) => `<input type="number" min="2" max="240" value="${k}" style="border-color:${LAC[q]}">`).join("")}<button id="laMaOk">套用</button><button id="laMaRs">預設 5/10/20</button></span>`;
+    $("#laMaOk").onclick = () => { const v = [...el.querySelectorAll("input")].map(x => Math.round(+x.value)).filter(x => x >= 2 && x <= 240); if (v.length) { LA.ma = v; try { localStorage.setItem("bfy_la_ma", JSON.stringify(v)); } catch (e) {} } laDraw(); };
+    $("#laMaRs").onclick = () => { LA.ma = [5, 10, 20]; try { localStorage.removeItem("bfy_la_ma"); } catch (e) {} laDraw(); }; };
 }
 </script>
 </body>
