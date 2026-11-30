@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.11.30.1">
+<meta name="app-version" content="v2026.11.30.2">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -1577,39 +1577,6 @@ button{-webkit-tap-highlight-color:transparent}
 .nws-out a:hover{border-color:var(--gold)}
 .nws-none{font-size:13.5px;color:var(--sub);margin:6px 0}
 @media(max-width:700px){.nws-i{grid-template-columns:52px 1fr}.nws-i b{font-size:14px}}
-/* ===== 💱 美元兌台幣專區 ===== */
-#fxZone .box{margin-bottom:16px}
-.fxz-top{display:grid;grid-template-columns:minmax(220px,1.1fr) 2fr;gap:18px;align-items:stretch}
-.fxz-big{border-radius:16px;padding:16px 18px;color:#fff;background:linear-gradient(135deg,#0d1b4c,#1f3cff 70%,#4b6bff)}
-.fxz-big small{display:block;opacity:.8;font-size:12.5px;letter-spacing:.04em}
-.fxz-big b{display:block;font-size:44px;font-weight:900;line-height:1.1;margin:4px 0;font-variant-numeric:tabular-nums}
-.fxz-big em{font-style:normal;font-size:13.5px;opacity:.95}
-.fxz-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.fxz-kp div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
-.fxz-kp small{display:block;font-size:12px;color:var(--sub)}.fxz-kp b{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}.fxz-kp i{display:block;font-style:normal;font-size:12px;margin-top:2px}
-.fxz-up{color:#1A8F57}.fxz-dn{color:#CF3A3A}
-.fxz-rng{grid-column:1/-1;font-size:12.5px;color:var(--sub)}
-.fxz-bar{position:relative;height:8px;border-radius:99px;background:linear-gradient(90deg,#1A8F57,#F5C26B,#CF3A3A);margin:6px 0 2px}
-.fxz-bar i{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
-.fxz-read{margin:12px 0 0;font-size:14px;line-height:1.7;padding:10px 12px;border-radius:12px;background:var(--soft)}
-.fxz-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px;align-items:center}
-.fxz-chips button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 13px;font-weight:800;font-size:13px;cursor:pointer}
-.fxz-chips button.on{background:var(--brand,#2F5BEA);border-color:var(--brand,#2F5BEA);color:#fff}
-.fxz-chips span{margin-left:auto;font-size:12.5px;color:var(--sub)}
-.fxz-lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--sub);margin-bottom:4px}.fxz-lg b{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
-.fxz-lg i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:5px}
-.fxz-cv{position:relative}.fxz-cv svg{width:100%;height:auto;display:block;touch-action:pan-y}
-.fxz-tip{position:absolute;pointer-events:none;min-width:170px;max-width:290px;background:rgba(14,18,36,.94);color:#fff;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.55;box-shadow:0 10px 28px rgba(0,0,0,.3);display:none;z-index:5}
-.fxz-tip b{color:#F6D98E}.fxz-tip p{margin:4px 0 0;color:rgba(255,255,255,.85)}
-.fxz-ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.fxz-e{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel);cursor:pointer}
-.fxz-e:hover{border-color:var(--gold)}
-.fxz-e h4{margin:0 0 4px;font-size:14.5px;display:flex;justify-content:space-between;gap:8px}.fxz-e h4 small{font-weight:600;color:var(--sub);font-size:12px;white-space:nowrap}
-.fxz-e .nums{font-size:13px;font-variant-numeric:tabular-nums;margin-bottom:4px}
-.fxz-e p{margin:0;font-size:13px;line-height:1.6;color:var(--ink)}.fxz-e p.no{color:var(--sub)}
-.fxz-e a{font-size:12.5px;font-weight:700}
-.fxz-tb td,.fxz-tb th{text-align:right}.fxz-tb td:first-child,.fxz-tb th:first-child{text-align:left}
-@media(max-width:800px){.fxz-top{grid-template-columns:1fr}.fxz-big b{font-size:38px}.fxz-kp{grid-template-columns:repeat(3,1fr)}.fxz-kp b{font-size:16px}}
 /* ===== 🔔 我的配息提醒 ===== */
 #pfNtfBox h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#pfNtfBox h2 small{font-size:12px;color:var(--sub);font-weight:500}
 .pn-perm{margin-left:auto;border:1px solid var(--gold);background:none;color:var(--ink);border-radius:999px;padding:5px 12px;font-weight:800;font-size:12.5px;cursor:pointer;font-family:inherit}
@@ -1992,6 +1959,14 @@ button{-webkit-tap-highlight-color:transparent}
   background:linear-gradient(100deg,#c99a45,#f8e7b4 45%,#d4a952 70%,#f2dc9c);-webkit-background-clip:text;background-clip:text;color:transparent}
 .nycount.hit .nyb{font-family:"Noto Serif TC","Songti TC",serif;font-size:22px;font-weight:700;letter-spacing:.14em;color:#f4dc9a;text-shadow:0 0 18px rgba(240,200,110,.6)}
 @media(max-width:560px){.nycount{padding:9px 18px}.nycount .nyt{font-size:24px}}
+
+/* 💱 各國大盤視窗選「美元兌台幣」:疊加權指數、大波動與歷史事件 */
+.gxf-lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--sub);margin:2px 0 6px}.gxf-lg b{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:4px}.gxf-lg i{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+.gxf-ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;margin:6px 0 14px}
+.gxf-e{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--panel);font-size:13px;line-height:1.6}
+.gxf-e h4{margin:0 0 2px;font-size:14px;display:flex;justify-content:space-between;gap:6px}.gxf-e h4 small{color:var(--sub);font-weight:600;white-space:nowrap}
+.gxf-e p{margin:2px 0 0}.gxf-e .no{color:var(--sub)}
+.gxf-tip{display:block;margin-top:3px;font-size:12.5px;color:var(--ink)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="巴菲遠">
@@ -2001,7 +1976,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.11.30.1</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.11.30.2</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2029,7 +2004,7 @@ button{-webkit-tap-highlight-color:transparent}
 
   <div class="page" id="pg-vp"><div class="bd-wrap" id="xpBoard"><div class="bd-hd"><h2>📋 選股總表</h2><span>點卡片直接看名單</span></div><div class="bd" id="xpTiles"><div class="sk" style="height:120px;grid-column:1/-1"></div></div></div><div id="xpNav"></div><div id="xpKid"></div><div id="xpEx"></div><div id="xpDc"></div><div id="xpVs"></div><div id="xpQs"></div><div id="vp"></div><div id="xpCk"></div><div id="xpRv"></div><div id="xpRt"></div><div id="xpDv"></div><div id="xpEv"></div><div id="xpWl"></div><div id="xpRd"></div><div id="xpRk"></div><div id="xpPt"></div><div id="xpWh"></div><div id="xpBt"></div></div>
   <div class="page" id="pg-mkt"><div id="mkt"></div></div>
-  <div class="page" id="pg-macro"><div id="macFlash"></div><div id="fxZone"></div><div id="macro"></div></div>
+  <div class="page" id="pg-macro"><div id="macFlash"></div><div id="macro"></div></div>
 
   <div class="page" id="pg-learn"><div id="learn"></div></div>
 
@@ -2160,7 +2135,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.11.30.1</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.11.30.2</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -4413,7 +4388,7 @@ function gxChart(D, st){
     ${lab.map(i => `<text x="${X(i)}" y="${H - 6}" font-size="${11.5 * k}" fill="var(--sub)" text-anchor="${i == 0 ? "start" : i == B.length - 1 ? "end" : "middle"}">${D.intra ? B[i].d.slice(-5) : D.iv == "1mo" || D.iv == "1wk" ? B[i].d.slice(0, 7) : B[i].d.slice(2)}</text>`).join("")}
     ${baseY}
     <polygon points="${X(0)},${H - P.b} ${line} ${X(B.length - 1)},${H - P.b}" fill="url(#gxg)"/>
-    <polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>
+    <polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>${D.fx ? gxFxSvg(D, X, Y, H, P, W, k) : ""}
     ${vmx ? B.map((b, i) => `<rect x="${(X(i) - (W - P.l - P.r) / B.length * .35).toFixed(1)}" width="${Math.max(.8, (W - P.l - P.r) / B.length * .7).toFixed(1)}" y="${(H + VH - (b.v || 0) / vmx * (VH - 6)).toFixed(1)}" height="${((b.v || 0) / vmx * (VH - 6)).toFixed(1)}" fill="var(--sub)" opacity=".35"/>`).join("") : ""}
     <g id="gxHv" style="display:none"><line id="gxHl" y1="${P.t}" y2="${H - P.b}" stroke="var(--ink,#334)" stroke-width="1" opacity=".5"/><circle id="gxHc" r="4.5" fill="${col}" stroke="#fff" stroke-width="2"/></g>
     <rect x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}" fill="transparent" id="gxHit"/></svg>`;
@@ -4426,7 +4401,7 @@ function gxBind(D){
     const pl = svg.querySelector("polyline").points[i]; $("#gxHv").style.display = "";
     $("#gxHl").setAttribute("x1", pl.x); $("#gxHl").setAttribute("x2", pl.x); $("#gxHc").setAttribute("cx", pl.x); $("#gxHc").setAttribute("cy", pl.y);
     const st = gxStats(D, GX.sym), rr = (b.c / st.base - 1) * 100;
-    $("#gxTip").innerHTML = `<b>${b.d}</b>　收 <b class="num">${fmt(b.c, 2)}</b>　<span class="num ${pc(rr)}">${sgn(rr)}%（較區間起點）</span>${b.o != null ? `　<small>開 ${fmt(b.o, 2)}・高 ${fmt(b.h, 2)}・低 ${fmt(b.l, 2)}</small>` : ""}`;
+    $("#gxTip").innerHTML = `<b>${b.d}</b>　收 <b class="num">${fmt(b.c, 2)}</b>　<span class="num ${pc(rr)}">${sgn(rr)}%（較區間起點）</span>${b.o != null ? `　<small>開 ${fmt(b.o, 2)}・高 ${fmt(b.h, 2)}・低 ${fmt(b.l, 2)}</small>` : ""}${D.fx ? gxFxTip(D, i) : ""}`;
   };
   const hide = () => { $("#gxHv").style.display = "none"; $("#gxTip").innerHTML = $("#gxTip").dataset.def; };
   $("#gxHit").addEventListener("mousemove", show); $("#gxHit").addEventListener("touchmove", e => { show(e); }, {passive: true});
@@ -4434,7 +4409,8 @@ function gxBind(D){
 }
 async function gxLoad(){
   $("#gxBody").innerHTML = `<div class="sk" style="height:360px"></div>`;
-  try { GX.d = await gxFetch(GX.sym, GX.rg, GX.from, GX.to); GX.page = 40; gxPaint(); }
+  try { const [d, t] = await Promise.all([gxFetch(GX.sym, GX.rg, GX.from, GX.to), GX.sym == "TWD=X" && !/^(1d|5d)$/.test(GX.rg) ? gxFetch("^TWII", GX.rg, GX.from, GX.to).catch(() => null) : null]);
+    GX.d = d; if (t) gxFxPrep(d, t); GX.page = 40; gxPaint(); }
   catch (e) { $("#gxBody").innerHTML = `<p class="mknote">這個區間查不到資料，請換個區間或稍後再試（${e.message}）。</p>`; }
 }
 function gxPaint(){
@@ -4460,7 +4436,7 @@ function gxPaint(){
       <div class="gx-px"><b class="num">${f2(st.last)}</b><span class="num ${pc(st.chg)}">${st.chg >= 0 ? "+" : ""}${fmt(st.chg, 2)}（${sgn(st.pct)}%）</span><small>${rgName}</small></div></div>
     <div class="gx-tip" id="gxTip" data-def="${def.replace(/"/g, "&quot;")}">${def}</div>
     ${gxChart(D, st)}
-    <ul class="mk-say gx-say">${say.map(x => `<li>${x}</li>`).join("")}</ul>
+    <ul class="mk-say gx-say">${say.map(x => `<li>${x}</li>`).join("")}${D.fx ? gxFxSay(D) : ""}</ul>${D.fx ? gxFxMore(D) : ""}
     <div class="gx-k">${k.map(([a, b]) => `<div><small>${a}</small><b class="num">${b}</b></div>`).join("")}</div>
     <div class="gx-tb-hd"><h3>📋 區間明細（新 → 舊，共 ${rows.length} 筆）</h3><button class="lgo" id="gxCsv">⬇ 下載 CSV</button></div>
     <div class="gx-tw"><table class="gx-tb"><thead><tr><th>${D.intra ? "時間" : "日期"}</th><th>開盤</th><th>最高</th><th>最低</th><th>收盤</th><th>漲跌</th><th>漲跌%</th>${st.avgV ? "<th>成交量</th>" : ""}</tr></thead>
@@ -4668,7 +4644,7 @@ async function mcZQ(){
   return out.filter(o => o.r != null);
 }
 async function loadMacro(){
-  macFlashLoad(true); fxzLoad();
+  macFlashLoad(true);
   if (MC) return;
   $("#macro").innerHTML = `<div class="box"><div class="sk" style="height:180px"></div></div><div class="box"><div class="sk" style="height:320px"></div></div>`;
   MC = await getJ("macro");
@@ -8367,85 +8343,73 @@ function logoApply(){
   const f = document.getElementById("favLogo"); if (f && f.getAttribute("href") != u) f.href = u;
 }
 
-/* ================= 💱 美元兌台幣專區(data/fx.json,scripts/build_fx.py):匯率＋加權指數雙軸圖、大波動事件簿、每年對照 ================= */
-var FXZ, FXP;
-async function fxzLoad(){
-  const host = $("#fxZone"); if (!host || host.dataset.done) return;
-  host.innerHTML = `<div class="box"><div class="sk" style="height:300px"></div></div>`;
-  FXZ = await getJ("fx");
-  if (!FXZ) { host.innerHTML = ""; return; }
-  host.dataset.done = 1; try { FXP = localStorage.getItem("bfy_fxp") || "3y"; } catch (e) { FXP = "3y"; } fxzRender();
+
+/* ================= 💱 美元兌台幣 × 台股(併在大盤頁「各國大盤」視窗,選美元兌台幣時出現;資料即時向 Yahoo 抓,不另存檔) =================
+   疊加權指數、標出大波動(匯率紫、台股紅,金框＝有歷史事件)、事件簿、每年對照;GXEV 只收錄確定的歷史事件 */
+const GXEV = [["1985-09-22", "廣場協議", "美日德英法同意讓美元貶值，新台幣展開長達數年的大升值。"], ["1987-10-19", "黑色星期一", "美股道瓊單日重挫 22.6%，全球股市連鎖崩跌。"],
+ ["1990-02-12", "台股泡沫見頂", "台股攻上 12,682 點後泡沫破裂，8 個月內跌掉近八成。"], ["1995-07-21", "台海飛彈危機", "中國對台灣附近海域試射飛彈，台股、台幣同步重挫。"],
+ ["1996-03-08", "台海飛彈危機（第二波）", "總統大選前中國再度試射飛彈，國安基金進場穩定市場。"], ["1997-07-02", "亞洲金融風暴", "泰銖崩盤引爆亞洲貨幣危機，資金撤出亞洲。"],
+ ["1997-10-17", "央行放手讓台幣貶值", "亞洲金融風暴中央行停止護盤，新台幣急貶，台股同步大跌。"], ["1998-01-08", "印尼盾崩跌（金融風暴第二波）", "亞洲貨幣再度重貶，新台幣跌破 34 元。"],
+ ["1998-06-17", "美日聯手干預救日圓", "日圓跌到 8 年新低，美日罕見聯手買日圓，亞洲市場反彈。"], ["1998-10-07", "日圓兩天暴升", "避險基金平倉日圓套利部位，日圓狂升，亞洲貨幣跟著走強。"],
+ ["1999-07-09", "兩國論", "總統李登輝提出「特殊國與國關係」，兩岸緊張，台股連續重挫。"], ["1999-09-21", "九二一大地震", "台灣中部強震，台股停市數日，重新開盤後重挫。"],
+ ["2000-03-10", "網路泡沫破裂", "那斯達克見頂後崩跌，台股從萬點一路下跌。"], ["2000-03-18", "台灣首次政黨輪替", "選後股市震盪，國安基金進場護盤。"],
+ ["2001-09-11", "美國 911 恐攻", "紐約世貿大樓遭恐攻，美股停市一週，全球股市重挫。"], ["2003-04-24", "SARS 疫情", "台灣 SARS 疫情擴大，內需重創，台股急跌後反彈。"],
+ ["2004-03-22", "三一九槍擊案", "總統大選前發生槍擊案，選後首個交易日台股重挫。"], ["2007-08-09", "美國次貸危機", "美國次級房貸問題爆發，全球信用緊縮。"],
+ ["2008-09-15", "雷曼兄弟破產（金融海嘯）", "全球金融海嘯，外資大舉賣超、台幣急貶。"], ["2008-10-10", "金融海嘯全面擴散", "全球股市與新興市場貨幣同步崩跌，各國聯手降息救市。"],
+ ["2009-03-18", "聯準會擴大量化寬鬆", "聯準會大買公債與房貸債券，全球股市自谷底強勁反彈。"], ["2010-05-06", "歐債危機／美股閃電崩盤", "希臘債務危機延燒，美股盤中瞬間暴跌。"],
+ ["2011-08-05", "美國主權評等遭調降", "標普首次調降美國信用評等，全球股災。"], ["2013-05-22", "縮減購債恐慌", "聯準會暗示縮減量化寬鬆，新興市場資金外流、貨幣走貶。"],
+ ["2015-08-11", "人民幣突然貶值", "人民幣一次大貶，引發 8 月底全球股災，亞洲貨幣走弱。"], ["2016-06-24", "英國脫歐公投", "英國決定脫歐，英鎊重挫，全球股市大跌。"],
+ ["2018-03-22", "美中貿易戰開打", "美國對中國商品加徵關稅，貿易戰延燒到 2019 年。"], ["2018-10-11", "台股十月股災", "美債殖利率飆升、美股大跌，台股單日重挫 660 點。"],
+ ["2020-03-09", "疫情恐慌＋油價崩跌", "疫情擴散加上油價戰，美股觸發熔斷，全球股市重挫。"], ["2020-03-19", "新冠疫情股災見底", "台股跌到 8 千多點後，在各國大撒錢下展開大多頭。"],
+ ["2021-05-12", "台股盤中重挫逾千點", "美國通膨升溫加上台灣本土疫情爆發，台股盤中一度重挫約 1,400 點。"], ["2022-03-16", "聯準會開始暴力升息", "一年多內升息超過 5 個百分點，美元走強、台幣大貶、台股走空。"],
+ ["2022-11-10", "美國通膨降溫", "CPI 低於預期，市場預期升息放緩，美元大跌，台幣與台股大漲。"], ["2023-03-10", "矽谷銀行倒閉", "美國矽谷銀行擠兌倒閉，引發區域銀行危機疑慮。"],
+ ["2024-08-05", "日圓套利交易平倉", "日圓急升、全球套利資金平倉，台股單日跌 1,807 點，史上最大點數跌幅。"], ["2025-04-07", "美國對等關稅衝擊", "台股單日跌逾 2,000 點（近 10%），隨後關稅暫緩大反彈。"],
+ ["2025-05-02", "新台幣史上級急升", "壽險業與出口商急拋美元避險、市場傳美方要求亞洲貨幣升值，台幣兩個交易日大幅升值。"]];
+function gxFxPrep(D, T){
+  const md = D.B.map(b => b.c).sort((a, b) => a - b)[D.B.length >> 1];       // Yahoo 匯率偶爾有壞點(例:月 K 掉到 0),離中位數 35% 以上的丟掉
+  D.B = D.B.filter(b => b.c > md * .65 && b.c < md * 1.35); D.B.forEach(b => { if (b.l != null && (b.l < b.c * .8 || b.l <= 0)) b.l = null; if (b.h != null && b.h > b.c * 1.2) b.h = null; if (b.o != null && (b.o < b.c * .8 || b.o > b.c * 1.2)) b.o = null; });
+  const TB = T.B.slice().sort((a, b) => a.d < b.d ? -1 : 1); let j = -1;      // 兩邊週/月 K 的日期常差一兩天 → 取「當天或之前最近一筆」加權指數
+  D.B.forEach(b => { while (j + 1 < TB.length && TB[j + 1].d <= b.d.slice(0, 10)) j++; b.tx = j >= 0 && (Date.parse(b.d.slice(0, 10)) - Date.parse(TB[j].d)) / 864e5 <= 40 ? TB[j].c : null; });
+  const th = {"1d": [.9, 4.5], "1wk": [1.6, 7], "1mo": [3, 12]}[D.iv] || [1, 5], B = D.B, C = [];
+  for (let i = 1; i < B.length; i++) { const p = B[i - 1], c = B[i], fp = (c.c / p.c - 1) * 100, tp = c.tx && p.tx ? (c.tx / p.tx - 1) * 100 : null, sc = Math.max(Math.abs(fp) / th[0], tp == null ? 0 : Math.abs(tp) / th[1]);
+    if (sc >= 1) C.push({i, d: c.d, d0: p.d, f0: p.c, f1: c.c, fp, tp, sc, kind: Math.abs(fp) / th[0] >= (tp == null ? 0 : Math.abs(tp) / th[1]) ? "fx" : "tx"}); }
+  const gap = {"1d": 15, "1wk": 42, "1mo": 120}[D.iv] || 15, K = [];
+  C.sort((a, b) => b.sc - a.sc).forEach(c => { if (K.length < 30 && K.every(k => Math.abs(Date.parse(k.d) - Date.parse(c.d)) / 864e5 > gap)) K.push(c); });
+  K.forEach(c => { const a = Date.parse(c.d0) - 4 * 864e5, b = Date.parse(c.d) + 3 * 864e5, m = GXEV.filter(e => { const t = Date.parse(e[0]); return t >= a && t <= b; }).pop(); if (m) c.ev = m; });
+  D.fx = {mv: K.sort((a, b) => a.i - b.i)};
 }
-function fxzPct(a, b){ return (b / a - 1) * 100; }                 // a=過去、b=現在;台幣升值=美元兌台幣變小
-function fxzTwd(a, b){ const p = (a / b - 1) * 100, j = Math.abs(b - a); return {p, txt: `台幣${p >= 0 ? "升" : "貶"} ${j >= 1 ? j.toFixed(2) + " 元" : (j * 10).toFixed(1) + " 角"}（${Math.abs(p).toFixed(1)}%）`, cls: p >= 0 ? "fxz-up" : "fxz-dn"}; }
-function fxzRender(){
-  const F = FXZ, L = F.last, host = $("#fxZone");
-  const k = [["1 個月前", L.m1], ["1 年前", L.y1], ["5 年前", L.y5]].filter(x => x[1]);
-  const pos = (L.fx - L.lo52) / ((L.hi52 - L.lo52) || 1) * 100, y = fxzTwd(L.y1, L.fx);
-  const read = L.fx >= L.hi52 - (L.hi52 - L.lo52) * .15 ? "台幣接近一年來最弱。出口電子股換回台幣比較多（匯兌收益），但外資常是一邊賣股一邊把錢匯出，台股容易有賣壓。"
-    : L.fx <= L.lo52 + (L.hi52 - L.lo52) * .15 ? "台幣接近一年來最強。代表外資資金流入台灣，通常對台股有撐；但出口商匯兌損失變大，壽險業也有匯損壓力。"
-    : "台幣在一年區間的中間，對台股影響中性，主要看外資每天是買超還是賣超。";
-  host.innerHTML = `<div class="box"><h2 class="sec">💱 美元兌台幣專區 <small>匯率和台股放在一起看；線往上＝台幣變弱（1 美元要換更多台幣）</small></h2>
-    <div class="fxz-top"><div class="fxz-big"><small>美元兌台幣　${L.d.slice(5).replace("-", "/")}</small><b>${L.fx.toFixed(3)}</b><em>加權指數 ${L.taiex ? fmt(L.taiex, 0) : "—"}</em></div>
-      <div class="fxz-kp">${k.map(([n, v]) => { const t = fxzTwd(v, L.fx); return `<div><small>比${n}（${v.toFixed(2)}）</small><b class="${t.cls}">${t.p >= 0 ? "台幣升" : "台幣貶"}</b><i class="${t.cls}">${t.txt.replace(/^台幣[升貶] /, "")}</i></div>`; }).join("")}
-        <div class="fxz-rng">近一年區間 <b>${L.lo52.toFixed(2)}</b>（台幣最強）～ <b>${L.hi52.toFixed(2)}</b>（台幣最弱）<div class="fxz-bar"><i style="left:${Math.max(0, Math.min(100, pos)).toFixed(1)}%"></i></div>
-          歷史最弱 ${L.allhi[1]}（${L.allhi[0].slice(0, 7).replace("-", "/")}）・歷史最強 ${L.alllo[1]}（${L.alllo[0].slice(0, 7).replace("-", "/")}）</div></div></div>
-    <p class="fxz-read">💡 ${read}${F.corr10 != null ? `<br>📐 近 10 年每週資料：台幣升值的那幾週，台股多半也上漲（相關係數 <b>${F.corr10}</b>，${F.corr10 >= .3 ? "明顯同方向" : F.corr10 >= .1 ? "略為同方向" : "關係不明顯"}）——外資買台股要先換台幣，所以「台幣升＋台股漲」常一起出現。` : ""}</p></div>
-  <div class="box"><h3 class="mm-h3">📈 匯率 × 加權指數走勢 <small>點圖上的圓點看當時發生什麼事</small></h3>
-    <div class="fxz-chips">${[["3m", "3 個月"], ["1y", "1 年"], ["3y", "3 年"], ["10y", "10 年"], ["all", "全部（1983～）"]].map(([v, n]) => `<button data-p="${v}" class="${FXP == v ? "on" : ""}">${n}</button>`).join("")}<span>${esc(F.src)}</span></div>
-    <div class="fxz-lg"><span><b style="background:#2F5BEA"></b>美元兌台幣（左軸）</span><span><b style="background:#E07B20"></b>加權指數（右軸${["10y", "all"].includes(FXP) ? "，對數刻度" : ""}）</span><span><i style="background:#7C3AED"></i>匯率大波動</span><span><i style="background:#E5484D"></i>台股大波動</span><span><i style="background:#fff;border:2px solid #C9A24E"></i>有歷史事件</span></div>
-    <div class="fxz-cv" id="fxzCv"></div></div>
-  <div class="box"><h3 class="mm-h3">📌 大波動事件簿 <small>單週台幣升貶 1.6% 以上、或台股漲跌 7% 以上（6 週內只列最大的一次），新到舊</small></h3>
-    <div class="fxz-ev">${F.moves.slice().reverse().map(m => { const t = fxzTwd(m.fx0, m.fx1);
-      return `<div class="fxz-e" data-d="${m.d}"><h4><span>${m.ev ? esc(m.ev.t) : (m.kind == "fx" ? "匯率大波動" : "台股大波動")}</span><small>${m.d0.replace(/-/g, "/")}～${m.d.slice(5).replace("-", "/")}</small></h4>
-        <div class="nums">💱 ${m.fx0} → ${m.fx1}　<b class="${t.cls}">${t.txt}</b>${m.tp != null ? `　📊 台股 <b class="${m.tp >= 0 ? "fxz-up" : "fxz-dn"}" style="color:${m.tp >= 0 ? "#CF3A3A" : "#1A8F57"}">${m.tp >= 0 ? "+" : ""}${m.tp}%</b>` : ""}</div>
-        ${m.ev ? `<p>${esc(m.ev.why)}</p>` : `<p class="no">這週沒有收錄的重大事件。<a href="https://www.google.com/search?q=${encodeURIComponent((m.kind == "fx" ? "新台幣 匯率 " : "台股 大跌 大漲 ") + m.d.slice(0, 7).replace("-", "年") + "月")}" target="_blank" rel="noopener">查當時新聞 ↗</a></p>`}</div>`; }).join("")}</div></div>
-  <div class="box"><h3 class="mm-h3">📅 每年對照：台幣升貶 vs 台股漲跌 <small>年初到年底；台幣「升」＝美元兌台幣變小</small></h3>
-    <div class="gx-tw" style="max-height:420px"><table class="gx-tb fxz-tb"><thead><tr><th>年份</th><th>年初→年底</th><th>台幣</th><th>全年區間</th><th>台股</th><th>方向</th></tr></thead><tbody>
-    ${F.yr.slice().reverse().map(r => { const t = fxzTwd(r.fx0, r.fx1), same = r.tx == null ? "" : (t.p >= 0) == (r.tx >= 0) ? "同向" : "反向";
-      return `<tr><td><b>${r.y}</b></td><td class="num">${r.fx0} → ${r.fx1}</td><td class="num ${t.cls}">${t.p >= 0 ? "升" : "貶"} ${Math.abs(t.p).toFixed(1)}%</td><td class="num">${r.lo}～${r.hi}</td><td class="num" style="color:${r.tx == null ? "inherit" : r.tx >= 0 ? "#CF3A3A" : "#1A8F57"}">${r.tx == null ? "—" : (r.tx >= 0 ? "+" : "") + r.tx + "%"}</td><td>${same}</td></tr>`; }).join("")}</tbody></table></div>
-    <p class="mknote">👶 白話：外資買台股要先把美元換成台幣，所以外資大買的年份常是「台幣升、台股漲」一起來；反過來外資撤退時「台幣貶、台股跌」。但也有例外（例如台幣升太多，出口股獲利被匯損吃掉）。</p></div>`;
-  host.querySelectorAll(".fxz-chips button").forEach(b => b.onclick = () => { FXP = b.dataset.p; try { localStorage.setItem("bfy_fxp", FXP); } catch (e) {} fxzRender(); });
-  host.querySelectorAll(".fxz-e").forEach(e => e.onclick = ev => { if (ev.target.closest("a")) return; const d = e.dataset.d, yrs = (Date.now() - Date.parse(d)) / 31557600000;
-    FXP = yrs < .25 ? "3m" : yrs < 1 ? "1y" : yrs < 3 ? "3y" : yrs < 10 ? "10y" : "all"; fxzRender(); setTimeout(() => { $("#fxzCv").scrollIntoView({behavior: "smooth", block: "center"}); fxzFocus(d); }, 50); });
-  fxzChart();
+function gxFxSvg(D, X, Y, H, P, W, k){
+  const B = D.B, tv = B.map(b => b.tx).filter(Boolean); if (tv.length < 2) return "";
+  const lo = Math.min(...tv), hi = Math.max(...tv), pd = (hi - lo) * .06 || 1, YT = v => P.t + (1 - (v - lo + pd) / (hi - lo + 2 * pd)) * (H - P.t - P.b);
+  let pt = ""; B.forEach((b, i) => { if (b.tx) pt += `${pt ? "L" : "M"}${X(i).toFixed(1)} ${YT(b.tx).toFixed(1)}`; });
+  const dots = D.fx.mv.map(m => { const b = B[m.i], x = X(m.i), y = m.kind == "fx" ? Y(b.c) : YT(b.tx), c = m.kind == "fx" ? "#7C3AED" : "#E5484D";
+    return `${m.ev ? `<circle cx="${x}" cy="${y}" r="${9 * k}" fill="none" stroke="#C9A24E" stroke-width="2.4"/>` : ""}<circle cx="${x}" cy="${y}" r="${5.5 * k}" fill="${c}" stroke="#fff" stroke-width="1.5"/>`; }).join("");
+  return `<path d="${pt}" fill="none" stroke="#E07B20" stroke-width="1.6" opacity=".8"/><text x="${P.l + 4}" y="${YT(hi) - 4}" font-size="${11 * k}" fill="#E07B20">加權 ${fmt(hi, 0)}</text><text x="${P.l + 4}" y="${YT(lo) + 13 * k}" font-size="${11 * k}" fill="#E07B20">加權 ${fmt(lo, 0)}</text>${dots}`;
 }
-var FXC;
-function fxzChart(){
-  const F = FXZ, days = {"3m": 92, "1y": 366, "3y": 1100, "10y": 3653}[FXP], cut = days ? new Date(Date.now() - days * 864e5).toISOString().slice(0, 10) : "";
-  const R = (days && days <= 1100 ? F.dy : F.wk).filter(r => r[0] >= cut), n = R.length; if (n < 3) return;
-  const W = 1000, H = 380, l = 52, r = 66, t = 14, b = 30, cw = W - l - r, ch = H - t - b, logT = ["10y", "all"].includes(FXP);
-  const fv = R.map(x => x[1]), fmin = Math.min(...fv), fmax = Math.max(...fv), fp = (fmax - fmin) * .06 || .1;
-  const tv = R.map(x => x[2]).filter(Boolean), T = v => logT ? Math.log(v) : v, tmin = tv.length ? T(Math.min(...tv)) : 0, tmax = tv.length ? T(Math.max(...tv)) : 1, tp = (tmax - tmin) * .06 || 1;
-  const X = i => l + i / (n - 1) * cw, YF = v => t + (1 - (v - fmin + fp) / (fmax - fmin + 2 * fp)) * ch, YT = v => t + (1 - (T(v) - tmin + tp) / (tmax - tmin + 2 * tp)) * ch;
-  const pf = R.map((x, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${YF(x[1]).toFixed(1)}`).join("");
-  let pt = "", pen = false; R.forEach((x, i) => { if (!x[2]) { pen = false; return; } pt += `${pen ? "L" : "M"}${X(i).toFixed(1)} ${YT(x[2]).toFixed(1)}`; pen = true; });
-  const grid = [0, .25, .5, .75, 1].map(k => { const y = t + k * ch, fvv = fmax + fp - k * (fmax - fmin + 2 * fp), tvv = tmax + tp - k * (tmax - tmin + 2 * tp);
-    return `<line x1="${l}" x2="${W - r}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${l - 6}" y="${y + 4}" text-anchor="end" font-size="12" fill="#2F5BEA">${fvv.toFixed(fmax - fmin < 3 ? 2 : 1)}</text>${tv.length ? `<text x="${W - r + 6}" y="${y + 4}" font-size="12" fill="#E07B20">${fmt(logT ? Math.exp(tvv) : tvv, 0)}</text>` : ""}`; }).join("");
-  const span = (Date.parse(R[n - 1][0]) - Date.parse(R[0][0])) / 864e5, ticks = []; let last = "";
-  R.forEach((x, i) => { const key = span > 1500 ? x[0].slice(0, 4) : x[0].slice(0, 7); if (key != last) { last = key; ticks.push([i, span > 1500 ? key : (+x[0].slice(5, 7) == 1 || !ticks.length ? x[0].slice(0, 4) + "/" : "") + +x[0].slice(5, 7) + "月"]); } });
-  const step = Math.ceil(ticks.length / (innerWidth < 700 ? 5 : 10)), tk = ticks.filter((_, j) => j % step == 0).map(([i, s]) => `<text x="${X(i)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--sub)">${s}</text>`).join("");
-  const idx = d => { let lo = 0, hi = n - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (R[m][0] < d) lo = m + 1; else hi = m; } return lo; };
-  const MV = F.moves.filter(m => m.d >= R[0][0] && m.d <= R[n - 1][0]).map(m => ({...m, i: idx(m.d)}));
-  const dots = MV.map(m => { const x = X(m.i), y = m.kind == "fx" ? YF(R[m.i][1]) : R[m.i][2] ? YT(R[m.i][2]) : YF(R[m.i][1]), c = m.kind == "fx" ? "#7C3AED" : "#E5484D";
-    return `<g class="fxz-dot" data-d="${m.d}" style="cursor:pointer">${m.ev ? `<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="#C9A24E" stroke-width="2.5"/>` : ""}<circle cx="${x}" cy="${y}" r="6" fill="${c}" stroke="#fff" stroke-width="1.5"/></g>`; }).join("");
-  $("#fxzCv").innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="aspect-ratio:${W}/${H}">${grid}${tk}
-    <path d="${pt}" fill="none" stroke="#E07B20" stroke-width="1.8" opacity=".85"/><path d="${pf}" fill="none" stroke="#2F5BEA" stroke-width="2.2"/>
-    <line id="fxzX" x1="0" x2="0" y1="${t}" y2="${t + ch}" stroke="var(--sub)" stroke-dasharray="4 4" style="display:none"/>${dots}
-    <rect x="${l}" y="${t}" width="${cw}" height="${ch}" fill="transparent" id="fxzHit"/></svg><div class="fxz-tip" id="fxzTip"></div>`;
-  FXC = {R, n, X, MV, l, cw, W};
-  const svg = $("#fxzCv svg"), tip = $("#fxzTip"), ln = $("#fxzX");
-  const show = (i, mv) => { const x = R[i], rc = svg.getBoundingClientRect(), px = X(i) / W * rc.width;
-    ln.setAttribute("x1", X(i)); ln.setAttribute("x2", X(i)); ln.style.display = "";
-    const m = mv || MV.find(q => Math.abs(q.i - i) <= Math.max(1, n / 300));
-    tip.innerHTML = `<b>${x[0].replace(/-/g, "/")}</b><br>美元兌台幣 <b>${x[1]}</b>${x[2] ? `　加權 <b>${fmt(x[2], 0)}</b>` : ""}${m ? `<p>📌 ${m.ev ? `<b>${esc(m.ev.t)}</b>：${esc(m.ev.why)}` : "這週" + (m.kind == "fx" ? "匯率" : "台股") + "大波動（沒有收錄事件）"}<br>單週：${fxzTwd(m.fx0, m.fx1).txt}${m.tp != null ? `、台股 ${m.tp >= 0 ? "+" : ""}${m.tp}%` : ""}</p>` : ""}`;
-    tip.style.display = "block"; const tw = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(rc.width - tw, px + 12 > rc.width - tw ? px - tw - 12 : px + 12)) + "px"; tip.style.top = "8px"; };
-  const hit = $("#fxzHit"), at = e => { const rc = svg.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width * W; return Math.max(0, Math.min(n - 1, Math.round((x - l) / cw * (n - 1)))); };
-  hit.onpointermove = e => show(at(e)); hit.onpointerdown = e => show(at(e));
-  svg.onpointerleave = () => { tip.style.display = "none"; ln.style.display = "none"; };
-  svg.querySelectorAll(".fxz-dot").forEach(g => { const m = MV.find(q => q.d == g.dataset.d); g.onpointerenter = g.onpointerdown = () => show(m.i, m); });
+function gxFxTwd(a, b){ const p = (a / b - 1) * 100; return `台幣${p >= 0 ? "升" : "貶"} ${Math.abs(p).toFixed(1)}%`; }
+function gxFxTip(D, i){
+  const b = D.B[i], gap = Math.max(1, D.B.length / 120), m = D.fx.mv.find(q => Math.abs(q.i - i) <= gap);
+  return `${b.tx ? `　<span style="color:#E07B20">加權 <b class="num">${fmt(b.tx, 0)}</b></span>` : ""}${m ? `<span class="gxf-tip">📌 ${m.ev ? `<b>${m.ev[1]}</b>：${m.ev[2]}` : `${m.kind == "fx" ? "匯率" : "台股"}大波動（沒有收錄事件）`}　${m.d0}～${m.d}：${gxFxTwd(m.f0, m.f1)}${m.tp != null ? `、台股 ${sgn(m.tp, 1)}%` : ""}</span>` : ""}`;
 }
-function fxzFocus(d){ if (!FXC) return; const m = FXC.MV.find(q => q.d == d); if (m) { const g = document.querySelector(`.fxz-dot[data-d="${d}"]`); if (g && g.onpointerdown) g.onpointerdown(); } }
+function gxFxSay(D){
+  const B = D.B.filter(b => b.tx), r = []; for (let i = 1; i < B.length; i++) r.push([B[i - 1].c / B[i].c - 1, B[i].tx / B[i - 1].tx - 1]);
+  let cr = null; if (r.length > 20) { const n = r.length, ma = r.reduce((s, x) => s + x[0], 0) / n, mb = r.reduce((s, x) => s + x[1], 0) / n, sa = Math.sqrt(r.reduce((s, x) => s + (x[0] - ma) ** 2, 0)), sb = Math.sqrt(r.reduce((s, x) => s + (x[1] - mb) ** 2, 0)); cr = r.reduce((s, x) => s + (x[0] - ma) * (x[1] - mb), 0) / (sa * sb); }
+  const f = D.B[0], l = D.B[D.B.length - 1], tw = f.tx && l.tx ? (l.tx / f.tx - 1) * 100 : null;
+  return `<li>💱 這段期間 ${gxFxTwd(f.c, l.c)}${tw != null ? `，同期加權指數 ${sgn(tw, 1)}%` : ""}（橘線＝加權指數）。${cr != null ? `台幣升值和台股上漲的相關係數 <b>${cr.toFixed(2)}</b>（${cr >= .3 ? "明顯同方向" : cr >= .1 ? "略為同方向" : cr > -.1 ? "關係不明顯" : "反方向"}）——外資買台股要先換台幣，所以常常「台幣升＋台股漲」一起來。` : ""}</li>`;
+}
+function gxFxMore(D){
+  const mv = D.fx.mv.slice().reverse(); if (!mv.length) return "";
+  const yr = {}; D.B.forEach(b => { const y = b.d.slice(0, 4); (yr[y] = yr[y] || []).push(b); });
+  const Y = Object.keys(yr).sort().reverse().filter(y => yr[y].length >= 3), prev = y => { const P = D.B.filter(b => b.d < y + "-01-01"); return P[P.length - 1] || yr[y][0]; };
+  return `<div class="gx-tb-hd"><h3>📌 大波動與歷史事件（${mv.length} 次，紫＝匯率、紅＝台股，金框＝有收錄事件）</h3></div>
+    <div class="gxf-lg"><span><b style="background:#E07B20"></b>加權指數</span><span><i style="background:#7C3AED"></i>匯率大波動</span><span><i style="background:#E5484D"></i>台股大波動</span><span><i style="border:2px solid #C9A24E"></i>有歷史事件</span></div>
+    <div class="gxf-ev">${mv.map(m => `<div class="gxf-e"><h4><span>${m.ev ? m.ev[1] : m.kind == "fx" ? "匯率大波動" : "台股大波動"}</span><small>${m.d0.replace(/-/g, "/")}～${m.d.slice(5).replace("-", "/")}</small></h4>
+      <div class="num">${fmt(m.f0, 3)} → ${fmt(m.f1, 3)}　<b class="${m.fp <= 0 ? "pos" : "neg"}">${gxFxTwd(m.f0, m.f1)}</b>${m.tp != null ? `　台股 <b class="${pc(m.tp)}">${sgn(m.tp, 1)}%</b>` : ""}</div>
+      ${m.ev ? `<p>${m.ev[2]}</p>` : `<p class="no">沒有收錄的重大事件。<a href="https://www.google.com/search?q=${encodeURIComponent((m.kind == "fx" ? "新台幣 匯率 " : "台股 ") + m.d.slice(0, 7).replace("-", "年") + "月")}" target="_blank" rel="noopener">查當時新聞 ↗</a></p>`}</div>`).join("")}</div>
+    ${Y.length >= 2 ? `<div class="gx-tb-hd"><h3>📅 每年對照：台幣升貶 vs 台股漲跌</h3></div><div class="gx-tw" style="max-height:340px"><table class="gx-tb"><thead><tr><th>年份</th><th>年初→年底</th><th>台幣</th><th>台股</th><th>方向</th></tr></thead><tbody>
+      ${Y.map(y => { const a = prev(y), b = yr[y][yr[y].length - 1], p = (a.c / b.c - 1) * 100, t = a.tx && b.tx ? (b.tx / a.tx - 1) * 100 : null;
+        return `<tr><td><b>${y}</b></td><td class="num">${fmt(a.c, 3)} → ${fmt(b.c, 3)}</td><td class="num ${p >= 0 ? "pos" : "neg"}">${p >= 0 ? "升" : "貶"} ${Math.abs(p).toFixed(1)}%</td><td class="num ${t == null ? "" : pc(t)}">${t == null ? "—" : sgn(t, 1) + "%"}</td><td>${t == null ? "" : (p >= 0) == (t >= 0) ? "同向" : "反向"}</td></tr>`; }).join("")}</tbody></table></div>` : ""}`;
+}
 </script>
 </body>
 </html>
