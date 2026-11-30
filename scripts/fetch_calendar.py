@@ -3,7 +3,7 @@
 台灣:依官方慣例日期推算(標示「約」):主計總處 CPI、財政部出口、經濟部外銷訂單、國發會景氣燈號、央行理監事會;
 台股:月營收公布截止(10 日)、台指期/選擇權結算(第 3 個週三)、熱門 ETF 與大型股除息、市值前 100 大公司法說會
 """
-import json, os, re, sys, html, calendar, datetime as dt, urllib.request
+import json, os, re, sys, html, calendar, difflib, datetime as dt, urllib.request, urllib.parse
 from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import fetch_history as fh
@@ -244,8 +244,78 @@ def assess(ev, macro, ctx):
         f = ctx.get("fi5"); put("量縮", (f"外資近 5 日{'買超' if f and f > 0 else '賣超'} {abs(f):,.0f} 億。" if f is not None else "") + "封關前有人會先賣股避開假期國際風險，成交量偏少；長假期間的國際消息會在開紅盤一次反映。")
     elif k == "TWOPEN":
         put("波動大", "長假後第一天開市，會一次反映假期間美股與國際消息；先看假期間美股漲跌，大致可推估開盤方向。")
+    elif k == "MAJ":
+        put("波動大", ev.get("why", ""))
     elif k == "TWHOL":
         put("中性", "台股休市；台指期夜盤與國際股市照常，回來開盤時一次反映。")
+
+
+# ---------- 🌐 重大事件(新聞自動抓:聽證會、發表會、峰會、選舉、關稅、重要財報…) ----------
+MAJ_Q = ["聽證會", "國會 作證", "發表會", "主題演講", "峰會", "會談", "大選", "選舉 投票", "關稅 生效", "財報 公布", "GTC", "股東會", "理監事會", "制裁"]
+MAJ_T = [("聽證", "聽證會", "國會聽證常聚焦出口管制、監管或反壟斷，發言內容可能讓相關族群單日大幅波動。"),
+         ("作證", "聽證會", "國會聽證常聚焦出口管制、監管或反壟斷，發言內容可能讓相關族群單日大幅波動。"),
+         ("問詢", "聽證會", "國會聽證常聚焦出口管制、監管或反壟斷，發言內容可能讓相關族群單日大幅波動。"),
+         ("發表會", "發表會", "新產品或新技術發表，供應鏈股常「利多出盡」或題材延燒，要看發表內容是否超乎預期。"),
+         ("主題演講", "演講", "重量級人物演講常釋出產業方向，相關概念股會提前反應。"), ("GTC", "演講", "輝達 GTC 大會常公布新晶片與合作夥伴，AI 供應鏈波動放大。"),
+         ("峰會", "國際會議", "國際領袖峰會可能談到關稅、出口管制或地緣政治，影響外資風險偏好。"), ("會談", "國際會議", "國際領袖會談可能談到關稅、出口管制或地緣政治，影響外資風險偏好。"),
+         ("關稅", "關稅", "關稅生效或調整會直接影響出口股獲利與供應鏈布局，市場通常提前反應。"), ("制裁", "關稅", "制裁或出口管制會衝擊相關公司營收，概念股波動大。"),
+         ("大選", "選舉", "選舉結果影響政策方向，選前觀望、選後常有明顯方向。"), ("投票", "選舉", "投票結果影響政策方向，選前觀望、選後常有明顯方向。"),
+         ("財報", "財報", "重量級公司財報會牽動整個供應鏈，好壞超出預期時相關台股隔天常跟著大漲大跌。"),
+         ("股東會", "股東會", "股東會可能公布配息、經營方針，影響個股短線。"), ("理監事會", "央行會議", "央行利率決策影響資金成本與匯率。")]
+BIG = ("輝達", "黃仁勳", "台積電", "蘋果", "聯準會", "川普", "美國", "國會", "參院", "眾院", "白宮", "關稅", "大選", "微軟", "Google", "谷歌", "特斯拉", "博通", "超微", "鮑爾", "OPEC")
+WK = "一二三四五六日"
+def _clean(t): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", t or ""))).strip(" 　|｜")
+def _dates(seg, pub, kpos=0):
+    out = []
+    for m in re.finditer(r"(\d{1,2})月(\d{1,2})日", seg): out.append((int(m[1]), int(m[2]), m.start(), m.end()))
+    for m in re.finditer(r"(?<![\d./])(\d{1,2})/(\d{1,2})(?![\d%/])", seg): out.append((int(m[1]), int(m[2]), m.start(), m.end()))
+    out.sort(key=lambda x: x[2])
+    if len(out) >= 2 and re.match(r"\s*(至|到|~|～|－|-)", seg[out[0][3]:out[1][2]]): out = out[:1]     # 「11月30日至12月3日」只取開始日
+    elif out: out = [min(out, key=lambda x: abs(x[2] - kpos))]                                      # 一句有好幾個日期:取最靠近關鍵字的那個
+    D = []
+    for mo, dd, _, _ in out:
+        ap = False
+        if not (1 <= mo <= 12 and 1 <= dd <= 31): continue
+        try: d = dt.date(pub.year, mo, dd)
+        except ValueError: continue
+        if d < pub - dt.timedelta(days=60): d = d.replace(year=pub.year + 1)
+        D.append((d, ap))
+    m = re.search(r"(下週|下周|本週|本周|這週|這周)([一二三四五六日])", seg)
+    if m: base = pub - dt.timedelta(days=pub.weekday()) + dt.timedelta(days=7 if m[1][0] == "下" else 0); D.append((base + dt.timedelta(days=WK.index(m[2])), False))
+    elif re.search(r"明天|明日", seg): D.append((pub + dt.timedelta(days=1), False))
+    elif re.search(r"(下週|下周)", seg): D.append((pub - dt.timedelta(days=pub.weekday()) + dt.timedelta(days=7), True))
+    return D
+def major_events(today, end):
+    items = []
+    for q in MAJ_Q:
+        try:
+            j = json.loads(get(f"https://ess.api.cnyes.com/ess/api/v1/news/keyword?q={urllib.parse.quote(q)}&limit=30&page=1"))
+            for x in (j.get("data") or {}).get("items") or []: items.append((x.get("title", ""), x.get("summary", ""), x.get("publishAt", 0), f"https://news.cnyes.com/news/id/{x.get('newsId')}"))
+        except Exception as e: print("  重大事件搜尋失敗", q, e)
+    try:
+        for f in (L("news.json", {}) or {}).get("feeds", {}).values():
+            for x in f: items.append((x.get("t", ""), "", x.get("ts", 0), x.get("u", "")))
+    except Exception: pass
+    ev, seen = [], []
+    for title, summ, ts, u in items:
+        if not ts: continue
+        pub = dt.datetime.fromtimestamp(ts, TPE).date()
+        if pub < today - dt.timedelta(days=21): continue
+        for seg in [_clean(title)] + [_clean(x) for x in re.split(r"&#10;|\n", summ or "")]:
+            typ = next((t for t in MAJ_T if t[0] in seg), None)
+            if not typ or len(seg) < 8: continue
+            for d, ap in _dates(seg, pub, seg.find(typ[0])):
+                if not (today <= d <= end): continue
+                key = re.sub(r"[^\w]", "", seg)[:40]; who = next((b for b in BIG if b in seg), "")
+                if any(x[0] == d and x[1] == typ[1] and ((who and x[3] == who) or difflib.SequenceMatcher(None, x[2], key).ratio() > .45) for x in seen): continue
+                seen.append((d, typ[1], key, who))
+                us = re.search(r"美國|美股|國會|參院|眾院|白宮|川普|聯準會|輝達|黃仁勳|GTC|華府|蘋果|微軟|特斯拉|博通", seg)
+                ev.append(dict(d=d.isoformat(), t="", c="US" if us else "TW" if re.search(r"台灣|台股|立法院|台積電|央行|本公司|上櫃|上市", seg) else "GL",
+                               n=f"🌐 {seg[:70]}", imp="高" if any(b in seg for b in BIG) else "中", why=typ[2], prev="", src="新聞（鉅亨網／Yahoo）", u=u, approx=ap, key="MAJ", typ=typ[1]))
+    ex = [e for e in ev if not e["approx"]]       # 有確切日期的,就不要再列「下週」這種模糊的同類事件
+    ev = [e for e in ev if not e["approx"] or not any(x["typ"] == e["typ"] and 0 <= (dt.date.fromisoformat(x["d"]) - dt.date.fromisoformat(e["d"])).days <= 6 for x in ex)]
+    print("  重大事件:", len(ev), "件")
+    return ev
 
 def main():
     today = dt.datetime.now(TPE).date(); start, end = today - dt.timedelta(days=7), today + dt.timedelta(days=45)
@@ -254,7 +324,11 @@ def main():
     if not fr:                                   # FRED 抓不到:沿用上次成功的美國經濟數據
         fr = [e for e in (L("calendar.json", {}) or {}).get("ev", []) if e.get("src") == "FRED"]; print("  沿用上次 FRED 事件", len(fr))
     hol = us_market(today.year) + us_market(today.year + 1) + tw_market()
-    ev = fr + fomc() + taiwan(macro, start, end) + stocks(start, end) + hol
+    try: mj = major_events(today, end)
+    except Exception as e: mj = []; print('  重大事件失敗', e)
+    old = [e for e in (L("calendar.json", {}) or {}).get("ev", []) if e.get("key") == "MAJ" and e["d"] >= start.isoformat()]   # 之前抓到的重大事件保留(新聞過幾天就搜不到)
+    mj += [e for e in old if not any(x["d"] == e["d"] and x.get("typ") == e.get("typ") and difflib.SequenceMatcher(None, x["n"], e["n"]).ratio() > .45 for x in mj)]
+    ev = fr + fomc() + taiwan(macro, start, end) + stocks(start, end) + hol + mj
     opt = L("options.json", {}) or {}; rv = (L("rev_rank.json", {}) or {}).get("stocks", {}); inst = (L("inst.json", {}) or {}).get("twse") or {}
     ys = [x[4] for x in rv.values() if x[4] is not None]
     ctx = dict(opt=opt, revUp=sum(1 for x in ys if x > 0) / len(ys) * 100 if ys else None, fi5=inst.get("fi5"))
