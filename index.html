@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.11.28.1">
+<meta name="app-version" content="v2026.11.30.1">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -1577,6 +1577,39 @@ button{-webkit-tap-highlight-color:transparent}
 .nws-out a:hover{border-color:var(--gold)}
 .nws-none{font-size:13.5px;color:var(--sub);margin:6px 0}
 @media(max-width:700px){.nws-i{grid-template-columns:52px 1fr}.nws-i b{font-size:14px}}
+/* ===== 💱 美元兌台幣專區 ===== */
+#fxZone .box{margin-bottom:16px}
+.fxz-top{display:grid;grid-template-columns:minmax(220px,1.1fr) 2fr;gap:18px;align-items:stretch}
+.fxz-big{border-radius:16px;padding:16px 18px;color:#fff;background:linear-gradient(135deg,#0d1b4c,#1f3cff 70%,#4b6bff)}
+.fxz-big small{display:block;opacity:.8;font-size:12.5px;letter-spacing:.04em}
+.fxz-big b{display:block;font-size:44px;font-weight:900;line-height:1.1;margin:4px 0;font-variant-numeric:tabular-nums}
+.fxz-big em{font-style:normal;font-size:13.5px;opacity:.95}
+.fxz-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fxz-kp div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
+.fxz-kp small{display:block;font-size:12px;color:var(--sub)}.fxz-kp b{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}.fxz-kp i{display:block;font-style:normal;font-size:12px;margin-top:2px}
+.fxz-up{color:#1A8F57}.fxz-dn{color:#CF3A3A}
+.fxz-rng{grid-column:1/-1;font-size:12.5px;color:var(--sub)}
+.fxz-bar{position:relative;height:8px;border-radius:99px;background:linear-gradient(90deg,#1A8F57,#F5C26B,#CF3A3A);margin:6px 0 2px}
+.fxz-bar i{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:var(--ink);transform:translateX(-2px)}
+.fxz-read{margin:12px 0 0;font-size:14px;line-height:1.7;padding:10px 12px;border-radius:12px;background:var(--soft)}
+.fxz-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px;align-items:center}
+.fxz-chips button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 13px;font-weight:800;font-size:13px;cursor:pointer}
+.fxz-chips button.on{background:var(--brand,#2F5BEA);border-color:var(--brand,#2F5BEA);color:#fff}
+.fxz-chips span{margin-left:auto;font-size:12.5px;color:var(--sub)}
+.fxz-lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--sub);margin-bottom:4px}.fxz-lg b{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.fxz-lg i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.fxz-cv{position:relative}.fxz-cv svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.fxz-tip{position:absolute;pointer-events:none;min-width:170px;max-width:290px;background:rgba(14,18,36,.94);color:#fff;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.55;box-shadow:0 10px 28px rgba(0,0,0,.3);display:none;z-index:5}
+.fxz-tip b{color:#F6D98E}.fxz-tip p{margin:4px 0 0;color:rgba(255,255,255,.85)}
+.fxz-ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.fxz-e{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel);cursor:pointer}
+.fxz-e:hover{border-color:var(--gold)}
+.fxz-e h4{margin:0 0 4px;font-size:14.5px;display:flex;justify-content:space-between;gap:8px}.fxz-e h4 small{font-weight:600;color:var(--sub);font-size:12px;white-space:nowrap}
+.fxz-e .nums{font-size:13px;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.fxz-e p{margin:0;font-size:13px;line-height:1.6;color:var(--ink)}.fxz-e p.no{color:var(--sub)}
+.fxz-e a{font-size:12.5px;font-weight:700}
+.fxz-tb td,.fxz-tb th{text-align:right}.fxz-tb td:first-child,.fxz-tb th:first-child{text-align:left}
+@media(max-width:800px){.fxz-top{grid-template-columns:1fr}.fxz-big b{font-size:38px}.fxz-kp{grid-template-columns:repeat(3,1fr)}.fxz-kp b{font-size:16px}}
 /* ===== 🔔 我的配息提醒 ===== */
 #pfNtfBox h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#pfNtfBox h2 small{font-size:12px;color:var(--sub);font-weight:500}
 .pn-perm{margin-left:auto;border:1px solid var(--gold);background:none;color:var(--ink);border-radius:999px;padding:5px 12px;font-weight:800;font-size:12.5px;cursor:pointer;font-family:inherit}
@@ -1968,7 +2001,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.11.28.1</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.11.30.1</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -1996,7 +2029,7 @@ button{-webkit-tap-highlight-color:transparent}
 
   <div class="page" id="pg-vp"><div class="bd-wrap" id="xpBoard"><div class="bd-hd"><h2>📋 選股總表</h2><span>點卡片直接看名單</span></div><div class="bd" id="xpTiles"><div class="sk" style="height:120px;grid-column:1/-1"></div></div></div><div id="xpNav"></div><div id="xpKid"></div><div id="xpEx"></div><div id="xpDc"></div><div id="xpVs"></div><div id="xpQs"></div><div id="vp"></div><div id="xpCk"></div><div id="xpRv"></div><div id="xpRt"></div><div id="xpDv"></div><div id="xpEv"></div><div id="xpWl"></div><div id="xpRd"></div><div id="xpRk"></div><div id="xpPt"></div><div id="xpWh"></div><div id="xpBt"></div></div>
   <div class="page" id="pg-mkt"><div id="mkt"></div></div>
-  <div class="page" id="pg-macro"><div id="macFlash"></div><div id="macro"></div></div>
+  <div class="page" id="pg-macro"><div id="macFlash"></div><div id="fxZone"></div><div id="macro"></div></div>
 
   <div class="page" id="pg-learn"><div id="learn"></div></div>
 
@@ -2127,7 +2160,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.11.28.1</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.11.30.1</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -4635,7 +4668,7 @@ async function mcZQ(){
   return out.filter(o => o.r != null);
 }
 async function loadMacro(){
-  macFlashLoad(true);
+  macFlashLoad(true); fxzLoad();
   if (MC) return;
   $("#macro").innerHTML = `<div class="box"><div class="sk" style="height:180px"></div></div><div class="box"><div class="sk" style="height:320px"></div></div>`;
   MC = await getJ("macro");
@@ -8333,6 +8366,86 @@ function logoApply(){
   document.querySelectorAll('img[src="logo.svg"],img[src^="logos/logo-m"]').forEach(im => { if (im.getAttribute("src") != u) { im.onerror = () => { im.onerror = null; im.src = "logo.svg"; }; im.src = u; } });
   const f = document.getElementById("favLogo"); if (f && f.getAttribute("href") != u) f.href = u;
 }
+
+/* ================= 💱 美元兌台幣專區(data/fx.json,scripts/build_fx.py):匯率＋加權指數雙軸圖、大波動事件簿、每年對照 ================= */
+var FXZ, FXP;
+async function fxzLoad(){
+  const host = $("#fxZone"); if (!host || host.dataset.done) return;
+  host.innerHTML = `<div class="box"><div class="sk" style="height:300px"></div></div>`;
+  FXZ = await getJ("fx");
+  if (!FXZ) { host.innerHTML = ""; return; }
+  host.dataset.done = 1; try { FXP = localStorage.getItem("bfy_fxp") || "3y"; } catch (e) { FXP = "3y"; } fxzRender();
+}
+function fxzPct(a, b){ return (b / a - 1) * 100; }                 // a=過去、b=現在;台幣升值=美元兌台幣變小
+function fxzTwd(a, b){ const p = (a / b - 1) * 100, j = Math.abs(b - a); return {p, txt: `台幣${p >= 0 ? "升" : "貶"} ${j >= 1 ? j.toFixed(2) + " 元" : (j * 10).toFixed(1) + " 角"}（${Math.abs(p).toFixed(1)}%）`, cls: p >= 0 ? "fxz-up" : "fxz-dn"}; }
+function fxzRender(){
+  const F = FXZ, L = F.last, host = $("#fxZone");
+  const k = [["1 個月前", L.m1], ["1 年前", L.y1], ["5 年前", L.y5]].filter(x => x[1]);
+  const pos = (L.fx - L.lo52) / ((L.hi52 - L.lo52) || 1) * 100, y = fxzTwd(L.y1, L.fx);
+  const read = L.fx >= L.hi52 - (L.hi52 - L.lo52) * .15 ? "台幣接近一年來最弱。出口電子股換回台幣比較多（匯兌收益），但外資常是一邊賣股一邊把錢匯出，台股容易有賣壓。"
+    : L.fx <= L.lo52 + (L.hi52 - L.lo52) * .15 ? "台幣接近一年來最強。代表外資資金流入台灣，通常對台股有撐；但出口商匯兌損失變大，壽險業也有匯損壓力。"
+    : "台幣在一年區間的中間，對台股影響中性，主要看外資每天是買超還是賣超。";
+  host.innerHTML = `<div class="box"><h2 class="sec">💱 美元兌台幣專區 <small>匯率和台股放在一起看；線往上＝台幣變弱（1 美元要換更多台幣）</small></h2>
+    <div class="fxz-top"><div class="fxz-big"><small>美元兌台幣　${L.d.slice(5).replace("-", "/")}</small><b>${L.fx.toFixed(3)}</b><em>加權指數 ${L.taiex ? fmt(L.taiex, 0) : "—"}</em></div>
+      <div class="fxz-kp">${k.map(([n, v]) => { const t = fxzTwd(v, L.fx); return `<div><small>比${n}（${v.toFixed(2)}）</small><b class="${t.cls}">${t.p >= 0 ? "台幣升" : "台幣貶"}</b><i class="${t.cls}">${t.txt.replace(/^台幣[升貶] /, "")}</i></div>`; }).join("")}
+        <div class="fxz-rng">近一年區間 <b>${L.lo52.toFixed(2)}</b>（台幣最強）～ <b>${L.hi52.toFixed(2)}</b>（台幣最弱）<div class="fxz-bar"><i style="left:${Math.max(0, Math.min(100, pos)).toFixed(1)}%"></i></div>
+          歷史最弱 ${L.allhi[1]}（${L.allhi[0].slice(0, 7).replace("-", "/")}）・歷史最強 ${L.alllo[1]}（${L.alllo[0].slice(0, 7).replace("-", "/")}）</div></div></div>
+    <p class="fxz-read">💡 ${read}${F.corr10 != null ? `<br>📐 近 10 年每週資料：台幣升值的那幾週，台股多半也上漲（相關係數 <b>${F.corr10}</b>，${F.corr10 >= .3 ? "明顯同方向" : F.corr10 >= .1 ? "略為同方向" : "關係不明顯"}）——外資買台股要先換台幣，所以「台幣升＋台股漲」常一起出現。` : ""}</p></div>
+  <div class="box"><h3 class="mm-h3">📈 匯率 × 加權指數走勢 <small>點圖上的圓點看當時發生什麼事</small></h3>
+    <div class="fxz-chips">${[["3m", "3 個月"], ["1y", "1 年"], ["3y", "3 年"], ["10y", "10 年"], ["all", "全部（1983～）"]].map(([v, n]) => `<button data-p="${v}" class="${FXP == v ? "on" : ""}">${n}</button>`).join("")}<span>${esc(F.src)}</span></div>
+    <div class="fxz-lg"><span><b style="background:#2F5BEA"></b>美元兌台幣（左軸）</span><span><b style="background:#E07B20"></b>加權指數（右軸${["10y", "all"].includes(FXP) ? "，對數刻度" : ""}）</span><span><i style="background:#7C3AED"></i>匯率大波動</span><span><i style="background:#E5484D"></i>台股大波動</span><span><i style="background:#fff;border:2px solid #C9A24E"></i>有歷史事件</span></div>
+    <div class="fxz-cv" id="fxzCv"></div></div>
+  <div class="box"><h3 class="mm-h3">📌 大波動事件簿 <small>單週台幣升貶 1.6% 以上、或台股漲跌 7% 以上（6 週內只列最大的一次），新到舊</small></h3>
+    <div class="fxz-ev">${F.moves.slice().reverse().map(m => { const t = fxzTwd(m.fx0, m.fx1);
+      return `<div class="fxz-e" data-d="${m.d}"><h4><span>${m.ev ? esc(m.ev.t) : (m.kind == "fx" ? "匯率大波動" : "台股大波動")}</span><small>${m.d0.replace(/-/g, "/")}～${m.d.slice(5).replace("-", "/")}</small></h4>
+        <div class="nums">💱 ${m.fx0} → ${m.fx1}　<b class="${t.cls}">${t.txt}</b>${m.tp != null ? `　📊 台股 <b class="${m.tp >= 0 ? "fxz-up" : "fxz-dn"}" style="color:${m.tp >= 0 ? "#CF3A3A" : "#1A8F57"}">${m.tp >= 0 ? "+" : ""}${m.tp}%</b>` : ""}</div>
+        ${m.ev ? `<p>${esc(m.ev.why)}</p>` : `<p class="no">這週沒有收錄的重大事件。<a href="https://www.google.com/search?q=${encodeURIComponent((m.kind == "fx" ? "新台幣 匯率 " : "台股 大跌 大漲 ") + m.d.slice(0, 7).replace("-", "年") + "月")}" target="_blank" rel="noopener">查當時新聞 ↗</a></p>`}</div>`; }).join("")}</div></div>
+  <div class="box"><h3 class="mm-h3">📅 每年對照：台幣升貶 vs 台股漲跌 <small>年初到年底；台幣「升」＝美元兌台幣變小</small></h3>
+    <div class="gx-tw" style="max-height:420px"><table class="gx-tb fxz-tb"><thead><tr><th>年份</th><th>年初→年底</th><th>台幣</th><th>全年區間</th><th>台股</th><th>方向</th></tr></thead><tbody>
+    ${F.yr.slice().reverse().map(r => { const t = fxzTwd(r.fx0, r.fx1), same = r.tx == null ? "" : (t.p >= 0) == (r.tx >= 0) ? "同向" : "反向";
+      return `<tr><td><b>${r.y}</b></td><td class="num">${r.fx0} → ${r.fx1}</td><td class="num ${t.cls}">${t.p >= 0 ? "升" : "貶"} ${Math.abs(t.p).toFixed(1)}%</td><td class="num">${r.lo}～${r.hi}</td><td class="num" style="color:${r.tx == null ? "inherit" : r.tx >= 0 ? "#CF3A3A" : "#1A8F57"}">${r.tx == null ? "—" : (r.tx >= 0 ? "+" : "") + r.tx + "%"}</td><td>${same}</td></tr>`; }).join("")}</tbody></table></div>
+    <p class="mknote">👶 白話：外資買台股要先把美元換成台幣，所以外資大買的年份常是「台幣升、台股漲」一起來；反過來外資撤退時「台幣貶、台股跌」。但也有例外（例如台幣升太多，出口股獲利被匯損吃掉）。</p></div>`;
+  host.querySelectorAll(".fxz-chips button").forEach(b => b.onclick = () => { FXP = b.dataset.p; try { localStorage.setItem("bfy_fxp", FXP); } catch (e) {} fxzRender(); });
+  host.querySelectorAll(".fxz-e").forEach(e => e.onclick = ev => { if (ev.target.closest("a")) return; const d = e.dataset.d, yrs = (Date.now() - Date.parse(d)) / 31557600000;
+    FXP = yrs < .25 ? "3m" : yrs < 1 ? "1y" : yrs < 3 ? "3y" : yrs < 10 ? "10y" : "all"; fxzRender(); setTimeout(() => { $("#fxzCv").scrollIntoView({behavior: "smooth", block: "center"}); fxzFocus(d); }, 50); });
+  fxzChart();
+}
+var FXC;
+function fxzChart(){
+  const F = FXZ, days = {"3m": 92, "1y": 366, "3y": 1100, "10y": 3653}[FXP], cut = days ? new Date(Date.now() - days * 864e5).toISOString().slice(0, 10) : "";
+  const R = (days && days <= 1100 ? F.dy : F.wk).filter(r => r[0] >= cut), n = R.length; if (n < 3) return;
+  const W = 1000, H = 380, l = 52, r = 66, t = 14, b = 30, cw = W - l - r, ch = H - t - b, logT = ["10y", "all"].includes(FXP);
+  const fv = R.map(x => x[1]), fmin = Math.min(...fv), fmax = Math.max(...fv), fp = (fmax - fmin) * .06 || .1;
+  const tv = R.map(x => x[2]).filter(Boolean), T = v => logT ? Math.log(v) : v, tmin = tv.length ? T(Math.min(...tv)) : 0, tmax = tv.length ? T(Math.max(...tv)) : 1, tp = (tmax - tmin) * .06 || 1;
+  const X = i => l + i / (n - 1) * cw, YF = v => t + (1 - (v - fmin + fp) / (fmax - fmin + 2 * fp)) * ch, YT = v => t + (1 - (T(v) - tmin + tp) / (tmax - tmin + 2 * tp)) * ch;
+  const pf = R.map((x, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${YF(x[1]).toFixed(1)}`).join("");
+  let pt = "", pen = false; R.forEach((x, i) => { if (!x[2]) { pen = false; return; } pt += `${pen ? "L" : "M"}${X(i).toFixed(1)} ${YT(x[2]).toFixed(1)}`; pen = true; });
+  const grid = [0, .25, .5, .75, 1].map(k => { const y = t + k * ch, fvv = fmax + fp - k * (fmax - fmin + 2 * fp), tvv = tmax + tp - k * (tmax - tmin + 2 * tp);
+    return `<line x1="${l}" x2="${W - r}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${l - 6}" y="${y + 4}" text-anchor="end" font-size="12" fill="#2F5BEA">${fvv.toFixed(fmax - fmin < 3 ? 2 : 1)}</text>${tv.length ? `<text x="${W - r + 6}" y="${y + 4}" font-size="12" fill="#E07B20">${fmt(logT ? Math.exp(tvv) : tvv, 0)}</text>` : ""}`; }).join("");
+  const span = (Date.parse(R[n - 1][0]) - Date.parse(R[0][0])) / 864e5, ticks = []; let last = "";
+  R.forEach((x, i) => { const key = span > 1500 ? x[0].slice(0, 4) : x[0].slice(0, 7); if (key != last) { last = key; ticks.push([i, span > 1500 ? key : (+x[0].slice(5, 7) == 1 || !ticks.length ? x[0].slice(0, 4) + "/" : "") + +x[0].slice(5, 7) + "月"]); } });
+  const step = Math.ceil(ticks.length / (innerWidth < 700 ? 5 : 10)), tk = ticks.filter((_, j) => j % step == 0).map(([i, s]) => `<text x="${X(i)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--sub)">${s}</text>`).join("");
+  const idx = d => { let lo = 0, hi = n - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (R[m][0] < d) lo = m + 1; else hi = m; } return lo; };
+  const MV = F.moves.filter(m => m.d >= R[0][0] && m.d <= R[n - 1][0]).map(m => ({...m, i: idx(m.d)}));
+  const dots = MV.map(m => { const x = X(m.i), y = m.kind == "fx" ? YF(R[m.i][1]) : R[m.i][2] ? YT(R[m.i][2]) : YF(R[m.i][1]), c = m.kind == "fx" ? "#7C3AED" : "#E5484D";
+    return `<g class="fxz-dot" data-d="${m.d}" style="cursor:pointer">${m.ev ? `<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="#C9A24E" stroke-width="2.5"/>` : ""}<circle cx="${x}" cy="${y}" r="6" fill="${c}" stroke="#fff" stroke-width="1.5"/></g>`; }).join("");
+  $("#fxzCv").innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="aspect-ratio:${W}/${H}">${grid}${tk}
+    <path d="${pt}" fill="none" stroke="#E07B20" stroke-width="1.8" opacity=".85"/><path d="${pf}" fill="none" stroke="#2F5BEA" stroke-width="2.2"/>
+    <line id="fxzX" x1="0" x2="0" y1="${t}" y2="${t + ch}" stroke="var(--sub)" stroke-dasharray="4 4" style="display:none"/>${dots}
+    <rect x="${l}" y="${t}" width="${cw}" height="${ch}" fill="transparent" id="fxzHit"/></svg><div class="fxz-tip" id="fxzTip"></div>`;
+  FXC = {R, n, X, MV, l, cw, W};
+  const svg = $("#fxzCv svg"), tip = $("#fxzTip"), ln = $("#fxzX");
+  const show = (i, mv) => { const x = R[i], rc = svg.getBoundingClientRect(), px = X(i) / W * rc.width;
+    ln.setAttribute("x1", X(i)); ln.setAttribute("x2", X(i)); ln.style.display = "";
+    const m = mv || MV.find(q => Math.abs(q.i - i) <= Math.max(1, n / 300));
+    tip.innerHTML = `<b>${x[0].replace(/-/g, "/")}</b><br>美元兌台幣 <b>${x[1]}</b>${x[2] ? `　加權 <b>${fmt(x[2], 0)}</b>` : ""}${m ? `<p>📌 ${m.ev ? `<b>${esc(m.ev.t)}</b>：${esc(m.ev.why)}` : "這週" + (m.kind == "fx" ? "匯率" : "台股") + "大波動（沒有收錄事件）"}<br>單週：${fxzTwd(m.fx0, m.fx1).txt}${m.tp != null ? `、台股 ${m.tp >= 0 ? "+" : ""}${m.tp}%` : ""}</p>` : ""}`;
+    tip.style.display = "block"; const tw = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(rc.width - tw, px + 12 > rc.width - tw ? px - tw - 12 : px + 12)) + "px"; tip.style.top = "8px"; };
+  const hit = $("#fxzHit"), at = e => { const rc = svg.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width * W; return Math.max(0, Math.min(n - 1, Math.round((x - l) / cw * (n - 1)))); };
+  hit.onpointermove = e => show(at(e)); hit.onpointerdown = e => show(at(e));
+  svg.onpointerleave = () => { tip.style.display = "none"; ln.style.display = "none"; };
+  svg.querySelectorAll(".fxz-dot").forEach(g => { const m = MV.find(q => q.d == g.dataset.d); g.onpointerenter = g.onpointerdown = () => show(m.i, m); });
+}
+function fxzFocus(d){ if (!FXC) return; const m = FXC.MV.find(q => q.d == d); if (m) { const g = document.querySelector(`.fxz-dot[data-d="${d}"]`); if (g && g.onpointerdown) g.onpointerdown(); } }
 </script>
 </body>
 </html>

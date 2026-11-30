@@ -205,6 +205,7 @@ def main():
     step("fetch_news.py")        # 盤勢快訊(標題)
     step("fetch_macro.py")       # 美國總經(FRED)
     step("build_macro_map.py")   # 總經現況 vs 基準 → 對應的大盤指數
+    step("build_fx.py")          # 💱 美元兌台幣專區(FRED 匯率＋加權指數＋大波動事件)
     step("fetch_profiles.py", "--max", "150")   # 公司檔案輪替更新
 
     # 8. 巴菲特選股(財報一季更新一次、已抓過的期別會跳過;股價/月營收每天更新)
