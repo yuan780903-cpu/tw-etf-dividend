@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.01.6">
+<meta name="app-version" content="v2026.12.01.7">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -2081,10 +2081,10 @@ button{-webkit-tap-highlight-color:transparent}
 .vw-man{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-bottom:10px}
 .vw-c{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel);font-size:13px;line-height:1.65}.vw-c h4{margin:0 0 4px;font-size:14.5px;display:flex;justify-content:space-between;gap:6px}.vw-c h4 small{color:var(--sub);font-weight:600}
 .vw-c p{margin:2px 0}.vw-c em{font-style:normal;color:var(--sub)}
-.vw-l a{display:grid;grid-template-columns:64px 92px 1fr auto;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:13.5px}
-.vw-l a:hover{background:var(--hover)}.vw-l time{color:var(--sub);font-size:12px}.vw-l .o{font-weight:800;font-size:12.5px}.vw-l .tg{font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 7px;color:#fff;background:#94A3B8;white-space:nowrap}
+.vw-l a{display:grid;grid-template-columns:52px 128px 1fr auto;gap:8px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:13.5px}
+.vw-l a:hover{background:var(--hover)}.vw-l time{color:var(--sub);font-size:12px}.vw-l .o{display:flex;flex-direction:column;line-height:1.25}.vw-l .o small{font-size:11.5px;color:var(--sub);font-weight:700}.vw-l .o b{font-size:14px;font-weight:800}.vw-l .vw-m{display:block;font-size:11.5px;color:var(--sub);margin-top:2px}.vw-l .tg{font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 7px;color:#fff;background:#94A3B8;white-space:nowrap}
 .vw-l .tg.up{background:#CF3A3A}.vw-l .tg.dn{background:#1A8F57}
-@media(max-width:700px){.vw-l a{grid-template-columns:1fr auto;}.vw-l time,.vw-l .o{grid-column:1/-1;display:inline}}
+@media(max-width:700px){.vw-l a{grid-template-columns:1fr auto;}.vw-l time,.vw-l .o{grid-column:1/-1}.vw-l .o{flex-direction:row;gap:6px;align-items:baseline}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="巴菲遠">
@@ -2094,7 +2094,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.01.6</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.01.7</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2222,7 +2222,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.01.6</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.01.7</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -9040,17 +9040,20 @@ async function viewsUI(){
   const A = (N && N.views) || [], M = ((MCFG && MCFG.views) || []).slice().sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 8);
   if (!A.length && !M.length) { host.remove(); return; }
   const up = A.filter(v => v.tone > 0).length, dn = A.filter(v => v.tone < 0).length, tg = A.map(v => v.tgt).filter(Boolean).sort((a, b) => a - b);
-  const orgs = [...new Set(A.filter(v => /投顧|投信|證券|名師/.test(v.org)).map(v => v.org))];
+  const pc = {}; A.forEach(v => (v.ppl || []).forEach(p => { const r = pc[p.name] || (pc[p.name] = { n: 0, t: {} }), k = p.org + p.ttl; r.n++; r.t[k] = (r.t[k] || 0) + 1; }));   // 同一人不同職稱寫法算同一位
+  const orgs = Object.entries(pc).sort((a, b) => b[1].n - a[1].n).map(([nm, r]) => { const o = Object.entries(r.t).sort((a, b) => b[1] - a[1])[0][0]; return `${esc(o)} <b>${esc(nm)}</b>${r.n > 1 ? `<small>（${r.n} 篇）</small>` : ""}`; });
+  const who = v => { const p = (v.ppl || [])[0]; return p ? `<span class="o"><small>${esc(p.org)}${esc(p.ttl)}</small><b>${esc(p.name)}</b></span>` : `<span class="o"><b>${esc(v.org)}</b></span>`; };
+  const more = v => (v.ppl || []).length > 1 ? `<small class="vw-m">同篇還有：${v.ppl.slice(1).map(p => `${esc(p.org)}${esc(p.ttl)} ${esc(p.name)}`).join("、")}</small>` : "";
   const sec = {}; A.forEach(v => (v.sec || []).forEach(x => sec[x] = (sec[x] || 0) + 1)); M.forEach(v => String(v.sec || "").split(/[、,，\s]+/).filter(Boolean).forEach(x => sec[x] = (sec[x] || 0) + 2));
   const hot = Object.entries(sec).sort((a, b) => b[1] - a[1]).slice(0, 8);
   const when = ts => { const d = new Date((ts + 8 * 3600) * 1000); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
-  host.innerHTML = `<h2 class="sec">🎤 名師看盤 <small>投顧、名師、法人最近 7 天對台股後市的看法（新聞標題自動整理${M.length ? "＋站長整理" : ""}）</small></h2>
+  host.innerHTML = `<h2 class="sec">🎤 名師看盤 <small>投顧、投信最近 7 天對台股後市的看法，註明單位、職稱與姓名（從新聞原文自動整理${M.length ? "＋站長整理" : ""}）</small></h2>
     <div class="vw-sum"><div>看多 <b style="color:#CF3A3A">${up}</b>・中性 <b>${A.length - up - dn}</b>・看空 <b style="color:#1A8F57">${dn}</b></div>
       ${tg.length ? `<div>指數目標 <b>${fmt(tg[0], 0)}～${fmt(tg[tg.length - 1], 0)}</b>（${tg.length} 則有提到，中位數 ${fmt(tg[tg.length >> 1], 0)}）</div>` : ""}
-      ${orgs.length ? `<div>有發表看法的：${orgs.slice(0, 8).map(esc).join("、")}</div>` : ""}
+      ${orgs.length ? `<div>有發表看法的：${orgs.slice(0, 12).join("、")}</div>` : ""}
       ${hot.length ? `<div>常被點名的類股：${hot.map(([k, n]) => `<b style="font-size:14px">${esc(k)}</b>`).join("、")}</div>` : ""}</div>
     ${M.length ? `<div class="vw-man">${M.map(v => `<div class="vw-c"><h4><span>${esc(v.who)}</span><small>${v.d.slice(5).replace("-", "/")}</small></h4><p><span class="tg" style="display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:0 7px;color:#fff;background:${v.tone > 0 ? "#CF3A3A" : v.tone < 0 ? "#1A8F57" : "#94A3B8"}">${v.tone > 0 ? "偏多" : v.tone < 0 ? "偏空" : "中性"}</span> ${esc(v.view)}</p>${v.strat ? `<p><em>操作：</em>${esc(v.strat)}</p>` : ""}${v.sec ? `<p><em>看好：</em>${esc(v.sec)}</p>` : ""}${v.u ? `<a href="${esc(v.u)}" target="_blank" rel="noopener">看新聞 ↗</a>` : ""}</div>`).join("")}</div>` : ""}
-    <div class="vw-l">${A.slice(0, 20).map(v => `<a href="${esc(v.u)}" target="_blank" rel="noopener"><time>${when(v.ts)}</time><span class="o">${esc(v.org)}</span><span>${esc(v.t)}${v.tgt ? ` <b>（目標 ${fmt(v.tgt, 0)}）</b>` : ""}</span><span class="tg ${v.tone > 0 ? "up" : v.tone < 0 ? "dn" : ""}">${v.tone > 0 ? "看多" : v.tone < 0 ? "看空" : "中性"}</span></a>`).join("")}</div>
+    <div class="vw-l">${A.slice(0, 20).map(v => `<a href="${esc(v.u)}" target="_blank" rel="noopener"><time>${when(v.ts)}</time>${who(v)}<span>${esc(v.t)}${v.tgt ? ` <b>（目標 ${fmt(v.tgt, 0)}）</b>` : ""}${more(v)}</span><span class="tg ${v.tone > 0 ? "up" : v.tone < 0 ? "dn" : ""}">${v.tone > 0 ? "看多" : v.tone < 0 ? "看空" : "中性"}</span></a>`).join("")}</div>
     <p class="mknote">看多／看空是依標題用字自動判讀，可能有誤，請點標題看原文。名師看法不代表一定準確，僅供參考。</p>`;
 }
 </script>
