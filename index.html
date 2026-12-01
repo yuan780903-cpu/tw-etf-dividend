@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.01.3">
+<meta name="app-version" content="v2026.12.01.4">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -2065,6 +2065,16 @@ button{-webkit-tap-highlight-color:transparent}
 .vp-r{display:grid;grid-template-columns:70px 1fr 64px;gap:6px;align-items:center;font-size:12px;margin:2px 0;font-variant-numeric:tabular-nums}
 .vp-r i{display:block;height:12px;border-radius:3px;background:#94A3B8}.vp-r.max i{background:#C9A24E}.vp-r.now b{color:var(--brand,#2F5BEA)}
 @media(max-width:760px){.vp-w{grid-template-columns:1fr}}
+
+/* ④ 產業星鏈 */
+.pr-hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.pr-tf button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:4px 12px;font-weight:800;font-size:12.5px;cursor:pointer}.pr-tf button.on{background:var(--brand,#2F5BEA);color:#fff;border-color:var(--brand,#2F5BEA)}
+.pr-g{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-top:8px}
+.pr-sky{border-radius:14px;background:radial-gradient(120% 100% at 50% 50%,#1b2350,#0b1028);position:relative;overflow:hidden}
+.pr-sky svg{width:100%;height:auto;display:block}
+.pr-sum{font-size:13px;line-height:1.8}.pr-sum b{font-variant-numeric:tabular-nums}
+.pr-tb td,.pr-tb th{text-align:right}.pr-tb td:first-child,.pr-tb th:first-child{text-align:left}.pr-tb tr.me{background:color-mix(in srgb,#C9A24E 18%,transparent)}
+@media(max-width:860px){.pr-g{grid-template-columns:1fr}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="巴菲遠">
@@ -2074,7 +2084,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.01.3</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.01.4</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2202,7 +2212,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.01.3</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.01.4</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -5343,7 +5353,7 @@ function skRender(){
     <div class="sk-top"><div><div class="sk-sub">${d.c}・${d.mkt || ""}・${d.ind || ""}</div><h2>${d.n}</h2>
       <div class="sk-px"><b class="num">${fmt(d.px, 2)}</b>${chg != null ? `<span class="num ${chg > 0 ? "up" : chg < 0 ? "dn" : ""}">${chg > 0 ? "▲" : chg < 0 ? "▼" : ""} ${Math.abs(chg).toFixed(2)}%</span>` : ""}${d.mcap ? `<small>市值 ${d.mcap >= 10000 ? fmt(d.mcap / 10000, 2) + " 兆" : fmt(d.mcap, 0) + " 億"}</small>` : ""}</div></div>
       <div class="sk-act"><button class="sk-pdf" onclick="skPrint()">📄 匯出 PDF</button><button class="sk-star ${on ? "on" : ""}" onclick="skStar('${d.c}')">${on ? "★ 已加入自選" : "☆ 加入自選股"}</button><button onclick="closeDetail();go('mkt');setTimeout(()=>{laLoad('${d.c}');document.querySelector('#mk-la').scrollIntoView({behavior:'smooth'})},900)">📐 線型分析</button><a href="https://tw.stock.yahoo.com/quote/${d.c}" target="_blank" rel="noopener">即時報價 ↗</a></div></div>
-    <nav class="sk-tabs">${[["ov", "總覽"], ["news", "新聞・討論"], ["chk", "體質"], ["river", "河流圖"], ["fin", "財務"], ["rev", "月營收"], ["div", "股利"], ["chip", "籌碼"], ["rt", "法人評等"], ["co", "公司"]].map(([k, n]) => `<button data-k="${k}" class="${SKP.tab == k ? "on" : ""}">${n}</button>`).join("")}</nav></div>
+    <nav class="sk-tabs">${[["ov", "總覽"], ["news", "新聞・討論"], ["chk", "體質"], ["river", "河流圖"], ["fin", "財務"], ["rev", "月營收"], ["div", "股利"], ["chip", "籌碼"], ["rt", "法人評等"], ["co", "公司・同業"]].map(([k, n]) => `<button data-k="${k}" class="${SKP.tab == k ? "on" : ""}">${n}</button>`).join("")}</nav></div>
     <div class="skq" id="skQuote"></div><div class="dbd sk-bd" style="display:block" id="skBody"></div>`; skQuote(d);
   $("#dlg").querySelector(".sk-tabs").onclick = e => { const b = e.target.closest("button"); if (b) { SKP.tab = b.dataset.k; skRender(); } };
   ({ov: () => { skOv(); emOv(); }, news: () => nwsBox($("#skBody"), d.c, d.n, d.mkt), chk: emChk, river: emRiver, fin: skFin, rev: skRev, div: skDiv, chip: () => { skChip(); emMargin(); }, rt: skRt, co: skCo})[SKP.tab]();
@@ -5434,7 +5444,7 @@ function skRt(){
     ${R.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="${/調升|上修/.test(r[2]) ? "pos" : /調降|下修/.test(r[2]) ? "neg" : ""}">${r[2]}${r[7] ? `（${sgn(r[7], 1)}%）` : ""}</td><td class="num">${fmt(r[3], 1)}</td><td class="num">${SKP.d.px && r[3] ? sgn((r[3] / SKP.d.px - 1) * 100, 0) + "%" : "—"}</td><td><a href="${r[5]}" target="_blank" rel="noopener">${r[6]} ↗</a></td></tr>`).join("")}</tbody></table></div>`
     : `<p class="mknote">近 120 天沒有這檔股票的法人目標價報導。</p>`}</div>`;
 }
-function skCo(){ $("#skBody").innerHTML = `<div class="box">${profHTML(SKP.d.c)}</div>`; }
+function skCo(){ $("#skBody").innerHTML = `<div id="peerBox"></div><div class="box">${profHTML(SKP.d.c)}</div>`; peerBox(); }
 
 /* 全站搜尋 */
 function gsInit(){
@@ -8913,6 +8923,55 @@ async function skChipX(){
       ${s1 ? `<p class="mknote">目前外資持股 <b>${fmt(s1.ForeignInvestmentSharesRatio, 2)}%</b>・近一年 ${s0 ? sgn(s1.ForeignInvestmentSharesRatio - s0.ForeignInvestmentSharesRatio, 2) : "—"} 個百分點・尚可投資比率 ${fmt(s1.ForeignInvestmentRemainRatio, 2)}%</p>` : `<p class="mknote">查不到外資持股資料。</p>`}</div></div></div>`;
   if (sh.length > 5) { const px = B.filter(b => b.d >= sh[0].date).map(b => [b.d, b.c]); mcChart($("#skFH"), [{name: "外資持股", color: "#5B6BD6", rows: sh.map(r => [r.date, r.ForeignInvestmentSharesRatio]), fmt: v => fmt(v, 2) + "%"}], {h: 170});
     mcChart($("#skFH2"), [{name: "收盤價", color: "#C9A24E", rows: px, fmt: v => fmt(v, 2)}], {h: 130}); }
+}
+
+/* ================= ④ 🌌 產業星鏈:同產業市值前 14 大(選股總表 stk_screen),FinMind 即時日 K 算 今日/20日/60日漲跌與日報酬相關係數 ================= */
+var PR = {tf: "r20"};
+async function peerBox(){
+  const host = $("#peerBox"); if (!host) return; const d = SKP.d, c = d.c;
+  if (!PR.scr) { const j = await getJ("stk_screen"); PR.scr = j ? j.stocks : []; }
+  const me = PR.scr.find(r => r[0] == c), ind = me ? me[2] : d.ind;
+  const all = PR.scr.filter(r => r[2] == ind), peers = all.filter(r => r[0] != c).sort((a, b) => (b[16] || 0) - (a[16] || 0)).slice(0, 14);
+  if (!peers.length) { host.innerHTML = ""; return; }
+  host.innerHTML = `<div class="box"><h3 class="mm-h3">🌌 產業星鏈圖 <small>${esc(ind || "")}・同業共 ${all.length} 檔，取市值前 ${peers.length} 大</small></h3><div class="sk" style="height:260px"></div><p class="mknote">正在抓 ${peers.length + 1} 檔的股價…</p></div>`;
+  const codes = [c, ...peers.map(r => r[0])], bars = await Promise.all(codes.map(k => skBars(k).catch(() => [])));
+  if (SKP.d.c != c || !$("#peerBox")) return;
+  const base = bars[0]; if (base.length < 70) { host.innerHTML = ""; return; }
+  const ret = (B, n) => B.length > n ? (B[B.length - 1].c / B[B.length - 1 - n].c - 1) * 100 : null;
+  const rmap = B => { const m = {}; for (let i = 1; i < B.length; i++) m[B[i].d] = B[i].c / B[i - 1].c - 1; return m; };
+  const R0 = rmap(base.slice(-61)), corr = B => { const m = rmap(B.slice(-61)), ks = Object.keys(R0).filter(k => m[k] != null); if (ks.length < 30) return null;
+    const a = ks.map(k => R0[k]), b = ks.map(k => m[k]), ma = a.reduce((x, y) => x + y, 0) / a.length, mb = b.reduce((x, y) => x + y, 0) / b.length;
+    const sa = Math.sqrt(a.reduce((x, y) => x + (y - ma) ** 2, 0)), sb = Math.sqrt(b.reduce((x, y) => x + (y - mb) ** 2, 0)); return sa && sb ? a.reduce((x, y, i) => x + (y - ma) * (b[i] - mb), 0) / (sa * sb) : null; };
+  const L = codes.map((k, i) => { const B = bars[i], r = (k == c ? me : peers[i - 1]) || [k, d.n]; return {c: k, n: r[1], cap: r[16] || 0, r1: ret(B, 1), r20: ret(B, 20), r60: ret(B, 60), cor: i ? corr(B) : 1, ok: B.length > 60}; }).filter(x => x.ok);
+  PR.L = L; PR.ind = ind; PR.nAll = all.length; peerPaint();
+}
+function peerPaint(){
+  const host = $("#peerBox"), L = PR.L; if (!host || !L) return; const me = L[0], P = L.slice(1), k = PR.tf, nm = {r1: "今日", r20: "20 日", r60: "60 日"}[k];
+  const med = A => { const v = A.filter(x => x != null).sort((a, b) => a - b); return v.length ? v[v.length >> 1] : null; };
+  const md = med(L.map(x => x[k])), rank = L.slice().sort((a, b) => (b[k] ?? -1e9) - (a[k] ?? -1e9)).indexOf(me) + 1, rel = me[k] != null && md != null ? me[k] - md : null;
+  const avgC = P.filter(x => x.cor != null).reduce((a, x, _, A) => a + x.cor / A.length, 0), top = P.filter(x => x.cor != null).sort((a, b) => b.cor - a.cor).slice(0, 3);
+  const W = 640, H = 420, cx = W / 2, cy = H / 2, mx = Math.max(...P.map(x => x.cap), 1);
+  const col = v => v == null ? "#94a3b8" : v >= 0 ? `rgb(${Math.round(200 + Math.min(55, v * 4))},${Math.round(80 - Math.min(60, v * 3))},${Math.round(80 - Math.min(60, v * 3))})` : `rgb(${Math.round(60 - Math.min(40, -v * 2))},${Math.round(160 + Math.min(70, -v * 3))},${Math.round(100 - Math.min(40, -v * 2))})`;
+  const cs = P.map(x => x.cor).filter(v => v != null), cmx = Math.max(...cs, 0), cmn = Math.min(...cs, cmx - .01);   // 依這群的相關係數範圍拉開距離,避免擠成一團
+  const nodes = P.map((x, i) => { const a = -Math.PI / 2 + i / P.length * Math.PI * 2, cr = x.cor == null ? cmn : x.cor, dist = 95 + (cmx - cr) / (cmx - cmn) * 80, r = 8 + Math.sqrt(x.cap / mx) * 16;
+    return {...x, x: cx + Math.cos(a) * dist * 1.5, y: cy + Math.sin(a) * dist * .95, r}; });
+  const links = nodes.map(n => `<line x1="${cx}" y1="${cy}" x2="${n.x}" y2="${n.y}" stroke="${n.cor != null && n.cor < 0 ? "#f59e0b" : n.cor >= .75 ? "#a78bfa" : "#60a5fa"}" stroke-width="${1 + Math.max(0, n.cor || 0) * 3}" opacity=".55"${n.cor != null && n.cor < 0 ? ' stroke-dasharray="4 4"' : ""}/>`).join("");
+  const dots = nodes.map(n => `<g style="cursor:pointer" data-c="${n.c}"><circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${col(n[k])}" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/><text x="${n.x}" y="${n.y + n.r + 13}" text-anchor="middle" font-size="12" font-weight="800" fill="#e2e8f0">${esc(n.n)}</text><text x="${n.x}" y="${n.y + n.r + 26}" text-anchor="middle" font-size="11" fill="${n[k] == null ? "#94a3b8" : n[k] >= 0 ? "#fca5a5" : "#86efac"}">${n[k] == null ? "—" : sgn(n[k], 1) + "%"}</text></g>`).join("");
+  const stars = Array.from({length: 40}, (_, i) => `<circle cx="${(i * 97) % W}" cy="${(i * 53) % H}" r="${i % 3 ? .8 : 1.3}" fill="#fff" opacity="${.2 + (i % 5) * .1}"/>`).join("");
+  host.innerHTML = `<div class="box"><div class="pr-hd"><h3 class="mm-h3" style="margin:0">🌌 產業星鏈圖 <small>${esc(PR.ind)}・同業共 ${PR.nAll} 檔，依市值取 ${P.length} 檔・顏色：${nm}漲跌</small></h3>
+      <div class="pr-tf">${[["r1", "今日"], ["r20", "20日"], ["r60", "60日"]].map(([a, b]) => `<button data-t="${a}" class="${k == a ? "on" : ""}">${b}</button>`).join(" ")}</div></div>
+    <div class="pr-g"><div class="pr-sky"><svg viewBox="0 0 ${W} ${H}">${stars}${links}${dots}
+      <circle cx="${cx}" cy="${cy}" r="30" fill="#C9A24E" stroke="#fde68a" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="44" fill="none" stroke="#fde68a" opacity=".35"/>
+      <text x="${cx}" y="${cy + 54}" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">${me.c} ${esc(me.n)}</text><text x="${cx}" y="${cy + 70}" text-anchor="middle" font-size="12" fill="${me[k] >= 0 ? "#fca5a5" : "#86efac"}">${me[k] == null ? "—" : sgn(me[k], 1) + "%"}</text></svg></div>
+      <div class="pr-sum"><b>${esc(PR.ind)}</b><br>${nm}漲跌 <b style="color:${UPC(me[k])}">${me[k] == null ? "—" : sgn(me[k], 2) + "%"}</b>（同業排名 ${rank}/${L.length}）<br>
+        產業中位數 <b style="color:${UPC(md)}">${md == null ? "—" : sgn(md, 2) + "%"}</b><br>相對強弱 <b style="color:${UPC(rel)}">${rel == null ? "—" : sgn(rel, 2) + " 個百分點"}</b>（${rel == null ? "" : rel >= 3 ? "領漲" : rel <= -3 ? "落後" : "跟同業差不多"}）<br>
+        與同業平均相關 <b>${fmt(avgC, 2)}</b>（${avgC >= .6 ? "高度同步，受產業循環影響大" : avgC >= .3 ? "中度同步" : "走勢比較獨立"}）<br>最同步個股：${top.map(x => `${esc(x.n)}（${fmt(x.cor, 2)}）`).join("、")}
+        <p class="mknote" style="margin:6px 0 0">離中心越近＝和本股走勢越同步（近 60 日日報酬相關係數）；圓越大＝市值越大；紫線＝高度相關（0.75 以上）、橘虛線＝走勢相反。點星星可以看那檔股票。</p></div></div>
+    <div class="gx-tw" style="max-height:320px;margin-top:8px"><table class="gx-tb pr-tb"><thead><tr><th>個股</th><th>今日</th><th>20 日</th><th>60 日</th><th>相關</th></tr></thead><tbody>
+      ${L.slice().sort((a, b) => (b[k] ?? -1e9) - (a[k] ?? -1e9)).map(x => `<tr class="${x == me ? "me" : ""}" data-c="${x.c}"><td><b>${x.c} ${esc(x.n)}</b></td>${["r1", "r20", "r60"].map(z => `<td class="num ${pc(x[z])}">${x[z] == null ? "—" : sgn(x[z], 1) + "%"}</td>`).join("")}<td class="num">${x == me ? "—" : x.cor == null ? "—" : fmt(x.cor, 2)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="mknote">資料：選股總表的產業分類與市值、FinMind 日 K（收盤後更新）。僅供參考，非投資建議。</p></div>`;
+  host.querySelectorAll(".pr-tf button").forEach(b => b.onclick = () => { PR.tf = b.dataset.t; peerPaint(); });
+  host.querySelectorAll("[data-c]").forEach(e => e.onclick = () => { if (e.dataset.c != SKP.d.c) openStock(e.dataset.c); });
 }
 </script>
 </body>
