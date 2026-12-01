@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.01.2">
+<meta name="app-version" content="v2026.12.01.3">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -2044,6 +2044,27 @@ button{-webkit-tap-highlight-color:transparent}
 .la-dr button.on{background:var(--brand,#2F5BEA);color:#fff;border-color:var(--brand,#2F5BEA)}
 .la-dr small{color:var(--sub)}
 .la-kp{font-size:12.5px;color:var(--sub);margin:4px 0 8px;line-height:1.7}.la-kp b{font-weight:800}
+
+/* ③ 個股頁升級 */
+.skq{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:10px 14px 0}
+.skq div{background:var(--soft);border-radius:10px;padding:6px 8px;text-align:center;min-width:0}.skq small{display:block;font-size:11.5px;color:var(--sub)}.skq b{font-size:15.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.skq .src{grid-column:1/-1;background:none;padding:0;text-align:right;font-size:11px;color:var(--sub)}
+@media(max-width:760px){.skq{grid-template-columns:repeat(4,minmax(0,1fr))}.skq b{font-size:14px}}
+.nws-i .tg.bull{background:#CF3A3A}.nws-i .tg.bear{background:#1A8F57}
+.nws-mood{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;align-items:center}
+.nws-mood .sc{font-size:13px;line-height:1.8}.nws-mood .sc b{font-size:18px}
+@media(max-width:760px){.nws-mood{grid-template-columns:1fr}}
+.vm{margin:10px 0 4px}.vm-r{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:center;margin:6px 0;font-size:12.5px}
+.vm-b{position:relative;height:26px;background:var(--soft);border-radius:6px}
+.vm-b i{position:absolute;top:3px;bottom:3px;border-radius:5px;background:#5B6BD6;opacity:.85}.vm-b i.avg{background:#C9A24E}
+.vm-b em{position:absolute;top:0;bottom:0;width:2px;background:#fff;transform:translateX(-1px);font-style:normal}
+.vm-b span{position:absolute;top:-1px;font-size:11px;font-weight:800;color:#fff;transform:translateX(-50%);white-space:nowrap;line-height:26px}
+.vm-b u{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed #E5484D;text-decoration:none}
+.vm-ax{position:relative;height:16px;margin-left:94px;font-size:11px;color:var(--sub)}.vm-ax span{position:absolute;transform:translateX(-50%)}
+.vp-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.vp-r{display:grid;grid-template-columns:70px 1fr 64px;gap:6px;align-items:center;font-size:12px;margin:2px 0;font-variant-numeric:tabular-nums}
+.vp-r i{display:block;height:12px;border-radius:3px;background:#94A3B8}.vp-r.max i{background:#C9A24E}.vp-r.now b{color:var(--brand,#2F5BEA)}
+@media(max-width:760px){.vp-w{grid-template-columns:1fr}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="巴菲遠">
@@ -2053,7 +2074,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.01.2</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.01.3</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2181,7 +2202,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.01.2</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.01.3</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -5323,7 +5344,7 @@ function skRender(){
       <div class="sk-px"><b class="num">${fmt(d.px, 2)}</b>${chg != null ? `<span class="num ${chg > 0 ? "up" : chg < 0 ? "dn" : ""}">${chg > 0 ? "▲" : chg < 0 ? "▼" : ""} ${Math.abs(chg).toFixed(2)}%</span>` : ""}${d.mcap ? `<small>市值 ${d.mcap >= 10000 ? fmt(d.mcap / 10000, 2) + " 兆" : fmt(d.mcap, 0) + " 億"}</small>` : ""}</div></div>
       <div class="sk-act"><button class="sk-pdf" onclick="skPrint()">📄 匯出 PDF</button><button class="sk-star ${on ? "on" : ""}" onclick="skStar('${d.c}')">${on ? "★ 已加入自選" : "☆ 加入自選股"}</button><button onclick="closeDetail();go('mkt');setTimeout(()=>{laLoad('${d.c}');document.querySelector('#mk-la').scrollIntoView({behavior:'smooth'})},900)">📐 線型分析</button><a href="https://tw.stock.yahoo.com/quote/${d.c}" target="_blank" rel="noopener">即時報價 ↗</a></div></div>
     <nav class="sk-tabs">${[["ov", "總覽"], ["news", "新聞・討論"], ["chk", "體質"], ["river", "河流圖"], ["fin", "財務"], ["rev", "月營收"], ["div", "股利"], ["chip", "籌碼"], ["rt", "法人評等"], ["co", "公司"]].map(([k, n]) => `<button data-k="${k}" class="${SKP.tab == k ? "on" : ""}">${n}</button>`).join("")}</nav></div>
-    <div class="dbd sk-bd" style="display:block" id="skBody"></div>`;
+    <div class="skq" id="skQuote"></div><div class="dbd sk-bd" style="display:block" id="skBody"></div>`; skQuote(d);
   $("#dlg").querySelector(".sk-tabs").onclick = e => { const b = e.target.closest("button"); if (b) { SKP.tab = b.dataset.k; skRender(); } };
   ({ov: () => { skOv(); emOv(); }, news: () => nwsBox($("#skBody"), d.c, d.n, d.mkt), chk: emChk, river: emRiver, fin: skFin, rev: skRev, div: skDiv, chip: () => { skChip(); emMargin(); }, rt: skRt, co: skCo})[SKP.tab]();
 }
@@ -5360,7 +5381,7 @@ function skOv(){
 }
 function skFin(){
   const f = SKP.d.fin, Y = f.y, ser = (k, n, c, fm) => ({name: n, color: c, rows: Y.map((y, i) => [y, f[k][i]]).filter(r => r[1] != null), fmt: fm});
-  $("#skBody").innerHTML = `<div class="sk-2">
+  $("#skBody").innerHTML = `<div id="skFQ"></div><div class="sk-2">
     <div class="box"><h3 class="mm-h3">每股盈餘 EPS（元）</h3><div id="skF1"></div></div>
     <div class="box"><h3 class="mm-h3">營收與淨利（億元）</h3><div id="skF2"></div></div>
     <div class="box"><h3 class="mm-h3">獲利能力（%）</h3><div id="skF3"></div></div>
@@ -5369,7 +5390,8 @@ function skFin(){
     ${Y.map((y, i) => `<tr><td>${y}</td><td class="num">${fmt(f.rev[i], 1)}</td><td class="num">${fmt(f.ni[i], 1)}</td><td class="num"><b>${fmt(f.eps[i], 2)}</b></td><td class="num">${f.roe[i] == null ? "—" : fmt(f.roe[i], 1) + "%"}</td><td class="num">${f.gm[i] == null ? "—" : fmt(f.gm[i], 1) + "%"}</td><td class="num">${f.om[i] == null ? "—" : fmt(f.om[i], 1) + "%"}</td><td class="num">${f.debt[i] == null ? "—" : fmt(f.debt[i], 1) + "%"}</td><td class="num">${fmt(f.cfo[i], 1)}</td></tr>`).reverse().join("")}</tbody></table></div></div>`;
   mcChart($("#skF1"), [ser("eps", "EPS", "#2F5BEA", v => fmt(v, 2) + " 元")], {bars: true, zero: true, h: 220});
   mcChart($("#skF2"), [ser("rev", "營收", "#2F5BEA", v => fmt(v, 1) + " 億"), ser("ni", "淨利", "#C9A24E", v => fmt(v, 1) + " 億")], {h: 220});
-  mcChart($("#skF3"), [ser("roe", "ROE", "#16A34A", v => fmt(v, 1) + "%"), ser("gm", "毛利率", "#2F5BEA", v => fmt(v, 1) + "%"), ser("om", "營益率", "#C9A24E", v => fmt(v, 1) + "%")], {h: 220});
+  mcChart($("#skF3"), [ser("roe", "ROE", "#16A34A", v => fmt(v, 1) + "%"), ser("gm", "毛利率", "#2F5BEA", v => fmt(v, 1) + "%"), ser("om", "營益率", "#C9A24E", v => fmt(v, 1) + "%"), {name: "淨利率", color: "#8B5CF6", rows: Y.map((y, i) => [y, f.rev[i] && f.ni[i] != null ? f.ni[i] / f.rev[i] * 100 : null]).filter(r => r[1] != null), fmt: v => fmt(v, 1) + "%"}], {h: 220});
+  skFinQ();
   mcChart($("#skF4"), [ser("debt", "負債比", "#E5484D", v => fmt(v, 1) + "%")], {h: 220});
 }
 function skRev(){
@@ -5404,6 +5426,7 @@ function skChip(){
       <p class="mknote">外資＝外資及陸資（含外資自營商）。大戶持股比例上升，通常代表有實力的投資人在買。</p></div>`;
   mcChart($("#skC1"), [{name: "三大法人合計", color: "#CF3A3A", rows: I.map(r => [md2d(r[0]), r[4]]), fmt: v => sgn(v, 0) + " 張"}], {bars: true, zero: true, h: 200, neg: "#1A8F57"});
   mcChart($("#skC2"), [{name: "累計", color: "#2F5BEA", rows: cum, fmt: v => sgn(v, 0) + " 張"}], {zero: true, h: 180});
+  $("#skBody").insertAdjacentHTML("afterbegin", `<div id="skCX"></div>`); skChipX();
 }
 function skRt(){
   const R = SKP.d.rt;
@@ -5647,7 +5670,7 @@ function emOv(){
     <div class="em-c" style="--c:${w <= 1 ? "#16A34A" : w <= 3 ? "#F59E0B" : "#E5484D"}"><small>🩺 體質檢查</small><b>${w <= 1 ? "正常" : w <= 3 ? "注意" : "警示"}</b><i>${10 - w}/10 項正常${w ? `・${w} 項警示` : ""}</i></div>
     <div class="em-c" style="--c:${d.chip ? (d.chip[0] >= 60 ? "#CF3A3A" : d.chip[0] < 40 ? "#1A8F57" : "#64748B") : "#94A3B8"}"><small>🏦 主力動向</small><b>${d.chip ? d.chip[1] : "—"}</b><i>法人＋大戶＋融資綜合 ${d.chip ? d.chip[0] : "—"} 分</i></div>
     <div class="em-c" style="--c:${fit != null ? fitCol(fit) : "#94A3B8"}"><small>🎯 速配度 ${styleSel("emSt")}</small><b>${fit ?? "—"}<span>%</span></b><i>${fitTxt(fit)}・${STYLES[MYSTYLE][1]}</i></div></div>
-    <div class="box"><h3 class="mm-h3">💎 便宜價・合理價・昂貴價 <span class="zp" style="background:${z ? ZONEC[z] : "#94A3B8"}">${z || "—"}</span></h3>${valBar(d.val, d.px)}
+    <div class="box"><h3 class="mm-h3">💎 便宜價・合理價・昂貴價 <span class="zp" style="background:${z ? ZONEC[z] : "#94A3B8"}">${z || "—"}</span></h3>${valBar(d.val, d.px)}${valMethods(d.val, d.px)}
       <p class="mknote">參考「定存股」常用的三種估價法。股價低於便宜價＝可以考慮分批買進；高於昂貴價＝偏貴，存股族通常會等回檔。</p></div>`);
   $("#emSt").onchange = e => { setStyle(e.target.value); skRender(); };
 }
@@ -7823,7 +7846,7 @@ async function nwsBox(host, code, name, mkt){
   const pttQ = etf || !nm0 ? code : `${code} ${nm0}`;   // PTT 搜尋是整串比對:「1210 大成」只會找到大成,不會混進大成鋼
   host.innerHTML = `<div class="nws">
     <div class="box"><h3 class="mm-h3">📰 ${nwsEsc(name)} 近期新聞 <small>Yahoo 股市・鉅亨網，新到舊</small></h3>
-      ${L.length ? `<div class="nws-l">${L.map(x => `<a class="nws-i" href="${nwsEsc(x.u)}" target="_blank" rel="noopener"><time>${nwsWhen(x.ts)}</time><b>${/^(【公告】|公告)|[:：]公告/.test(x.t) ? `<span class="tg an">公告</span>` : ""}${nwsEsc(x.t.replace(/^(【公告】|公告)/, ""))}</b><small>${nwsEsc(x.s)}</small></a>`).join("")}</div>`
+      ${L.length ? `<div class="nws-l">${L.map(x => `<a class="nws-i" href="${nwsEsc(x.u)}" target="_blank" rel="noopener"><time>${nwsWhen(x.ts)}</time><b>${/^(【公告】|公告)|[:：]公告/.test(x.t) ? `<span class="tg an">公告</span>` : ""}${nwsTag(x.t)}${nwsEsc(x.t.replace(/^(【公告】|公告)/, ""))}</b><small>${nwsEsc(x.s)}</small></a>`).join("")}</div>`
         : `<p class="nws-none">目前抓不到 ${nwsEsc(name)} 的相關新聞，稍後再試，或用下面的連結到新聞網站看。</p>`}
       <div class="nws-out"><a href="https://tw.stock.yahoo.com/quote/${yq}/news" target="_blank" rel="noopener">Yahoo 股市新聞 ↗</a><a href="https://www.cnyes.com/search/news?keyword=${encodeURIComponent(code)}" target="_blank" rel="noopener">鉅亨網搜尋 ↗</a></div></div>
     <div class="box"><h3 class="mm-h3">💬 網友討論 <small>PTT 股版最新 ${P ? P.n : 400} 篇標題中提到它的${P && P.src ? `（${nwsEsc(P.src)}）` : ""}</small></h3>
@@ -7833,6 +7856,7 @@ async function nwsBox(host, code, name, mkt){
       <p class="mknote" style="margin-top:10px">👶 白話：新聞看「發生了什麼事」，網友討論看「大家在擔心或期待什麼」。討論越熱不代表會漲，常常是過熱的反指標；公告類新聞（營收、財報、董事會）通常最值得看。PTT 搜尋用「代號＋名稱」比較準，不會混進名字相似的公司（例如大成、大成鋼）。</p></div>
   </div>`;
   host.dataset.done = "1";
+  nwsMood(host, code, L, mkt);
 }
 
 /* 盤勢摘要內文:「💱 美元兌台幣 …」那句拆成獨立一行 */
@@ -8784,6 +8808,111 @@ function laDrawClick(ev, svg, B, H){
   else if (!LA.pend) { LA.pend = {d, p}; laDraw(); return; }
   else { a.push({t: "tl", d1: LA.pend.d, p1: LA.pend.p, d2: d, p2: p}); LA.pend = null; LA.draw = null; }
   laDrawSave(o); laDraw();
+}
+
+/* ================= ③ 個股詳情頁升級(資料即時向 Yahoo／FinMind 抓,不另存) ================= */
+var SKX = {};
+async function skBars(code, mkt){             // 日 K(FinMind 約一年半,失敗改 Yahoo);同一檔 10 分鐘內共用
+  const k = code; if (SKX[k] && Date.now() - SKX[k].t < 600e3) return SKX[k].B;
+  let B = [];
+  try { const st = new Date(Date.now() - 560 * 864e5).toISOString().slice(0, 10), j = await fetch(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=${code}&start_date=${st}`).then(r => r.json());
+    B = (j.data || []).filter(r => r.close > 0).map(r => ({d: r.date, o: r.open, h: r.max, l: r.min, c: r.close, v: r.Trading_Volume / 1000})); } catch (e) {}
+  SKX[k] = {t: Date.now(), B}; return B;
+}
+async function skQuote(d){
+  const el = $("#skQuote"); if (!el) return; el.innerHTML = "";
+  let q = null;
+  try { for (const sfx of d.mkt == "上櫃" ? ["TWO", "TW"] : ["TW", "TWO"]) { const j = await yc(`${d.c}.${sfx}`, "range=5d&interval=1d"), x = j && j.chart && j.chart.result && j.chart.result[0];
+      if (!x || !x.timestamp) continue; const Q = x.indicators.quote[0], n = x.timestamp.length - 1, m = x.meta, off = m.gmtoffset || 28800;
+      const pv = n > 0 ? Q.close[n - 1] : m.chartPreviousClose, c = m.regularMarketPrice ?? Q.close[n];
+      q = {c, pv, o: Q.open[n], h: m.regularMarketDayHigh ?? Q.high[n], l: m.regularMarketDayLow ?? Q.low[n], v: (m.regularMarketVolume ?? Q.volume[n]) / 1000, d: new Date(((m.regularMarketTime || x.timestamp[n]) + off) * 1000).toISOString().slice(0, 16).replace("T", " ")}; break; } } catch (e) {}
+  if (!q || !q.c || SKP.d.c != d.c) return;
+  const ch = q.pv ? q.c - q.pv : null, pc0 = ch != null ? ch / q.pv * 100 : null, f2 = v => v == null || isNaN(v) ? "—" : fmt(v, v >= 1000 ? 1 : 2);
+  const hp = $("#dlg .sk-px");                                   // 標題股價也換成即時(資料檔是前一個交易日收盤)
+  if (hp && pc0 != null) { const b = hp.querySelector("b"), sp = hp.querySelector("span"); if (b) b.textContent = fmt(q.c, 2); if (sp) { sp.className = "num " + (pc0 > 0 ? "up" : pc0 < 0 ? "dn" : ""); sp.textContent = `${pc0 > 0 ? "▲" : pc0 < 0 ? "▼" : ""} ${Math.abs(pc0).toFixed(2)}%`; } }
+  el.innerHTML = [["收盤／現價", `<span style="color:${UPC(ch)}">${f2(q.c)}</span>`], ["漲跌", `<span style="color:${UPC(ch)}">${ch == null ? "—" : (ch >= 0 ? "+" : "") + f2(ch)}</span>`], ["漲幅", `<span style="color:${UPC(ch)}">${pc0 == null ? "—" : sgn(pc0, 2) + "%"}</span>`],
+    ["成交量(張)", q.v ? fmt(q.v, 0) : "—"], ["開盤", f2(q.o)], ["最高", f2(q.h)], ["最低", f2(q.l)], ["資料時間", `<span style="font-size:12px">${q.d.slice(5).replace("-", "/")}</span>`]]
+    .map(([a, b]) => `<div><small>${a}</small><b>${b}</b></div>`).join("") + `<div class="src">即時報價 Yahoo 股市（盤中約延遲數分鐘）</div>`;
+}
+/* 新聞情緒:標題關鍵字判讀(規則式,僅供參考) */
+const NWB = /大漲|漲停|創高|新高|攻頂|強攻|噴出|看好|轉買|回補|狂掃|掃貨|連買|上攻|勁揚|上修|調升|成長|年增|獲利.*增|營收.*增|擴產|大單|訂單|利多|買超|加碼|受惠|搶單|轉盈|樂觀|飆|翻紅|突破|回升|反彈|超預期|優於預期/,
+      NWR = /大跌|跌停|重挫|崩|下修|調降|衰退|年減|虧損|轉虧|利空|賣超|減碼|砍單|調查|裁罰|違約|警示|處置|下滑|走弱|保守|翻黑|跌破|低於預期|不如預期|疑慮|衝擊|罰/;
+function nwsScore(t){ const a = NWB.test(t), b = NWR.test(t); return a && !b ? 1 : b && !a ? -1 : 0; }
+function nwsTag(t){ const v = nwsScore(String(t || "")); return v > 0 ? `<span class="tg bull">利多</span>` : v < 0 ? `<span class="tg bear">利空</span>` : ""; }
+async function nwsMood(host, code, L, mkt){
+  if (!L || !L.length) return;
+  const day = ts => new Date((ts + 8 * 3600) * 1000).toISOString().slice(0, 10), G = {};
+  L.forEach(x => { const d = day(x.ts); G[d] = (G[d] || 0) + nwsScore(x.t); });
+  const n = {b: L.filter(x => nwsScore(x.t) > 0).length, r: L.filter(x => nwsScore(x.t) < 0).length}, tot = n.b - n.r;
+  const B = await skBars(code, mkt), ds = Object.keys(G).sort(), d0 = ds[0];
+  const px = B.filter(b => b.d >= d0).map(b => [b.d, b.c]);
+  const box = document.createElement("div"); box.className = "box";
+  box.innerHTML = `<h3 class="mm-h3">🧭 新聞情緒分析 <small>近期新聞標題 × 股價</small></h3><div class="nws-mood"><div id="nwMc"></div>
+    <div class="sc">共 ${L.length} 則：<b style="color:#CF3A3A">利多 ${n.b}</b>、<b style="color:#1A8F57">利空 ${n.r}</b>、中性 ${L.length - n.b - n.r}<br>整體情緒 <b style="color:${UPC(tot)}">${sgn(tot, 0)}</b>（${tot >= 2 ? "偏多" : tot <= -2 ? "偏空" : "中性"}）
+      <p class="mknote" style="margin:6px 0 0">每天把標題判讀成利多 +1、利空 −1 加總。用關鍵字判讀，標題可能誤判，請點新聞看原文。</p></div></div>`;
+  const first = host.querySelector(".nws .box"); if (first) first.after(box); else host.prepend(box);
+  mcChart($("#nwMc"), [{name: "情緒分數", color: "#CF3A3A", rows: ds.map(d => [d, G[d]]), fmt: v => sgn(v, 0)}].concat(px.length ? [{name: "收盤", color: "#C9A24E", rows: px, fmt: v => fmt(v, 2)}] : []), {bars: true, zero: true, h: 200, neg: "#1A8F57"});
+}
+/* 財務:季度三率＋EPS(FinMind 季報) */
+async function skFinQ(){
+  const el = $("#skFQ"); if (!el) return; const c = SKP.d.c;
+  el.innerHTML = `<div class="box"><h3 class="mm-h3">📊 財報三率（季度）</h3><div class="sk" style="height:160px"></div></div>`;
+  let R = [];
+  try { const st = new Date(Date.now() - 3.3 * 365 * 864e5).toISOString().slice(0, 10), j = await fetch(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockFinancialStatements&data_id=${c}&start_date=${st}`).then(r => r.json()); R = j.data || []; } catch (e) {}
+  if (SKP.d.c != c || !$("#skFQ")) return;
+  const Q = {}; R.forEach(r => { (Q[r.date] = Q[r.date] || {})[r.type] = r.value; });
+  const ks = Object.keys(Q).sort().filter(d => Q[d].Revenue > 0).slice(-12);
+  if (ks.length < 3) { el.innerHTML = ""; return; }
+  const qn = d => `${d.slice(0, 4)}Q${Math.ceil(+d.slice(5, 7) / 3)}`, pct = (a, b) => a != null && b ? a / b * 100 : null;
+  const rows = ks.map(d => ({d, q: qn(d), gm: pct(Q[d].GrossProfit, Q[d].Revenue), om: pct(Q[d].OperatingIncome, Q[d].Revenue), nm: pct(Q[d].IncomeAfterTaxes ?? Q[d].TotalConsolidatedProfitForThePeriod, Q[d].Revenue), eps: Q[d].EPS}));
+  const L = rows[rows.length - 1], P = rows[rows.length - 2], eps4 = rows.slice(-4).reduce((a, r) => a + (r.eps || 0), 0), bps = SKP.d.bpsT, roe = bps ? eps4 / bps * 100 : null, dlt = (a, b) => a != null && b != null ? `（${sgn(a - b, 1)}）` : "";
+  el.innerHTML = `<div class="box"><h3 class="mm-h3">📊 財報三率（季度）<small>毛利率・營益率・淨利率・EPS，資料 FinMind</small></h3><div class="sk-2"><div id="skFQ1"></div><div id="skFQ2"></div></div>
+    <p class="mknote">最新 ${L.q}：毛利率 <b>${fmt(L.gm, 1)}%</b>${dlt(L.gm, P.gm)}・營益率 <b>${fmt(L.om, 1)}%</b>${dlt(L.om, P.om)}・淨利率 <b>${fmt(L.nm, 1)}%</b>${dlt(L.nm, P.nm)}・EPS <b>${fmt(L.eps, 2)}</b>　近四季 EPS <b>${fmt(eps4, 2)}</b>${roe != null ? `・ROE（近四季）<b>${fmt(roe, 1)}%</b>` : ""}　括號為比上一季增減（百分點）</p></div>`;
+  mcChart($("#skFQ1"), [{name: "毛利率", color: "#E5484D", rows: rows.map(r => [r.d, r.gm]).filter(r => r[1] != null), fmt: v => fmt(v, 1) + "%"}, {name: "營益率", color: "#F59E0B", rows: rows.map(r => [r.d, r.om]).filter(r => r[1] != null), fmt: v => fmt(v, 1) + "%"}, {name: "淨利率", color: "#8B5CF6", rows: rows.map(r => [r.d, r.nm]).filter(r => r[1] != null), fmt: v => fmt(v, 1) + "%"}], {h: 220});
+  mcChart($("#skFQ2"), [{name: "EPS", color: "#2F5BEA", rows: rows.map(r => [r.d, r.eps]).filter(r => r[1] != null), fmt: v => fmt(v, 2) + " 元"}], {bars: true, zero: true, h: 220});
+}
+/* 三種估價法區間(本益比法／淨值比法／殖利率法＋綜合) */
+function valMethods(v, px){
+  if (!v || !v.m) return "";
+  const M = [["本益比法", v.m.pe], ["淨值比法", v.m.pb], ["殖利率法", v.m.div]].filter(x => x[1] && x[1][0] != null), A = v.avg;
+  if (!M.length) return "";
+  const all = M.flatMap(x => x[1]).concat(A || [], [px]).filter(x => x > 0), lo = Math.min(...all) * .92, hi = Math.max(...all) * 1.05, X = x => (x - lo) / (hi - lo) * 100;
+  const bar = (nm, r, cls) => `<div class="vm-r"><b>${nm}</b><div class="vm-b"><i class="${cls || ""}" style="left:${X(r[0])}%;width:${Math.max(1, X(r[2]) - X(r[0]))}%"></i><em style="left:${X(r[1])}%"></em><span style="left:${X(r[1])}%;top:-18px;color:var(--ink)">${fmt(r[1], 1)}</span><u style="left:${X(px)}%"></u></div></div>`;
+  const tk = [0, .25, .5, .75, 1].map(t => lo + t * (hi - lo));
+  return `<div class="vm"><h4 style="margin:8px 0 14px">🎯 目標價試算（三種方法）<small style="color:var(--sub);font-weight:600">　色條＝便宜～昂貴、白線＝合理價、紅虛線＝現價 ${fmt(px, 1)}</small></h4>
+    ${M.map(([n, r]) => bar(n, r)).join("")}${A ? bar("綜合", A, "avg") : ""}<div class="vm-ax">${tk.map(t => `<span style="left:${X(t)}%">${fmt(t, 0)}</span>`).join("")}</div>
+    ${A ? `<p class="mknote">綜合：便宜 ${fmt(A[0], 1)}、合理 ${fmt(A[1], 1)}、昂貴 ${fmt(A[2], 1)}；現價 ${fmt(px, 1)}，${px > A[2] ? "高於昂貴價，偏高估" : px < A[0] ? "低於便宜價，偏低估" : px > A[1] ? "介於合理與昂貴之間" : "介於便宜與合理之間"}（距合理價 ${sgn((px / A[1] - 1) * 100, 1)}%）。</p>` : ""}</div>`;
+}
+/* 籌碼:外資持股比率、價量分布(成交價格結構)、主力摘要 */
+async function skChipX(){
+  const el = $("#skCX"); if (!el) return; const d = SKP.d, c = d.c;
+  el.innerHTML = `<div class="box"><h3 class="mm-h3">🔍 主力與價量</h3><div class="sk" style="height:140px"></div></div>`;
+  const [B, SH] = await Promise.all([skBars(c, d.mkt), fetch(`https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockShareholding&data_id=${c}&start_date=${new Date(Date.now() - 370 * 864e5).toISOString().slice(0, 10)}`).then(r => r.json()).then(j => j.data || []).catch(() => [])]);
+  if (SKP.d.c != c || !$("#skCX")) return;
+  const W = B.slice(-60), W20 = B.slice(-20), last = B[B.length - 1];
+  let vp = "", vw = null;
+  if (W.length >= 20) {
+    const lo = Math.min(...W.map(b => b.l)), hi = Math.max(...W.map(b => b.h)), n = 12, st = (hi - lo) / n || 1, bin = Array(n).fill(0);
+    W.forEach(b => { const k = Math.min(n - 1, Math.floor(((b.h + b.l + b.c) / 3 - lo) / st)); bin[k] += b.v; });
+    const mx = Math.max(...bin), tot = bin.reduce((a, b) => a + b, 0), cur = Math.min(n - 1, Math.floor((last.c - lo) / st));
+    vw = W20.reduce((a, b) => a + (b.h + b.l + b.c) / 3 * b.v, 0) / (W20.reduce((a, b) => a + b.v, 0) || 1);
+    const pk = bin.indexOf(mx), pkP = lo + st * (pk + .5);
+    vp = `<div><h4 style="margin:0 0 6px">📊 成交價格結構（近 60 日）</h4>${bin.map((v, k) => ({v, k})).reverse().map(({v, k}) => `<div class="vp-r ${k == pk ? "max" : ""} ${k == cur ? "now" : ""}"><b>${fmt(lo + st * k, 1)}～</b><i style="width:${v / mx * 100}%"></i><span>${fmt(v / tot * 100, 1)}%${k == cur ? " ◀" : ""}</span></div>`).join("")}
+      <p class="mknote">金色＝成交最密集的價位（約 ${fmt(pkP, 1)}），常是支撐或壓力；◀ 是現在價位。近 20 日成交均價（VWAP）<b>${fmt(vw, 2)}</b>，現價${last.c >= vw ? "高於" : "低於"}均價 ${sgn((last.c / vw - 1) * 100, 1)}%（${last.c >= vw ? "近期買進的人多數有賺" : "近期買進的人多數被套"}）。</p></div>`;
+  }
+  const sh = SH.filter(r => r.ForeignInvestmentSharesRatio != null), s0 = sh[0], s1 = sh[sh.length - 1], s20 = sh[Math.max(0, sh.length - 21)];
+  const cs = d.cs || {}, msg = [];
+  if (cs.a5 != null) msg.push(`法人近 5 日${cs.a5 >= 0 ? "買超" : "賣超"} ${fmt(Math.abs(cs.a5), 0)} 張、近 20 日${cs.a20 >= 0 ? "買超" : "賣超"} ${fmt(Math.abs(cs.a20), 0)} 張`);
+  if (s1 && s20) msg.push(`外資持股 ${fmt(s1.ForeignInvestmentSharesRatio, 2)}%（近 20 日 ${sgn(s1.ForeignInvestmentSharesRatio - s20.ForeignInvestmentSharesRatio, 2)} 個百分點）`);
+  if (vw) msg.push(`股價${last.c >= vw ? "站上" : "跌破"} 20 日成交均價`);
+  const hiZone = W.length ? last.c >= Math.max(...W.map(b => b.c)) * .9 : false, sell = (cs.a20 || 0) < 0;
+  const tone = sell && hiZone ? "高檔法人賣超，追價要小心" : sell ? "法人調節中，等賣壓消化" : (cs.a20 || 0) > 0 && !hiZone ? "低檔法人承接，可留意布局時機" : (cs.a20 || 0) > 0 ? "法人持續加碼，趨勢偏多" : "籌碼中性";
+  el.innerHTML = `<div class="box"><h3 class="mm-h3">🔍 主力與價量 <small>資料 FinMind（法人、外資持股、日 K）</small></h3>
+    <p class="sk-say">🧭 主力語意：<b style="color:${sell ? "#1A8F57" : (cs.a20 || 0) > 0 ? "#CF3A3A" : "var(--ink)"}">${tone}</b><br>${msg.join("；")}。</p>
+    <div class="vp-w">${vp}<div><h4 style="margin:0 0 6px">🌏 外資持股比率（近一年）vs 股價</h4><div id="skFH"></div><div id="skFH2"></div>
+      ${s1 ? `<p class="mknote">目前外資持股 <b>${fmt(s1.ForeignInvestmentSharesRatio, 2)}%</b>・近一年 ${s0 ? sgn(s1.ForeignInvestmentSharesRatio - s0.ForeignInvestmentSharesRatio, 2) : "—"} 個百分點・尚可投資比率 ${fmt(s1.ForeignInvestmentRemainRatio, 2)}%</p>` : `<p class="mknote">查不到外資持股資料。</p>`}</div></div></div>`;
+  if (sh.length > 5) { const px = B.filter(b => b.d >= sh[0].date).map(b => [b.d, b.c]); mcChart($("#skFH"), [{name: "外資持股", color: "#5B6BD6", rows: sh.map(r => [r.date, r.ForeignInvestmentSharesRatio]), fmt: v => fmt(v, 2) + "%"}], {h: 170});
+    mcChart($("#skFH2"), [{name: "收盤價", color: "#C9A24E", rows: px, fmt: v => fmt(v, 2)}], {h: 130}); }
 }
 </script>
 </body>
