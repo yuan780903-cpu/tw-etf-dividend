@@ -8,27 +8,30 @@ const gh = (env, path, init = {}) => fetch(`https://api.github.com/repos/${REPO}
   headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": "etf-update-worker", "X-GitHub-Api-Version": "2022-11-28" } });
 
 async function latest(env) {
-  const r = await gh(env, `/actions/workflows/${WF}/runs?per_page=1`);
+  const r = await gh(env, `/actions/workflows/${WF}/runs?per_page=8`);
   if (!r.ok) throw new Error(`GitHub ${r.status}`);
-  const run = (await r.json()).workflow_runs?.[0];
+  const run = ((await r.json()).workflow_runs || []).find(x => !/ptt/.test(x.display_title || ""));   // 只算 PTT 的執行不算「更新過」
   return run ? { id: run.id, status: run.status, conclusion: run.conclusion, created: run.created_at, url: run.html_url } : null;
 }
 
 /* 自動補跑(看門狗):每個交易日 18:30、23:30、隔天 07:30(台北)檢查網站資料;
-   今天的更新沒成功(健康報告不是今天的)或有嚴重錯誤,且 3 小時內沒跑過 → 自動觸發一次更新 */
+   核心行情的「資料日期」(health.core_d,不是 health.updated)還沒到應有交易日、或有嚴重錯誤,且 3 小時內沒跑過 → 自動觸發一次更新。
+   2026-12-11 修:以前看 updated,只跑 PTT 或收盤前跑的更新也會改 updated,資料停在前一天卻被當成已更新 */
 async function watchdog(env) {
   const tpe = new Date(Date.now() + 8 * 3600e3), day = tpe.toISOString().slice(0, 10), h = tpe.getUTCHours();
   const want = h < 12 ? new Date(tpe.getTime() - 864e5).toISOString().slice(0, 10) : day;     // 早上檢查的是「昨天」的更新
   const wd = new Date(want + "T00:00:00Z").getUTCDay(); if (wd == 0 || wd == 6) return { skip: "週末" };
   let hl = null;
   try { hl = await (await fetch(`https://raw.githubusercontent.com/${REPO}/main/data/health.json?t=${Date.now()}`, { headers: { "User-Agent": "etf-watchdog" } })).json(); } catch (e) {}
-  const stale = !hl || String(hl.updated || "").slice(0, 10) < want, bad = hl && hl.overall == "error";
+  if (hl && (hl.tw_hol || []).includes(want)) return { skip: "台股休市日" };
+  const core = hl && (hl.core_d || ((hl.items || []).find(i => i.k == "market.json") || {}).d) || "";
+  const stale = !hl || core < want, bad = hl && hl.overall == "error";
   if (!stale && !bad) return { ok: true, health: hl.overall };
   const run = await latest(env);
   if (run && run.status != "completed") return { skip: "更新進行中" };
   if (run && Date.now() - Date.parse(run.created) < 3 * 3600e3) return { skip: "3 小時內已跑過" };
   const r = await gh(env, `/actions/workflows/${WF}/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs: { mode: "full" } }) });
-  return { dispatched: r.status == 204, why: stale ? "資料過期" : "健康檢查有錯誤" };
+  return { dispatched: r.status == 204, why: stale ? `資料過期（資料日期 ${core || "?"}，應有 ${want}）` : "健康檢查有錯誤" };
 }
 
 /* PTT 股版熱度:PTT 擋雲端主機,改由站長 iPhone「捷徑」讀 PTT 網頁後上傳到這裡(要金鑰 PTT_KEY)

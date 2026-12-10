@@ -125,7 +125,10 @@ def main():
     for x in fails: cross.append(("warn", f"更新步驟 {x['s']} 沒有完成（{x.get('note') or '失敗'}），沿用上一版資料"))
     st = [i["status"] for i in items] + [c[0] for c in cross]
     overall = "error" if "error" in st else "warn" if "warn" in st else "ok"
-    fh.save(os.path.join(DATA, "health.json"), dict(updated=NOW.strftime("%Y-%m-%d %H:%M"), expected=EXP.isoformat(), overall=overall, items=items,
+    core = next((i.get("d") for i in items if i.get("k") == "market.json"), None)          # 核心行情真正的資料日期(看門狗用,別只看 updated)
+    try: hol = sorted(e["d"] for e in (L("calendar.json") or {}).get("ev", []) if e.get("key") == "TWHOL" and abs((dt.date.fromisoformat(e["d"]) - NOW.date()).days) <= 40)
+    except Exception: hol = []
+    fh.save(os.path.join(DATA, "health.json"), dict(updated=NOW.strftime("%Y-%m-%d %H:%M"), expected=EXP.isoformat(), core_d=core, tw_hol=hol, overall=overall, items=items,
             cross=[dict(status=a, msg=b) for a, b in cross], restored=restored, run=dict(at=RL.get("at"), n=len(RL.get("steps", [])), fail=len(fails), sec=sum(x.get("sec", 0) for x in RL.get("steps", []))),
             note="每次雲端更新最後自動檢查；筆數掉一半以上會自動還原上一版，避免網站出現抓一半的資料"))
     bad = [i for i in items if i["status"] != "ok"]
