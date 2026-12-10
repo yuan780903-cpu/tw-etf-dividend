@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.01.7">
+<meta name="app-version" content="v2026.12.11.1">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -1809,8 +1809,9 @@ button{-webkit-tap-highlight-color:transparent}
 .clk .mkc-k{font-size:11px;opacity:.75;margin-top:2px}.clk .mkc-d{font-weight:800;font-size:13px}
 .clk .mkc-t{font:800 22px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em}.clk .mkc-c{font-size:10.5px;opacity:.75}
 .clk .mkc.on{border-color:#22c55e;box-shadow:0 0 0 1px #22c55e inset}
+.clk .mkc.ext{border-color:#F59E0B}.clk .mkc.ext .mkc-h i{background:#F59E0B;box-shadow:0 0 8px #F59E0B}.clk .mkc.ext .mkc-s{background:#F59E0B;color:#fff}
 :root:not([data-theme="dark"]) .clk .mkc{background:#fff;border-color:#E3E8F2;color:#14213D;box-shadow:0 8px 20px -14px rgba(20,33,61,.35)}
-:root:not([data-theme="dark"]) .clk .mkc.on{border-color:#22c55e}
+:root:not([data-theme="dark"]) .clk .mkc.on{border-color:#22c55e}:root:not([data-theme="dark"]) .clk .mkc.ext{border-color:#F59E0B}
 .hacts .btn-th{width:40px!important;height:40px!important;align-self:center;padding:0;font-size:16px;border-radius:12px}
 @media(max-width:1399px){.clk .cs{grid-template-columns:repeat(2,140px)}}
 @media(max-width:700px){
@@ -2094,7 +2095,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.01.7</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.11.1</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2222,7 +2223,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.01.7</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.11.1</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -4317,7 +4318,18 @@ function clkTick(){
   const twTd = d => d.getDay() % 6 && !H.tw.has(ymd(d)), usTd = d => d.getDay() % 6 && !H.us.has(ymd(d)), usC = d => H.ush[ymd(d)] || 960;
   const twOpen = twTd(tp) && m(tp) >= 540 && m(tp) < 810, usOpen = usTd(ny) && m(ny) >= 570 && m(ny) < usC(ny);
   const twTxt = twOpen ? "台股 盤中" : H.tw.has(ymd(tp)) ? "台股 休市" : twTd(tp) && m(tp) < 540 ? "台股 尚未開盤" : "台股 已收盤";
-  const usTxt = usOpen ? (H.ush[ymd(ny)] ? "盤中・提早收盤" : "盤中") : H.us.has(ymd(ny)) ? `休市・${H.un[ymd(ny)] || "美國假日"}` : "休市";
+  // 美股 23/5(2026-12-06 起):夜盤 美東 21:00～隔天 04:00(屬於隔天交易日)、盤前 04:00～09:30、盤中、盤後～20:00(提早收盤日到 17:00)
+  const usX = (() => { const mm = m(ny), td = usTd(ny), C = usC(ny), nd = new Date(ny.getFullYear(), ny.getMonth(), ny.getDate() + 1), ndTd = usTd(nd);
+    const at = mins => { const d = new Date(new Date(ny.getFullYear(), ny.getMonth(), ny.getDate(), 0, mins).getTime() + (tp - ny)); return `${p2(d.getHours())}:${p2(d.getMinutes())}`; };
+    if (td && mm < 240) return ["ext", `夜盤・至 ${at(240)}`];
+    if (ndTd && ny.getDay() < 5 && mm >= 1260) return ["ext", `夜盤・至 ${at(1680)}`];
+    if (td && mm < 570) return ["ext", `盤前・至 ${at(570)}`];
+    if (td && mm < C) return ["on", H.ush[ymd(ny)] ? "盤中・提早收盤" : "盤中"];
+    const pe = C < 960 ? 1020 : 1200;
+    if (td && mm < pe) return ["ext", `盤後・至 ${at(pe)}`];
+    if (ndTd && ny.getDay() < 5 && mm >= pe) return ["", `休息・${at(1260)} 夜盤`];
+    return ["", H.us.has(ymd(ny)) ? `休市・${H.un[ymd(ny)] || "美國假日"}` : "休市"]; })();
+  const usTxt = usX[1];
   // 下一次開盤/收盤(週一～五;不含國定假日)。美股換算成台北時間
   const off = tp - ny, W = "日一二三四五六";
   const nxt = (loc, o, c, td, cf) => { const cur = m(loc), wd = td(loc), cc = cf ? cf(loc) : c;
@@ -4326,10 +4338,10 @@ function clkTick(){
   const fd = (d, base) => `${d.getMonth() + 1}/${d.getDate()}（${W[d.getDay()]}）${p2(d.getHours())}:${p2(d.getMinutes())}`;
   const twN = nxt(tp, 540, 810, twTd), usN0 = nxt(ny, 570, 960, usTd, usC), usN = {k: usN0.k, d: new Date(usN0.d.getTime() + off)};
   const left = d => { const t = Math.max(0, Math.round((d - tp) / 60000)), h = Math.floor(t / 60), mm = t % 60; return h >= 24 ? `還有 ${Math.floor(h / 24)} 天 ${h % 24} 小時` : `還有 ${h ? h + " 小時 " : ""}${mm} 分`; };
-  const card = (nm, on, st, n, tip) => `<div class="mkc ${on ? "on" : ""}" title="${tip}"><div class="mkc-h"><i></i>${nm}</div><div class="mkc-s">${st}</div><div class="mkc-k">下次${n.k}・台北時間</div><div class="mkc-d">${n.d.getMonth() + 1}/${n.d.getDate()}（${W[n.d.getDay()]}）</div><div class="mkc-t">${p2(n.d.getHours())}:${p2(n.d.getMinutes())}</div><div class="mkc-c">${left(n.d)}</div></div>`;
+  const card = (nm, on, st, n, tip) => `<div class="mkc ${on === true ? "on" : on || ""}" title="${tip}"><div class="mkc-h"><i></i>${nm}</div><div class="mkc-s">${st}</div><div class="mkc-k">下次${n.k}・台北時間</div><div class="mkc-d">${n.d.getMonth() + 1}/${n.d.getDate()}（${W[n.d.getDay()]}）</div><div class="mkc-t">${p2(n.d.getHours())}:${p2(n.d.getMinutes())}</div><div class="mkc-c">${left(n.d)}</div></div>`;
   el.innerHTML = `<div class="cd">${tp.getFullYear()} 年 ${tp.getMonth() + 1} 月 ${tp.getDate()} 日　星期${wk}</div>
     <div class="ct">${p2(tp.getHours())}:${p2(tp.getMinutes())}:${p2(tp.getSeconds())}<small>台北</small></div>${gtTick(`${p2(tp.getHours())}:${p2(tp.getMinutes())}:${p2(tp.getSeconds())}`)}
-    <div class="cs">${card("🇹🇼 台股", twOpen, twTxt.replace("台股 ", ""), twN, "台股交易時間 09:00～13:30；已排除證交所公告的休市日")}${card("🇺🇸 美股", usOpen, usTxt, usN, "美股交易時間紐約 09:30～16:00，已換算台北時間；已排除美國假日（感恩節、聖誕節…）與提早收盤日")}</div>`;
+    <div class="cs">${card("🇹🇼 台股", twOpen, twTxt.replace("台股 ", ""), twN, "台股交易時間 09:00～13:30；已排除證交所公告的休市日")}${card("🇺🇸 美股", usX[0] == "on" || usX[0], usTxt, usN, "美股 2026/12/6 起 23 小時交易（紐約時間）：夜盤 21:00～隔天 04:00、盤前 04:00～09:30、正規盤中 09:30～16:00、盤後 16:00～20:00，20:00～21:00 休息；狀態已換算台北時間。下次開盤／收盤指正規盤中。已排除美國假日與提早收盤日")}</div>`;
 }
 clkTick(); setInterval(clkTick, 1000);
 /* ---------- 各國大盤:區間明細查詢 + 統計分析 ---------- */
