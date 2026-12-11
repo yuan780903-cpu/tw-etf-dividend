@@ -161,31 +161,51 @@ function fxTxt(f){
   return `💱 美元兌台幣 ${f.px.toFixed(3)}（${mv}${a >= 0.005 ? `，${p > 0 ? "+" : ""}${p.toFixed(2)}%` : ""}${pos}）→ ${say}。`;
 }
 
+const USX = [["TSM", "台積電 ADR", "stocks"], ["NVDA", "輝達", "stocks"], ["QQQ", "那斯達克 QQQ", "etf"]];
 /* 🌙 美股延長時段(2026-12-06 起 23/5):盤後 16:00～20:00、夜盤 21:00～隔天 04:00、盤前 04:00～09:30(美東)
-   Yahoo chart includePrePost 拿最後一筆成交,和正規收盤比;時段名稱依「最後一筆的美東時間」判斷,3 小時內的才算數 */
-async function usExt(syms){
+   來源 1:那斯達克官方報價 api.nasdaq.com(primaryData=即時延長時段,含夜盤;netChange 是和正規收盤比)
+   來源 2(備援):Yahoo chart includePrePost,只有盤前/盤後,沒有夜盤(2026-12-11 實測)
+   時段名稱依「最後成交的美東時間」判斷,不在延長時段或太舊就不顯示;ctx="am" 晨報、"close" 台股收盤 */
+const NQH = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36", "Accept": "application/json", "Origin": "https://www.nasdaq.com"};
+const usSes = mm => mm >= 960 && mm < 1200 ? "盤後" : mm >= 1260 || mm < 240 ? "夜盤" : mm >= 240 && mm < 570 ? "盤前" : "";
+async function extNasdaq(sym, cls){
+  const j = await (await fetch(`https://api.nasdaq.com/api/quote/${sym}/info?assetclass=${cls}`, {headers: NQH})).json(), d = j && j.data, p = d && d.primaryData;
+  if (!p || !p.isRealTime || !/ET$/.test(p.lastTradeTimestamp || "")) return null;
+  const t = p.lastTradeTimestamp.match(/(\w{3}) (\d+), (\d{4}) (\d+):(\d+) (AM|PM)/); if (!t) return null;
+  const mm = (+t[4] % 12 + (t[6] == "PM" ? 12 : 0)) * 60 + +t[5], ny = nyNow();
+  const ts = Date.UTC(+t[3], "JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(t[1]) / 3, +t[2], 0, mm), now = Date.UTC(+ny.day.slice(0, 4), +ny.day.slice(5, 7) - 1, +ny.day.slice(8, 10), 0, ny.m);
+  if (now - ts > 3 * 3600e3) return null;
+  const px = +String(p.lastSalePrice).replace(/[$,]/g, ""), chg = parseFloat(p.percentageChange);
+  return isFinite(px) && isFinite(chg) ? {ses: usSes(mm), px, chg} : null;
+}
+async function extYahoo(sym){
+  const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=5m&range=2d&includePrePost=true`, {headers: YUA});
+  const d = (await r.json()).chart.result[0], m = d.meta, ts = d.timestamp || [], c = d.indicators.quote[0].close || [];
+  let i = c.length - 1; while (i >= 0 && c[i] == null) i--;
+  if (i < 0 || !m.regularMarketPrice || Date.now() / 1000 - ts[i] > 3 * 3600) return null;
+  const ny = new Date((ts[i] + (m.gmtoffset || -18000)) * 1000);
+  return {ses: usSes(ny.getUTCHours() * 60 + ny.getUTCMinutes()), px: c[i], chg: (c[i] / m.regularMarketPrice - 1) * 100};
+}
+async function usExt(syms, ctx = "am"){
   const out = [];
-  for (const [sym, nm] of syms) {
-    try {
-      const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=5m&range=2d&includePrePost=true`, {headers: YUA});
-      const d = (await r.json()).chart.result[0], m = d.meta, ts = d.timestamp || [], c = d.indicators.quote[0].close || [];
-      let i = c.length - 1; while (i >= 0 && c[i] == null) i--;
-      if (i < 0 || !m.regularMarketPrice || Date.now() / 1000 - ts[i] > 3 * 3600) continue;
-      const ny = new Date((ts[i] + (m.gmtoffset || -18000)) * 1000), mm = ny.getUTCHours() * 60 + ny.getUTCMinutes();
-      const ses = mm >= 960 && mm < 1200 ? "盤後" : mm >= 1260 || mm < 240 ? "夜盤" : mm >= 240 && mm < 570 ? "盤前" : "";
-      if (!ses) continue;
-      out.push({nm, ses, px: c[i], chg: (c[i] / m.regularMarketPrice - 1) * 100});
-    } catch (e) {}
+  for (const [sym, nm, cls] of syms) {
+    let x = null;
+    try { x = await extNasdaq(sym, cls || "stocks"); } catch (e) {}
+    if (!x || !x.ses) try { x = await extYahoo(sym); } catch (e) {}
+    if (x && x.ses) out.push({nm, ...x});
   }
   if (!out.length) return "";
-  const ses = out[0].ses, t = out.find(x => x.nm.includes("台積")), say = !t ? "" : t.chg <= -1 ? "台積電 ADR 延長時段走弱，台股權值股開盤可能偏弱" : t.chg >= 1 ? "台積電 ADR 延長時段走強，台股權值股開盤可能偏強" : "延長時段變動不大，對台股開盤影響有限";
-  return `🌙 美股${ses}（和美股收盤比）：${out.map(x => `${x.nm} ${x.chg >= 0 ? "+" : ""}${x.chg.toFixed(2)}%`).join("、")}${say ? `→ ${say}` : ""}。`;
+  const ses = out[0].ses, t = out.find(x => x.nm.includes("台積")), up = t && t.chg >= 1, dn = t && t.chg <= -1;
+  const say = !t ? "" : ctx == "close"
+    ? (dn ? "台積電 ADR 夜盤走弱，今晚美股開盤與台指期夜盤要留意賣壓" : up ? "台積電 ADR 夜盤走強，今晚美股開盤與台指期夜盤偏有支撐" : "夜盤變動不大，今晚美股方向還要看正式開盤")
+    : (dn ? "台積電 ADR 延長時段走弱，台股權值股開盤可能偏弱" : up ? "台積電 ADR 延長時段走強，台股權值股開盤可能偏強" : "延長時段變動不大，對台股開盤影響有限");
+  return `🌙 美股${ses}（和美股收盤比）：${out.map(x => `${x.nm} ${x.chg >= 0 ? "+" : ""}${x.chg.toFixed(2)}%`).join("、")}→ ${say}。`;
 }
 
 /* 各時間點的摘要內容:回傳 null 代表資料還沒好(下一分鐘再試) */
 async function genAm(T){
   const y = await spark(["^GSPC", "^IXIC", "^SOX", "TSM", "^VIX"]), g = k => y[k] || {}; if (!g("^GSPC").px) return null;
-  const fx = fxTxt(await fxTwd()), ext = await usExt([["TSM", "台積電 ADR"], ["NVDA", "輝達"], ["QQQ", "那斯達克 QQQ"]]);
+  const fx = fxTxt(await fxTwd()), ext = await usExt(USX);
   return {title: `☀️ 巴菲遠晨報 ${md(T.day)}`, body: `美股：標普 ${pc(g("^GSPC").chg, 2)}、那斯達克 ${pc(g("^IXIC").chg, 2)}、費半 ${pc(g("^SOX").chg, 2)}；台積電 ADR ${pc(g("TSM").chg, 2)}；VIX ${g("^VIX").px ? g("^VIX").px.toFixed(1) : "—"}。${ext ? ext + " " : ""}${fx ? fx + " " : ""}台股 09:00 開盤。`};
 }
 async function genTw(T, k){
@@ -193,7 +213,8 @@ async function genTw(T, k){
   if (!t || t.d != T.day.replace(/-/g, "") || (t.t || "") < (k == "open" ? "09:00" : "13:30")) return null;
   const ox = o ? `；櫃買 ${nf(o.px, 2)}（${pc(chg(o), 2)}）` : "", sx = s ? `；台積電 ${nf(s.px)}（${pc(chg(s), 2)}）` : "";
   if (k == "open") return {title: `🔔 台股開盤 ${md(T.day)}`, body: `加權開 ${nf(t.o)}（${pc(t.o && (t.o / t.y - 1) * 100, 2)}），現 ${nf(t.px)}（${pc(chg(t), 2)}）${ox}${sx}。`, radar: 1};
-  return {title: `🔔 台股收盤 ${md(T.day)}`, body: `加權收 ${nf(t.px, 2)}，${t.px >= t.y ? "漲" : "跌"} ${nf(Math.abs(t.px - t.y), 2)} 點（${pc(chg(t), 2)}）${ox}${sx}。`, radar: 1};
+  const ext = await usExt(USX, "close");   // 台股收盤(13:35)時美股正在夜盤
+  return {title: `🔔 台股收盤 ${md(T.day)}`, body: `加權收 ${nf(t.px, 2)}，${t.px >= t.y ? "漲" : "跌"} ${nf(Math.abs(t.px - t.y), 2)} 點（${pc(chg(t), 2)}）${ox}${sx}。${ext ? " " + ext : ""}`, radar: 1};
 }
 async function futOI(day){   // 期交所 臺股期貨 外資淨未平倉(口);CSV 是 Big5,只取數字欄,用每天第 3 列(自營商、投信、外資及陸資)
   const s = day.replace(/-/g, "/"), f = new Date(Date.parse(day) - 12 * 864e5).toISOString().slice(0, 10).replace(/-/g, "/");
@@ -679,6 +700,7 @@ export default {
         const o = await macBuild(R); await env.DB.prepare("INSERT OR REPLACE INTO state(k,v,ts) VALUES(?,?,?)").bind(sk, JSON.stringify(o), Date.now()).run();
         return J(req, o);
       }
+      if (p == "/usext") return J(req, {am: await usExt(USX, "am"), close: await usExt(USX, "close")});   // 檢查雲端抓不抓得到美股盤後/夜盤
       if (p == "/txnight") { const q = await txNight(); return J(req, {q, err: q ? "" : TXERR}); }   // 檢查雲端抓不抓得到期交所夜盤
       if (p == "/preview") {                       // 測試用:產生摘要文字但不存、不推播(每種 30 秒最多一次)
         const k = u.searchParams.get("k") || "", T = tpe(), N = nyNow(), sk = "pv:" + k, row = await env.DB.prepare("SELECT v,ts FROM state WHERE k=?").bind(sk).first();
