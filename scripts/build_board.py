@@ -4,7 +4,7 @@
 import json, os, sys, datetime as dt, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import fetch_history as fh, shares
-DATA = fh.DATA; UA = {"User-Agent": "Mozilla/5.0"}
+DATA = fh.DATA; UA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}   # 2026-12 起期交所 OpenAPI 沒帶 Accept 會回 HTML 說明頁
 L = lambda n, d=None: json.load(open(os.path.join(DATA, n))) if os.path.exists(os.path.join(DATA, n)) else d
 N = lambda x: float(str(x).replace(",", "").replace("%", "")) if str(x).replace(",", "").replace("%", "").replace("-", "", 1).replace(".", "", 1).isdigit() else None
 def get(u):

@@ -120,6 +120,14 @@ def main():
         if I and I.get("twse") and last["d"].replace("-", "") == I["twse"]["d"] and abs(last["fi"] - I["twse"]["fi"]) > .05: cross.append(("error", f"三大法人外資 {I['twse']['fi']} 與大盤歷史 {last['fi']} 不一致"))
         if I and I.get("twse") and last["d"].replace("-", "") == I["twse"]["d"] and last.get("it") is not None and abs(last["it"] - I["twse"]["it"]) > .05: cross.append(("warn", f"三大法人投信 {I['twse']['it']} 與大盤歷史 {last['it']} 不一致"))
     except Exception as e: cross.append(("warn", f"交叉比對無法完成：{e}"))
+    try:                                                  # 「抓失敗但沒報錯」的欄位:整塊變空就警告(2026-12 期交所 OpenAPI 改版時台指期卡片、期權整塊消失沒人發現)
+        B, O = L("board.json") or {}, L("options.json") or {}
+        tx = ((B.get("tx") or {}).get("day") or {}).get("d")
+        if not tx: cross.append(("warn", "大盤總表缺台指期（期交所 OpenAPI 抓不到）"))
+        elif trading_gap(ymd(tx)) > 1: cross.append(("warn", f"大盤總表台指期日期 {tx} 落後"))
+        for k, nm in (("oi", "最大未平倉"), ("inst", "外資選擇權"), ("pcr", "P/C 比")):
+            if not O.get(k): cross.append(("warn", f"期權籌碼缺「{nm}」（期交所 OpenAPI 抓不到）"))
+    except Exception as e: cross.append(("warn", f"欄位完整性檢查無法完成：{e}"))
     RL = L("run_log.json") or {}                          # 這次更新每一步的執行結果
     fails = [x for x in RL.get("steps", []) if not x.get("ok")]
     for x in fails: cross.append(("warn", f"更新步驟 {x['s']} 沒有完成（{x.get('note') or '失敗'}），沿用上一版資料"))

@@ -7,11 +7,11 @@
 import json, os, sys, csv, io, urllib.request, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import fetch_history as fh
-DATA = fh.DATA; UA = {"User-Agent": "Mozilla/5.0"}
+DATA = fh.DATA; UA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}   # 2026-12 起期交所 OpenAPI 沒帶 Accept 會回 HTML 說明頁
 F = lambda x: (lambda s: float(s) if s.replace(".", "", 1).replace("-", "", 1).isdigit() else None)(str(x).replace(",", "").strip())
 
-def raw(u, t=120):
-    try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t).read().decode("utf-8-sig")
+def raw(u, t=120, acc=None):
+    try: return urllib.request.urlopen(urllib.request.Request(u, headers=dict(UA, Accept=acc) if acc else UA), timeout=t).read().decode("utf-8-sig")
     except Exception as e: print("  失敗", u[:80], e); return None
 def J(u):
     r = raw(u); return json.loads(r) if r and r.strip().startswith(("[", "{")) else None
@@ -42,7 +42,7 @@ def opt_today():
 def max_oi():
     rows = [r for r in opt_today() if r.get("交易時段") == "一般"]
     if not rows:
-        t = raw("https://openapi.taifex.com.tw/v1/DailyMarketReportOpt")
+        t = raw("https://openapi.taifex.com.tw/v1/DailyMarketReportOpt", acc="text/csv")     # 這段用中文欄位的 CSV 版
         if not t: return None
         rows = [r for r in csv.DictReader(io.StringIO(t)) if r.get("契約") == "TXO" and r.get("交易時段") == "一般"]
     if not rows: return None
