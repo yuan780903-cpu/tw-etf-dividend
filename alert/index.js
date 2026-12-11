@@ -161,11 +161,32 @@ function fxTxt(f){
   return `💱 美元兌台幣 ${f.px.toFixed(3)}（${mv}${a >= 0.005 ? `，${p > 0 ? "+" : ""}${p.toFixed(2)}%` : ""}${pos}）→ ${say}。`;
 }
 
+/* 🌙 美股延長時段(2026-12-06 起 23/5):盤後 16:00～20:00、夜盤 21:00～隔天 04:00、盤前 04:00～09:30(美東)
+   Yahoo chart includePrePost 拿最後一筆成交,和正規收盤比;時段名稱依「最後一筆的美東時間」判斷,3 小時內的才算數 */
+async function usExt(syms){
+  const out = [];
+  for (const [sym, nm] of syms) {
+    try {
+      const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?interval=5m&range=2d&includePrePost=true`, {headers: YUA});
+      const d = (await r.json()).chart.result[0], m = d.meta, ts = d.timestamp || [], c = d.indicators.quote[0].close || [];
+      let i = c.length - 1; while (i >= 0 && c[i] == null) i--;
+      if (i < 0 || !m.regularMarketPrice || Date.now() / 1000 - ts[i] > 3 * 3600) continue;
+      const ny = new Date((ts[i] + (m.gmtoffset || -18000)) * 1000), mm = ny.getUTCHours() * 60 + ny.getUTCMinutes();
+      const ses = mm >= 960 && mm < 1200 ? "盤後" : mm >= 1260 || mm < 240 ? "夜盤" : mm >= 240 && mm < 570 ? "盤前" : "";
+      if (!ses) continue;
+      out.push({nm, ses, px: c[i], chg: (c[i] / m.regularMarketPrice - 1) * 100});
+    } catch (e) {}
+  }
+  if (!out.length) return "";
+  const ses = out[0].ses, t = out.find(x => x.nm.includes("台積")), say = !t ? "" : t.chg <= -1 ? "台積電 ADR 延長時段走弱，台股權值股開盤可能偏弱" : t.chg >= 1 ? "台積電 ADR 延長時段走強，台股權值股開盤可能偏強" : "延長時段變動不大，對台股開盤影響有限";
+  return `🌙 美股${ses}（和美股收盤比）：${out.map(x => `${x.nm} ${x.chg >= 0 ? "+" : ""}${x.chg.toFixed(2)}%`).join("、")}${say ? `→ ${say}` : ""}。`;
+}
+
 /* 各時間點的摘要內容:回傳 null 代表資料還沒好(下一分鐘再試) */
 async function genAm(T){
   const y = await spark(["^GSPC", "^IXIC", "^SOX", "TSM", "^VIX"]), g = k => y[k] || {}; if (!g("^GSPC").px) return null;
-  const fx = fxTxt(await fxTwd());
-  return {title: `☀️ 巴菲遠晨報 ${md(T.day)}`, body: `美股：標普 ${pc(g("^GSPC").chg, 2)}、那斯達克 ${pc(g("^IXIC").chg, 2)}、費半 ${pc(g("^SOX").chg, 2)}；台積電 ADR ${pc(g("TSM").chg, 2)}；VIX ${g("^VIX").px ? g("^VIX").px.toFixed(1) : "—"}。${fx ? fx + " " : ""}台股 09:00 開盤。`};
+  const fx = fxTxt(await fxTwd()), ext = await usExt([["TSM", "台積電 ADR"], ["NVDA", "輝達"], ["QQQ", "那斯達克 QQQ"]]);
+  return {title: `☀️ 巴菲遠晨報 ${md(T.day)}`, body: `美股：標普 ${pc(g("^GSPC").chg, 2)}、那斯達克 ${pc(g("^IXIC").chg, 2)}、費半 ${pc(g("^SOX").chg, 2)}；台積電 ADR ${pc(g("TSM").chg, 2)}；VIX ${g("^VIX").px ? g("^VIX").px.toFixed(1) : "—"}。${ext ? ext + " " : ""}${fx ? fx + " " : ""}台股 09:00 開盤。`};
 }
 async function genTw(T, k){
   const q = await mis(["tse_t00.tw", "otc_o00.tw", "tse_2330.tw"]), t = q.t00, o = q.o00, s = q["2330"];
