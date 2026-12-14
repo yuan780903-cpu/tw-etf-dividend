@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.14.1">
+<meta name="app-version" content="v2026.12.14.2">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -2095,7 +2095,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.14.1</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.14.2</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2223,7 +2223,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.14.1</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.14.2</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -6065,6 +6065,16 @@ async function bdTxLive(tx){
   if (e) { e.textContent = `${d > 0 ? "+" : ""}${fmt(d, 0)}（${p > 0 ? "+" : ""}${fmt(p, 2)}%）`; e.style.color = UPC(d); }
   const live = (Date.now() - Date.parse(`${qd.slice(0, 4)}-${qd.slice(4, 6)}-${qd.slice(6)}T${tod}:00+08:00`)) < 5 * 60e3;
   if (sub) sub.innerHTML = `${live ? "<b style=\"color:#F59E0B\">● 即時</b>" : "最後成交"} ${+qd.slice(4, 6)}/${+qd.slice(6)} ${tod}・${night ? "比日盤結算" : "比昨日結算"}・高 ${fmt(q.h, 0)}／低 ${fmt(q.l, 0)}・${fmt(q.vol, 0)} 口`;
+  // 期交所日盤資料常晚一天才出:夜盤時段雲端報價的參考價就是「今天日盤結算」,先補到一般盤卡(和網站上一筆一般盤收盤比)
+  const sd = (q.spotDay || "").replace(/-/g, "");
+  if (night && sd && tx && tx.day && tx.day.d < sd && Date.parse(q.spotDay) - Date.parse(tx.day.d.replace(/(\d{4})(\d\d)(\d\d)/, "$1-$2-$3")) <= 5 * 864e5) {
+    const dl = tiles.find(t => (t.querySelector("small") || {}).textContent?.includes("台指期・一般盤"));
+    if (dl) { const c = q.ref - tx.day.last, cp = c / tx.day.last * 100, B2 = dl.querySelector("b"), E2 = dl.querySelector("em"), S2 = dl.querySelector(":scope > i"), T2 = dl.querySelector("small");
+      T2.textContent = T2.textContent.replace(/\d+\/\d+ 收盤/, `${+sd.slice(4, 6)}/${+sd.slice(6)} 結算`);
+      B2.textContent = fmt(q.ref, 0); B2.style.color = UPC(c);
+      if (E2) { E2.textContent = `${c > 0 ? "+" : ""}${fmt(c, 0)}（${cp > 0 ? "+" : ""}${fmt(cp, 2)}%）`; E2.style.color = UPC(c); }
+      if (S2) S2.innerHTML = `期交所正式資料還沒出，先用即時來源的今日結算價（和 ${+tx.day.d.slice(4, 6)}/${+tx.day.d.slice(6)} 收盤比）・期現價差 ${q.spot ? (q.ref - q.spot >= 0 ? "+" : "") + fmt(q.ref - q.spot, 0) + " 點" : "—"}`; }
+  }
   if (live) TXLT = setTimeout(() => bdTxLive(tx), 60e3);
 }
 function bdLiveTx(){ const tx = LIVETX, b = $("#bdTx"); if (!tx || !b) return; const pct = (tx.px / tx.y - 1) * 100;
