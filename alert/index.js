@@ -748,6 +748,13 @@ export default {
         return J(req, o);
       }
       if (p == "/usext") return J(req, {am: await usExt(USX, "am"), close: await usExt(USX, "close")});   // 檢查雲端抓不抓得到美股盤後/夜盤
+      if (p == "/tx") {                            // 網站大盤總表「台指期」卡片即時更新用(Yahoo WTX&,快取 60 秒)
+        const ck = new Request("https://cache.local/tx"), hit = await caches.default.match(ck);
+        if (hit) return J(req, await hit.json());
+        const q = await txNight(), o = {q, t: Date.now()};
+        await caches.default.put(ck, new Response(JSON.stringify(o), {headers: {"Cache-Control": "max-age=60"}}));
+        return J(req, o);
+      }
       if (p == "/txnight") { const q = await txNight(); return J(req, {q, err: q ? "" : TXERR}); }   // 檢查雲端抓不抓得到期交所夜盤
       if (p == "/preview") {                       // 測試用:產生摘要文字但不存、不推播(每種 30 秒最多一次)
         const k = u.searchParams.get("k") || "", T = tpe(), N = nyNow(), sk = "pv:" + k, row = await env.DB.prepare("SELECT v,ts FROM state WHERE k=?").bind(sk).first();
