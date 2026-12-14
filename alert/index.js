@@ -10,7 +10,7 @@ const ORIGINS = ["https://yuan780903-cpu.github.io", "http://localhost:8770"];
 const PUSH_HOSTS = /^(fcm\.googleapis\.com|android\.googleapis\.com|updates\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+\.notify\.windows\.com|[a-z0-9-]+\.push\.apple\.com)$/;
 const UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124 Safari/537.36"};
 const YUA = {"User-Agent": "Mozilla/5.0"};   // Yahoo 會擋完整瀏覽器字串(429),用簡短版
-const DEF = {drop: 2, win: 15, pct: -5, lim: -8, sell: 3, up: true, brief: true, b_am: true, b_open: true, b_close: true, b_inst: true, b_uso: true, b_usc: true, b_no: true, b_nc: true, b_mac: true};
+const DEF = {drop: 2, win: 15, pct: -5, lim: -8, sell: 3, up: true, brief: true, b_am: true, b_pre: true, b_open: true, b_close: true, b_inst: true, b_uso: true, b_usc: true, b_no: true, b_nc: true, b_mac: true};
 
 const cors = req => { const o = req.headers.get("Origin") || ""; return {"Access-Control-Allow-Origin": ORIGINS.includes(o) ? o : ORIGINS[0], "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Vary": "Origin"}; };
 const J = (req, d, s = 200) => new Response(JSON.stringify(d), {status: s, headers: {"Content-Type": "application/json; charset=utf-8", ...cors(req)}});
@@ -93,12 +93,12 @@ function rules(c, q, st, cf, ref, m){
 }
 
 /* ---------- 盤勢摘要(網站時間軸＋推播)----------
- * ☀️ 晨報 08:30、🔔 台股開盤 09:05、🔔 台股收盤 13:35、🏦 三大法人 15:00 起每 5 分鐘試到有資料
+ * ☀️ 晨報 08:30、⏰ 開盤前檢查表 08:44(美股/VIX/試撮漲跌家數/台指期夜盤)、🔔 台股開盤 09:05、🔔 台股收盤 13:35、🏦 三大法人 15:00 起每 5 分鐘試到有資料
  * 🇺🇸 美股開盤 美東 09:35、美股收盤 美東 16:05(台灣冬令 22:35／05:05,夏令 21:35／04:05,程式自動換算)
  * 晨報、美股收盤都附「💱 美元兌台幣」:升貶幾角、近一個月位置、對台股的白話判讀(fxTwd/fxTxt)
  * 台股休市看證交所休市日；美股休市看最後成交日期不是今天就不發 */
-const BKEY = {am: "b_am", open: "b_open", close: "b_close", inst: "b_inst", uso: "b_uso", usc: "b_usc", no: "b_no", nc: "b_nc"};
-const SLOTS = [["am", "tw", 510, 520, 1], ["open", "tw", 545, 552, 1], ["close", "tw", 815, 825, 1], ["inst", "tw", 900, 960, 5], ["uso", "ny", 575, 590, 1], ["usc", "ny", 965, 990, 1]];
+const BKEY = {am: "b_am", pre: "b_pre", open: "b_open", close: "b_close", inst: "b_inst", uso: "b_uso", usc: "b_usc", no: "b_no", nc: "b_nc"};
+const SLOTS = [["am", "tw", 510, 520, 1], ["pre", "tw", 524, 530, 1], ["open", "tw", 545, 552, 1], ["close", "tw", 815, 825, 1], ["inst", "tw", 900, 960, 5], ["uso", "ny", 575, 590, 1], ["usc", "ny", 965, 990, 1]];
 const pc = (x, d = 1) => x == null || !isFinite(x) ? "—" : (x > 0 ? "+" : "") + x.toFixed(d) + "%";
 const nf = (x, d = 0) => x == null || !isFinite(x) ? "—" : Number(x).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
 const yi = x => x == null || !isFinite(x) ? "—" : (x > 0 ? "+" : "") + nf(x, 1);
@@ -200,6 +200,53 @@ async function usExt(syms, ctx = "am"){
     ? (dn ? "台積電 ADR 夜盤走弱，今晚美股開盤與台指期夜盤要留意賣壓" : up ? "台積電 ADR 夜盤走強，今晚美股開盤與台指期夜盤偏有支撐" : "夜盤變動不大，今晚美股方向還要看正式開盤")
     : (dn ? "台積電 ADR 延長時段走弱，台股權值股開盤可能偏弱" : up ? "台積電 ADR 延長時段走強，台股權值股開盤可能偏強" : "延長時段變動不大，對台股開盤影響有限");
   return `🌙 美股${ses}（和美股收盤比）：${out.map(x => `${x.nm} ${x.chg >= 0 ? "+" : ""}${x.chg.toFixed(2)}%`).join("、")}→ ${say}。`;
+}
+
+/* ⏰ 開盤前檢查表(08:44 起每分鐘試到 08:50):① 美股那斯達克/道瓊 ② VIX 是否超過 20 ③ 試撮漲跌家數 ④ 台指期夜盤收紅收黑
+   試撮:台灣50＋中型100(網站 stk_screen.json 成分欄)用證交所 MIS 試撮價(沒有成交時取最佳買賣價中間)和昨收比,只算「今天」的報價
+   夜盤:Yahoo WTX& 最後成交在 04:00～05:05 才算夜盤收盤;08:45 日盤開了就改讀 05:00 存下的夜盤收盤摘要 */
+const SCRN = "https://yuan780903-cpu.github.io/tw-etf-dividend/data/stk_screen.json";
+let PRE_CODES = null;
+async function preCodes(){
+  if (PRE_CODES && Date.now() - PRE_CODES.t < 6 * 3600e3) return PRE_CODES.c;
+  try { const d = await (await fetch(SCRN + "?t=" + Math.floor(Date.now() / 3600e3))).json(), i = d.cols.indexOf("成分(1台灣50/2中型100)"), m = d.cols.indexOf("市場");
+    const c = d.stocks.filter(r => r[i] == 1 || r[i] == 2).map(r => (r[m] == "上櫃" ? "otc_" : "tse_") + r[0] + ".tw");
+    if (c.length >= 100) PRE_CODES = {t: Date.now(), c}; return c; } catch (e) { return PRE_CODES ? PRE_CODES.c : []; }
+}
+async function genPre(T, env, test){
+  const today = T.day.replace(/-/g, ""), y = await spark(["^IXIC", "^DJI", "^SOX", "^VIX"]), g = k => y[k] || {};
+  if (!g("^IXIC").px) return null;
+  const L = [], score = [];
+  // ① 美股
+  const ix = g("^IXIC").chg, dj = g("^DJI").chg, av = [ix, dj].filter(x => x != null).reduce((a, b, _, A) => a + b / A.length, 0);
+  score.push(av >= .3 ? 1 : av <= -.3 ? -1 : 0);
+  L.push(`① 美股：那斯達克 ${pc(ix, 2)}、道瓊 ${pc(dj, 2)}（費半 ${pc(g("^SOX").chg, 2)}）→ ${av >= .3 ? "偏多" : av <= -.3 ? "偏空" : "平穩"}`);
+  // ② VIX
+  const vx = g("^VIX").px;
+  score.push(vx > 20 ? -1 : 0);
+  L.push(`② VIX ${vx ? vx.toFixed(1) : "—"}：${vx == null ? "抓不到" : vx > 30 ? "遠超過 20，市場很恐慌，波動會很大" : vx > 20 ? "超過 20，市場偏緊張，留意波動" : "沒超過 20，市場情緒正常"}`);
+  // ③ 試撮漲跌家數
+  const codes = await preCodes(), q = codes.length ? await mis(codes) : {};
+  let up = 0, dn = 0, eq = 0;
+  for (const x of Object.values(q)) { if (x.d != today) continue; x.px > x.y ? up++ : x.px < x.y ? dn++ : eq++; }
+  const n = up + dn + eq;
+  if (n >= 50) { const r = up / Math.max(dn, 1);
+    score.push(r >= 1.2 ? 1 : r <= 1 / 1.2 ? -1 : 0);
+    L.push(`③ 試撮（台灣50＋中型100 共 ${n} 檔）：漲 ${up}、跌 ${dn}、平 ${eq} → ${r >= 1.2 ? "漲多於跌，開盤偏強" : r <= 1 / 1.2 ? "跌多於漲，開盤偏弱" : "漲跌差不多"}`); }
+  else if (!test && T.m < 530) return null;                        // 試撮報價還沒出來,下一分鐘再試(08:50 前)
+  else L.push("③ 試撮：證交所試撮報價還沒出來");
+  // ④ 台指期夜盤
+  let nt = null; const tx = await txNight();
+  if (tx && tx.px && tx.ref && tx.time >= "040000" && tx.time <= "050500" && Date.parse(T.day) - Date.parse(tx.date.replace(/(\d{4})(\d\d)(\d\d)/, "$1-$2-$3")) <= 3 * 864e5) nt = {px: tx.px, d: tx.px - tx.ref, p: (tx.px / tx.ref - 1) * 100};
+  if (!nt) { const row = await env.DB.prepare("SELECT body,ts FROM briefs WHERE k='nc' ORDER BY ts DESC LIMIT 1").first();
+    const m = row && Date.now() - row.ts < 4 * 864e5 && row.body.match(/收 ([\d,]+)，比日盤結算 ([+−]?[\d,]+) 點（([+-]?[\d.]+)%）/);
+    if (m) nt = {px: +m[1].replace(/,/g, ""), d: +m[2].replace(/,/g, "").replace("−", "-"), p: +m[3]}; }
+  if (nt) { score.push(nt.p >= .2 ? 1 : nt.p <= -.2 ? -1 : 0);
+    L.push(`④ 台指期夜盤：${nt.d > 0 ? "收紅" : nt.d < 0 ? "收黑" : "平盤"} ${pts(nt.d)}（${pc(nt.p, 2)}），收 ${nf(nt.px)}`); }
+  else L.push("④ 台指期夜盤：沒有資料（前一晚可能沒有夜盤）");
+  const sc = score.reduce((a, b) => a + b, 0), np = score.filter(x => x > 0).length, nn = score.filter(x => x < 0).length;
+  const say = sc >= 2 ? "多數偏多，開盤偏強，但別追高" : sc <= -2 ? "多數偏空，開盤偏弱，宜保守、先別急著進場" : nn && np ? "多空訊號互相拉扯，開盤可能震盪，等方向出來再動作" : "訊號不明顯，照原本計畫操作";
+  return {title: `⏰ 開盤前檢查表 ${md(T.day)}`, body: L.join("；") + `。→ 綜合：${np} 項偏多、${nn} 項偏空，${say}（僅供參考）。`};
 }
 
 /* 各時間點的摘要內容:回傳 null 代表資料還沒好(下一分鐘再試) */
@@ -518,7 +565,7 @@ async function briefs(env, T){
     const Z = zone == "tw" ? T : N; if (Z.wd < 1 || Z.wd > 5 || Z.m < a || Z.m > b || (Z.m - a) % step) continue;
     if (zone == "tw") { if (hol == null) hol = await twHoliday(env, T.day); if (hol) continue; }
     if (await env.DB.prepare("SELECT 1 FROM briefs WHERE day=? AND k=?").bind(Z.day, k).first()) continue;
-    const B = k == "am" ? await genAm(T) : k == "inst" ? await genInst(T) : zone == "tw" ? await genTw(T, k) : await genUs(N, k);
+    const B = k == "am" ? await genAm(T) : k == "pre" ? await genPre(T, env) : k == "inst" ? await genInst(T) : zone == "tw" ? await genTw(T, k) : await genUs(N, k);
     if (B) out.push([k, await deliver(env, k, Z.day, B)]);
   }
   return out;
@@ -707,7 +754,7 @@ export default {
         if (!BKEY[k]) return J(req, {error: "k 要是 " + Object.keys(BKEY).join("/")}, 400);
         if (row && Date.now() - row.ts < 30e3) return J(req, JSON.parse(row.v));
         if (u.searchParams.get("hm")) { const [h, m] = u.searchParams.get("hm").split(":").map(Number); T.m = h * 60 + m; }
-        const B = k == "am" ? await genAm(T) : k == "inst" ? await genInst(T) : ["open", "close"].includes(k) ? await genTw(T, k) : k == "no" || k == "nc" ? await genNight(T, k, 1) : await genUs(N, k), o = {k, tw: T.day, ny: N.day + " " + Math.floor(N.m / 60) + ":" + String(N.m % 60).padStart(2, "0"), brief: B};
+        const B = k == "am" ? await genAm(T) : k == "pre" ? await genPre(T, env, 1) : k == "inst" ? await genInst(T) : ["open", "close"].includes(k) ? await genTw(T, k) : k == "no" || k == "nc" ? await genNight(T, k, 1) : await genUs(N, k), o = {k, tw: T.day, ny: N.day + " " + Math.floor(N.m / 60) + ":" + String(N.m % 60).padStart(2, "0"), brief: B};
         await env.DB.prepare("INSERT OR REPLACE INTO state(k,v,ts) VALUES(?,?,?)").bind(sk, JSON.stringify(o), Date.now()).run();
         return J(req, o);
       }
