@@ -14,7 +14,7 @@ async function latest(env) {
   return run ? { id: run.id, status: run.status, conclusion: run.conclusion, created: run.created_at, url: run.html_url } : null;
 }
 
-/* 自動補跑(看門狗):每個交易日 18:30、23:30、隔天 07:30(台北)檢查網站資料;
+/* 自動補跑(看門狗):每個交易日 18:40、23:40、隔天 07:30(台北)檢查網站資料;
    核心行情的「資料日期」(health.core_d,不是 health.updated)還沒到應有交易日、或有嚴重錯誤,且 3 小時內沒跑過 → 自動觸發一次更新。
    2026-12-11 修:以前看 updated,只跑 PTT 或收盤前跑的更新也會改 updated,資料停在前一天卻被當成已更新 */
 async function watchdog(env) {
@@ -32,6 +32,20 @@ async function watchdog(env) {
   if (run && Date.now() - Date.parse(run.created) < 3 * 3600e3) return { skip: "3 小時內已跑過" };
   const r = await gh(env, `/actions/workflows/${WF}/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs: { mode: "full" } }) });
   return { dispatched: r.status == 204, why: stale ? `資料過期（資料日期 ${core || "?"}，應有 ${want}）` : "健康檢查有錯誤" };
+}
+
+/* 準時觸發(2026-12-14 起取代 GitHub 排程:GitHub schedule 常延遲好幾小時、甚至整天沒跑,12/14 15:40 就漏跑)
+   Cloudflare cron 台北 15:40(收盤行情)、21:40(配息公告/持股)、22:40(融資融券)各觸發一次完整更新(帳號 cron 數有上限,和看門狗共用同一條 40 分排程);
+   台股休市日跳過;20 分鐘內已有非 PTT 的更新(進行中或剛跑)就不重複觸發 */
+async function kick(env) {
+  const day = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+  let hl = null;
+  try { hl = await (await fetch(`https://raw.githubusercontent.com/${REPO}/main/data/health.json?t=${Date.now()}`, { headers: { "User-Agent": "etf-watchdog" } })).json(); } catch (e) {}
+  if (hl && (hl.tw_hol || []).includes(day)) return { skip: "台股休市日" };
+  const run = await latest(env);
+  if (run && Date.now() - Date.parse(run.created) < 20 * 60e3) return { skip: "20 分鐘內已觸發" };
+  const r = await gh(env, `/actions/workflows/${WF}/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs: { mode: "full" } }) });
+  return { dispatched: r.status == 204 };
 }
 
 /* PTT 股版熱度:PTT 擋雲端主機,改由站長 iPhone「捷徑」讀 PTT 網頁後上傳到這裡(要金鑰 PTT_KEY)
@@ -88,7 +102,7 @@ async function pttRoute(req, env, url, H) {
 }
 
 export default {
-  async scheduled(ev, env, ctx) { if (env.GH_TOKEN) ctx.waitUntil(watchdog(env)); },
+  async scheduled(ev, env, ctx) { if (env.GH_TOKEN) ctx.waitUntil([7, 13, 14].includes(new Date(ev.scheduledTime).getUTCHours()) && ev.cron != "30 23 * * SUN-THU" ? kick(env) : watchdog(env)); },
   async fetch(req, env) {
     const o = req.headers.get("Origin") || "", H = cors(o), url = new URL(req.url);
     if (req.method == "OPTIONS") return new Response(null, { headers: H });

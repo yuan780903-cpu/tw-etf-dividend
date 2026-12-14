@@ -1,10 +1,8 @@
 name: 每日更新ETF資料
 run-name: "每日更新ETF資料（${{ inputs.mode || 'schedule' }}）"
 on:
-  schedule:
-    - cron: "40 7 * * 1-5"    # 台灣 15:40(收盤後,證交所/櫃買當日行情出來)
-    - cron: "30 13 * * 1-5"   # 台灣 21:30(補配息公告、持股)
-    - cron: "30 14 * * 1-5"   # 台灣 22:30(融資融券、整戶維持率、追繳於 21:30 後才公布)
+  # 排程改由 Cloudflare Worker etf-update 準時觸發(GitHub schedule 常延遲/漏跑):
+  # 台灣 15:40(收盤行情)、21:40(配息公告、持股)、22:40(融資融券);另有 18:40/23:40/隔天 07:30 看門狗補跑
   workflow_dispatch:            # 網頁「一鍵更新」或 GitHub 頁面手動觸發
     inputs:
       mode:
