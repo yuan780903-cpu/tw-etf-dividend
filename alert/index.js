@@ -95,7 +95,12 @@ function rules(c, q, st, cf, ref, m){
 /* ---------- 盤勢摘要(網站時間軸＋推播)----------
  * ☀️ 晨報 08:30、⏰ 開盤前檢查表 08:44(美股/VIX/試撮漲跌家數/台指期夜盤)、🔔 台股開盤 09:05、🔔 台股收盤 13:35、🏦 三大法人 15:00 起每 5 分鐘試到有資料
  * 🇺🇸 美股開盤 美東 09:35、美股收盤 美東 16:05(台灣冬令 22:35／05:05,夏令 21:35／04:05,程式自動換算)
- * 晨報、美股收盤都附「💱 美元兌台幣」:升貶幾角、近一個月位置、對台股的白話判讀(fxTwd/fxTxt)
+ * 晨報附「💱 美元兌台幣」:升貶幾角、近一個月位置、對台股的白話判讀(fxTwd/fxTxt)
+ * ⚠️ 分工(2026-12-16 去重複):同一個數字一天只講一次,改內容前先看這張表
+ *   🌅 隔夜總結(05:01～05:30)=美股收盤＋台指期夜盤收盤＋開盤估計(兩種都開的人合併成一則;只開一種就收那一種)
+ *   ☀️ 晨報=收盤後的新變化:美股延長時段、匯率、今天行程   ⏰ 開盤前檢查表=四項燈號與綜合判斷
+ *   ✅ 開盤檢查表=開盤實況(開了它就不再另收 09:05 開盤)   🔔 收盤=價格   📊 收盤總結=成交量＋法人
+ *   🌙 夜盤開盤=價差與美股期貨   🇺🇸 美股開盤=美股
  * 台股休市看證交所休市日；美股休市看最後成交日期不是今天就不發 */
 const BKEY = {am: "b_am", pre: "b_pre", open: "b_open", chk: "b_chk", close: "b_close", inst: "b_inst", uso: "b_uso", usc: "b_usc", no: "b_no", nc: "b_nc"};
 const SLOTS = [["am", "tw", 510, 520, 1], ["pre", "tw", 524, 530, 1], ["open", "tw", 545, 552, 1], ["chk", "tw", 555, 562, 1], ["close", "tw", 815, 825, 1], ["inst", "tw", 900, 960, 5], ["uso", "ny", 575, 590, 1], ["usc", "ny", 965, 990, 1]];
@@ -165,7 +170,7 @@ const USX = [["TSM", "台積電 ADR", "stocks"], ["NVDA", "輝達", "stocks"], [
 /* 🌙 美股延長時段(2026-12-06 起 23/5):盤後 16:00～20:00、夜盤 21:00～隔天 04:00、盤前 04:00～09:30(美東)
    來源 1:那斯達克官方報價 api.nasdaq.com(primaryData=即時延長時段,含夜盤;netChange 是和正規收盤比)
    來源 2(備援):Yahoo chart includePrePost,只有盤前/盤後,沒有夜盤(2026-12-11 實測)
-   時段名稱依「最後成交的美東時間」判斷,不在延長時段或太舊就不顯示;ctx="am" 晨報、"close" 台股收盤 */
+   時段名稱依「最後成交的美東時間」判斷,不在延長時段或太舊就不顯示;只有晨報用 */
 const NQH = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36", "Accept": "application/json", "Origin": "https://www.nasdaq.com"};
 const usSes = mm => mm >= 960 && mm < 1200 ? "盤後" : mm >= 1260 || mm < 240 ? "夜盤" : mm >= 240 && mm < 570 ? "盤前" : "";
 async function extNasdaq(sym, cls){
@@ -186,7 +191,7 @@ async function extYahoo(sym){
   const ny = new Date((ts[i] + (m.gmtoffset || -18000)) * 1000);
   return {ses: usSes(ny.getUTCHours() * 60 + ny.getUTCMinutes()), px: c[i], chg: (c[i] / m.regularMarketPrice - 1) * 100};
 }
-async function usExt(syms, ctx = "am"){
+async function usExt(syms){
   const out = [];
   for (const [sym, nm, cls] of syms) {
     let x = null;
@@ -196,9 +201,7 @@ async function usExt(syms, ctx = "am"){
   }
   if (!out.length) return "";
   const ses = out[0].ses, t = out.find(x => x.nm.includes("台積")), up = t && t.chg >= 1, dn = t && t.chg <= -1;
-  const say = !t ? "" : ctx == "close"
-    ? (dn ? "台積電 ADR 夜盤走弱，今晚美股開盤與台指期夜盤要留意賣壓" : up ? "台積電 ADR 夜盤走強，今晚美股開盤與台指期夜盤偏有支撐" : "夜盤變動不大，今晚美股方向還要看正式開盤")
-    : (dn ? "台積電 ADR 延長時段走弱，台股權值股開盤可能偏弱" : up ? "台積電 ADR 延長時段走強，台股權值股開盤可能偏強" : "延長時段變動不大，對台股開盤影響有限");
+  const say = !t ? "" : dn ? "台積電 ADR 收盤後走弱，權值股開盤可能偏弱" : up ? "台積電 ADR 收盤後走強，權值股開盤可能偏強" : "收盤後變化不大";
   return `🌙 美股${ses}（和美股收盤比）：${out.map(x => `${x.nm} ${x.chg >= 0 ? "+" : ""}${x.chg.toFixed(2)}%`).join("、")}→ ${say}。`;
 }
 
@@ -214,13 +217,13 @@ async function preCodes(){
     if (c.length >= 100) PRE_CODES = {t: Date.now(), c}; return c; } catch (e) { return PRE_CODES ? PRE_CODES.c : []; }
 }
 async function genPre(T, env, test){
-  const today = T.day.replace(/-/g, ""), y = await spark(["^IXIC", "^DJI", "^SOX", "^VIX"]), g = k => y[k] || {};
+  const today = T.day.replace(/-/g, ""), y = await spark(["^IXIC", "^DJI", "^VIX"]), g = k => y[k] || {};
   if (!g("^IXIC").px) return null;
   const L = [], score = [];
   // ① 美股
   const ix = g("^IXIC").chg, dj = g("^DJI").chg, av = [ix, dj].filter(x => x != null).reduce((a, b, _, A) => a + b / A.length, 0);
   score.push(av >= .3 ? 1 : av <= -.3 ? -1 : 0);
-  L.push(`① 美股：那斯達克 ${pc(ix, 2)}、道瓊 ${pc(dj, 2)}（費半 ${pc(g("^SOX").chg, 2)}）→ ${av >= .3 ? "偏多" : av <= -.3 ? "偏空" : "平穩"}`);
+  L.push(`① 美股：那斯達克 ${pc(ix, 2)}、道瓊 ${pc(dj, 2)} → ${av >= .3 ? "偏多" : av <= -.3 ? "偏空" : "平穩"}`);
   // ② VIX
   const vx = g("^VIX").px;
   score.push(vx > 20 ? -1 : 0);
@@ -244,18 +247,24 @@ async function genPre(T, env, test){
   if (nt) { score.push(nt.p >= .2 ? 1 : nt.p <= -.2 ? -1 : 0);
     L.push(`④ 台指期夜盤：${nt.d > 0 ? "收紅" : nt.d < 0 ? "收黑" : "平盤"} ${pts(nt.d)}（${pc(nt.p, 2)}），收 ${nf(nt.px)}`); }
   else L.push("④ 台指期夜盤：沒有資料（前一晚可能沒有夜盤）");
-  const tb = await turnBase(T.day);
-  if (tb) L.push(`大盤量：前一交易日（${md(tb.pd)}）成交 ${nf(tb.pv)} 億，基準 20 日均量 ${nf(tb.avg)} 億，${(tb.pv / tb.avg).toFixed(2)} 倍（${volWord(tb.pv / tb.avg)}）`);
   const sc = score.reduce((a, b) => a + b, 0), np = score.filter(x => x > 0).length, nn = score.filter(x => x < 0).length;
   const say = sc >= 2 ? "多數偏多，開盤偏強，但別追高" : sc <= -2 ? "多數偏空，開盤偏弱，宜保守、先別急著進場" : nn && np ? "多空訊號互相拉扯，開盤可能震盪，等方向出來再動作" : "訊號不明顯，照原本計畫操作";
   return {title: `⏰ 開盤前檢查表 ${md(T.day)}`, body: L.join("；") + `。→ 綜合：${np} 項偏多、${nn} 項偏空，${say}（僅供參考）。`};
 }
 
 /* 各時間點的摘要內容:回傳 null 代表資料還沒好(下一分鐘再試) */
-async function genAm(T){
-  const y = await spark(["^GSPC", "^IXIC", "^SOX", "TSM", "^VIX"]), g = k => y[k] || {}; if (!g("^GSPC").px) return null;
-  const fx = fxTxt(await fxTwd()), ext = await usExt(USX);
-  return {title: `☀️ 巴菲遠晨報 ${md(T.day)}`, body: `美股：標普 ${pc(g("^GSPC").chg, 2)}、那斯達克 ${pc(g("^IXIC").chg, 2)}、費半 ${pc(g("^SOX").chg, 2)}；台積電 ADR ${pc(g("TSM").chg, 2)}；VIX ${g("^VIX").px ? g("^VIX").px.toFixed(1) : "—"}。${ext ? ext + " " : ""}${fx ? fx + " " : ""}台股 09:00 開盤。`};
+const CALJ = "https://yuan780903-cpu.github.io/tw-etf-dividend/data/calendar.json";
+async function todayPlan(day){   // 今天(含隔天清晨 06:00 前)的重點行程,最多 4 件;除息只報檔數
+  try { const E = (await (await fetch(CALJ + "?t=" + Math.floor(Date.now() / 1800e3))).json()).ev || [], nx = dayAdd(day, 1);
+    const T = E.filter(e => (e.d == day || (e.d == nx && e.t && e.t < "06:00")) && !/HOL|HALF|EXDIV/.test(e.key || "") && !(e.key == "MAJ" && e.imp != "高"));
+    T.sort((a, b) => (a.imp == "高" ? 0 : 1) - (b.imp == "高" ? 0 : 1) || (a.d + (a.t || "99")).localeCompare(b.d + (b.t || "99")));
+    const nm = e => { const n = e.n.replace(/^[🌐🎤💰📊]\s*/u, ""), c = [...n]; return `${e.t ? (e.d == nx ? "明天" : "") + e.t + " " : ""}${c.length > 26 ? c.slice(0, 25).join("") + "…" : n}`; };
+    const x = E.filter(e => e.d == day && e.key == "EXDIV").length, L = T.slice(0, 4).map(nm); if (x) L.push(`除息 ${x} 檔`);
+    return L.length ? `📅 今天留意：${L.join("、")}。` : "📅 今天沒有重大數據或活動。"; } catch (e) { return ""; }
+}
+async function genAm(T){   // 只講收盤後的新變化;美股收盤與夜盤在隔夜總結、燈號在開盤前檢查表
+  const [f, ext, plan] = await Promise.all([fxTwd(), usExt(USX), todayPlan(T.day)]), L = [plan, ext, fxTxt(f)].filter(Boolean);
+  return L.length ? {title: `☀️ 巴菲遠晨報 ${md(T.day)}`, body: L.join(" ")} : null;
 }
 /* 大盤成交金額:即時=證交所 MIS(元→億),基準=網站 board.json turn(每天收盤後更新):前一日、近 20 日均量、近 5 日同時刻累積量 */
 const BOARD = "https://yuan780903-cpu.github.io/tw-etf-dividend/data/board.json";
@@ -272,7 +281,7 @@ async function twMin(day){   // 加權指數每分鐘收盤+累積成交金額(�
 const volWord = r => r >= 1.3 ? "爆量" : r >= 1.1 ? "量增" : r <= .7 ? "明顯量縮" : r <= .9 ? "量縮" : "量能差不多";
 /* ✅ 開盤檢查表(09:15 起,試到 09:22):① 開盤價和昨收比 ② 第一根 5 分 K ③ 預估量和昨天比 ④ 前 15 分鐘高低點 */
 async function genChk(T, test){
-  const [q, M, B] = await Promise.all([mis(["tse_t00.tw"]), twMin(T.day), turnBase(T.day)]), t = q.t00;
+  const [q, M, B] = await Promise.all([mis(["tse_t00.tw", "otc_o00.tw", "tse_2330.tw"]), twMin(T.day), turnBase(T.day)]), t = q.t00;
   if (!t || t.d != T.day.replace(/-/g, "") || !t.o || !M) return null;
   const c5 = M.bars.find(x => x[0] == "090500"), b15 = M.bars.filter(x => x[0] <= "091500");
   if (!c5 || b15[b15.length - 1][0] != "091500") return null;
@@ -291,25 +300,27 @@ async function genChk(T, test){
   // 高低點:09:17 前直接用證交所當日高低(含分鐘內的尖點),之後改用每分鐘收盤,免得混到後面的價格
   const v = b15.map(x => x[1]).concat(t.o), hi = t.t < "09:17" && t.h ? t.h : Math.max(...v), lo = t.t < "09:17" && t.l ? t.l : Math.min(...v);
   const pos = t.px > hi ? "已突破高點" : t.px < lo ? "已跌破低點" : "還在區間內";
-  L.push(`④ 前 15 分鐘高 ${nf(hi)}、低 ${nf(lo)}（差 ${nf(hi - lo)} 點），現在 ${nf(t.px)}，${pos}`);
+  L.push(`④ 前 15 分鐘高 ${nf(hi)}、低 ${nf(lo)}（差 ${nf(hi - lo)} 點），現在 ${nf(t.px)}（${pc(chg(t), 2)}），${pos}`);
+  const mk = [q.o00 && `櫃買 ${pc(chg(q.o00), 2)}`, q["2330"] && `台積電 ${pc(chg(q["2330"]), 2)}`].filter(Boolean).join("、");
   const s = sc[0] + sc[1], say = s == 2 ? "開高又收紅，開盤偏強；站穩前 15 分鐘高點才算續強" : s == -2 ? "開低又收黑，開盤偏弱；跌破前 15 分鐘低點要更保守" : sc[0] > 0 && sc[1] < 0 ? "開高收黑，追價力道不足，先別追高" : sc[0] < 0 && sc[1] > 0 ? "開低收紅，有人低接，看能不能站回昨收" : "方向不明，等突破前 15 分鐘高低點再說";
-  return {title: `✅ 開盤檢查表 ${md(T.day)}`, body: L.join("；") + `。→ ${say}（僅供參考）。`};
+  return {title: `✅ 開盤檢查表 ${md(T.day)}`, body: L.join("；") + `。${mk ? mk + "。" : ""}→ ${say}（僅供參考）。`, radar: 1};
 }
 async function genTw(T, k){
   const q = await mis(["tse_t00.tw", "otc_o00.tw", "tse_2330.tw"]), t = q.t00, o = q.o00, s = q["2330"];
   if (!t || t.d != T.day.replace(/-/g, "") || (t.t || "") < (k == "open" ? "09:00" : "13:30")) return null;
   const ox = o ? `；櫃買 ${nf(o.px, 2)}（${pc(chg(o), 2)}）` : "", sx = s ? `；台積電 ${nf(s.px)}（${pc(chg(s), 2)}）` : "";
   if (k == "open") return {title: `🔔 台股開盤 ${md(T.day)}`, body: `加權開 ${nf(t.o)}（${pc(t.o && (t.o / t.y - 1) * 100, 2)}），現 ${nf(t.px)}（${pc(chg(t), 2)}）${ox}${sx}。`, radar: 1};
-  const [ext, M, B] = await Promise.all([usExt(USX, "close"), twMin(T.day), turnBase(T.day)]);   // 台股收盤(13:35)時美股正在夜盤
-  const vol = M ? `盤中成交 ${nf(M.amt)} 億${B ? `（昨天 ${nf(B.pv)} 億；基準 20 日均量 ${nf(B.avg)} 億，${(M.amt / B.avg).toFixed(2)} 倍，${volWord(M.amt / B.avg)}）` : ""}。法人買賣超約 15:05 公布後再通知。` : "";
-  return {title: `🔔 台股收盤 ${md(T.day)}`, body: `加權收 ${nf(t.px, 2)}，${t.px >= t.y ? "漲" : "跌"} ${nf(Math.abs(t.px - t.y), 2)} 點（${pc(chg(t), 2)}）${ox}${sx}。${vol}${ext ? " " + ext : ""}`, radar: 1};
+  const [M, B] = await Promise.all([twMin(T.day), turnBase(T.day)]), w = t.h && t.l && t.h > t.l ? (t.px - t.l) / (t.h - t.l) : null;
+  const hl = w == null ? "" : `盤中高 ${nf(t.h)}、低 ${nf(t.l)}，收在${w >= .8 ? "高檔，尾盤買盤撐住" : w <= .2 ? "低檔，尾盤賣壓較重" : "中間"}。`;
+  const vol = M ? `量 ${nf(M.amt)} 億${B ? `（20 日均量的 ${(M.amt / B.avg).toFixed(2)} 倍，${volWord(M.amt / B.avg)}）` : ""}，完整成交量與法人買賣超 15:00 後通知。` : "";
+  return {title: `🔔 台股收盤 ${md(T.day)}`, body: `加權收 ${nf(t.px, 2)}，${t.px >= t.y ? "漲" : "跌"} ${nf(Math.abs(t.px - t.y), 2)} 點（${pc(chg(t), 2)}）${ox}${sx}。${hl}${vol}`, radar: 1};
 }
 async function futOI(day){   // 期交所 臺股期貨 外資淨未平倉(口);CSV 是 Big5,只取數字欄,用每天第 3 列(自營商、投信、外資及陸資)
   const s = day.replace(/-/g, "/"), f = new Date(Date.parse(day) - 12 * 864e5).toISOString().slice(0, 10).replace(/-/g, "/");
   const b = await getJ("https://www.taifex.com.tw/cht/3/futContractsDateDown", {method: "POST", raw: 1, headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: `queryStartDate=${encodeURIComponent(f)}&queryEndDate=${encodeURIComponent(s)}&commodityId=TXF`});
   if (!b) return null; let txt = ""; for (let i = 0; i < b.length; i++) txt += String.fromCharCode(b[i]);
   const G = {}; for (const ln of txt.split(/\r?\n/)) { const c = ln.split(","); if (/^\d{4}\/\d{2}\/\d{2}$/.test(c[0]) && c.length >= 15) (G[c[0]] = G[c[0]] || []).push(+c[13]); }
-  const ds = Object.keys(G).filter(d => G[d].length == 3).sort(); if (!ds.length || ds[ds.length - 1] != s) return null;
+  const ds = Object.keys(G).filter(d => G[d].length == 3).sort(); if (!ds.length || ds[ds.length - 1] != s || G[s].every(v => !v)) return null;   // 剛公布前會先出現整列 0 的空白資料,不能當成「0 口」
   return {oi: G[s][2], prev: ds.length > 1 ? G[ds[ds.length - 2]][2] : null};
 }
 async function genInst(T){
@@ -323,8 +334,8 @@ async function genInst(T){
   if (!fut && T.m < 930) return null;   // 15:30 前等期交所期貨資料;櫃買中心擋雲端主機(302),上櫃抓得到才附上
   const mt = await getJ(`https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=${d}&response=json`), mr = mt && mt.data && mt.data.find(r => r[0] == roc), amt = mr ? num(mr[2]) / 1e8 : null;
   /* 2026-12-16 起改成「收盤總結」:先講全天成交量(附昨天與 20 日均量基準),再講法人買賣超(附外資近 5 日與連續天數) */
-  const [TB, IJ] = await Promise.all([turnBase(T.day), getJ(BOARD.replace("board.json", "inst.json") + "?t=" + Date.now())]), w = IJ && IJ.twse, px = mr ? num(mr[4]) : null, dp = mr ? num(mr[5]) : null;
-  let body = px ? `加權收 ${nf(px, 2)}（${pc(dp / (px - dp) * 100, 2)}）。` : "";
+  const [TB, IJ] = await Promise.all([turnBase(T.day), getJ(BOARD.replace("board.json", "inst.json") + "?t=" + Date.now())]), w = IJ && IJ.twse, dp = mr ? num(mr[5]) : null;
+  let body = "";
   if (amt) body += `📊 成交量 ${nf(amt)} 億${TB ? `：昨天 ${nf(TB.pv)} 億（${pc((amt / TB.pv - 1) * 100, 0)}）、基準 20 日均量 ${nf(TB.avg)} 億（${(amt / TB.avg).toFixed(2)} 倍，${volWord(amt / TB.avg)}）` : ""}。`;
   body += `🏦 法人買賣超（上市）：外資 ${yi(a.fi)} 億、投信 ${yi(a.it)} 億、自營商 ${yi(a.dl)} 億，合計 ${yi(a.tot)} 億。`;
   if (w && w.fiH) { const H = (w.d == d ? w.fiH.slice(0, -1) : w.fiH).concat(a.fi), sg = Math.sign(a.fi); let k = 0; for (let i = H.length - 1; i >= 0 && Math.sign(H[i]) == sg; i--) k++;
@@ -333,17 +344,16 @@ async function genInst(T){
   if (fut) { const A = Math.abs(fut.oi), pA = fut.prev == null ? null : Math.abs(fut.prev), same = fut.prev != null && (fut.prev < 0) == (fut.oi < 0);
     body += `外資台指期${fut.oi < 0 ? "淨空單" : "淨多單"} ${nf(A)} 口${same && A != pA ? `（比前一日${A > pA ? "多" : "少"} ${nf(Math.abs(A - pA))} 口）` : ""}。`; }
   const up = dp > 0, big = amt && TB && amt / TB.avg >= 1.1, buy = a.tot + (b ? b.tot : 0) >= 0;
-  body += `→ ${mr ? `${up ? "價漲" : dp < 0 ? "價跌" : "價平"}${TB && amt ? (big ? "量增" : amt / TB.avg <= .9 ? "量縮" : "量平") : ""}、` : ""}法人今天${buy ? "偏買" : "偏賣"}${mr && TB && amt ? (up && big && buy ? "，買盤比較扎實" : !up && big && !buy ? "，賣壓偏重" : "") : ""}。${b ? "" : "（上櫃法人稍晚見網站法人儀表板）"}`;
+  body += `→ ${mr ? `${up ? "價漲" : dp < 0 ? "價跌" : "價平"}${TB && amt ? (big ? "量增" : amt / TB.avg <= .9 ? "量縮" : "量平") : ""}、` : ""}法人今天${buy ? "偏買" : "偏賣"}${mr && TB && amt ? (up && big && buy ? "，買盤比較扎實" : !up && big && !buy ? "，賣壓偏重" : "") : ""}。`;
   return {title: `📊 收盤總結：成交量＋法人 ${md(T.day)}`, body};
 }
-async function genUs(N, k){
-  const y = await spark(["^DJI", "^GSPC", "^IXIC", "^SOX", "TSM", "^VIX"]), g = x => y[x] || {}, sp = g("^GSPC");
+async function genUs(N, k){   // 開盤只報四個漲跌幅;收盤才附點數。VIX 在開盤前檢查表、匯率在晨報
+  const y = await spark(["^DJI", "^GSPC", "^IXIC", "^SOX", "TSM"]), g = x => y[x] || {}, sp = g("^GSPC"), c = x => pc(g(x).chg, 2);
   if (!sp.px || sp.day != N.day || (k == "uso" && sp.hm < "09:30")) return null;
-  let body = `道瓊 ${nf(g("^DJI").px)}（${pc(g("^DJI").chg, 2)}）、標普 ${nf(sp.px)}（${pc(sp.chg, 2)}）、那斯達克 ${nf(g("^IXIC").px)}（${pc(g("^IXIC").chg, 2)}）、費半 ${nf(g("^SOX").px)}（${pc(g("^SOX").chg, 2)}）；台積電 ADR ${nf(g("TSM").px, 2)}（${pc(g("TSM").chg, 2)}）`;
-  if (k == "uso") return {title: `🇺🇸 美股開盤（美東 ${md(N.day)}）`, body: body + "。"};
-  const v = g("^VIX").px, s = [g("^SOX").chg, g("TSM").chg].filter(x => x != null), av = s.length ? s.reduce((a, b) => a + b, 0) / s.length : 0;
-  const fx = fxTxt(await fxTwd());
-  return {title: `🇺🇸 美股收盤（美東 ${md(N.day)}）`, body: body + `${v ? `；VIX ${v.toFixed(1)}` : ""}。${fx ? fx + " " : ""}→ 台股今天開盤參考：${av >= 1 ? "偏多" : av <= -1 ? "偏空" : "持平"}（看費半與台積電 ADR，僅供參考）。`};
+  const A = ["^GSPC", "^IXIC", "^SOX"].map(x => g(x).chg).filter(x => x != null), up = A.filter(x => x > .1).length, dn = A.filter(x => x < -.1).length;
+  if (k == "uso") return {title: `🇺🇸 美股開盤（美東 ${md(N.day)}）`, body: `標普 ${c("^GSPC")}、那斯達克 ${c("^IXIC")}、費半 ${c("^SOX")}、台積電 ADR ${c("TSM")}。→ ${up == A.length ? "三個指數同步開高" : dn == A.length ? "三個指數同步開低" : "漲跌不一，方向未定"}。`};
+  const s = [g("^SOX").chg, g("TSM").chg].filter(x => x != null), av = s.length ? s.reduce((a, b) => a + b, 0) / s.length : 0;
+  return {title: `🇺🇸 美股收盤（美東 ${md(N.day)}）`, body: `道瓊 ${nf(g("^DJI").px)}（${c("^DJI")}）、標普 ${nf(sp.px)}（${c("^GSPC")}）、那斯達克 ${nf(g("^IXIC").px)}（${c("^IXIC")}）、費半 ${nf(g("^SOX").px)}（${c("^SOX")}）；台積電 ADR ${nf(g("TSM").px, 2)}（${c("TSM")}）。→ 對台股下個交易日${av >= 1 ? "偏多" : av <= -1 ? "偏空" : "影響不大"}（看費半與台積電 ADR）。`};
 }
 
 /* ---------- ⚡ 總經快訊 ----------
@@ -527,22 +537,23 @@ async function macRun(env, T){
 }
 
 /* 存進全站時間軸,再推播給有訂閱且開著這種摘要的人 */
-async function deliver(env, k, day, B){
+const bOn = (s, k) => { const c = JSON.parse(s.cfg || "{}"); return BKEY[k] in c ? !!c[BKEY[k]] : c.brief !== false; };
+async function deliver(env, k, day, B){   // B.skip(訂閱者)=這個人不用推(內容會在另一則出現);B.alt(訂閱者)=給這個人的合併版 {title, body}。網站時間軸一律存原版
   const DB = env.DB, now = Date.now();
   const ins = await DB.prepare("INSERT OR IGNORE INTO briefs(day,k,ts,title,body) VALUES(?,?,?,?,?)").bind(day, k, now, B.title, B.body).run();
   if (!ins.meta.changes) return 0;
-  const subs = ((await DB.prepare("SELECT * FROM subs WHERE rd != 0").all()).results || []).filter(s => { const c = JSON.parse(s.cfg || "{}"); return BKEY[k] in c ? !!c[BKEY[k]] : c.brief !== false; });
+  const subs = ((await DB.prepare("SELECT * FROM subs WHERE rd != 0").all()).results || []).filter(s => bOn(s, k) && !(B.skip && B.skip(s)));
   if (!subs.length) return 0;
   let Q = {}; if (B.radar) { const codes = [...new Set(subs.flatMap(s => JSON.parse(s.codes || "[]")))].slice(0, 120); if (codes.length) Q = await mis(codes.flatMap(c => [`tse_${c}.tw`, `otc_${c}.tw`])); }
   const cnt = {}; if (k == "close") for (const r of ((await DB.prepare("SELECT sub, COUNT(*) n FROM alerts WHERE ts>? AND code NOT IN ('BRIEF','TEST') GROUP BY sub").bind(now - 6 * 3600e3).all()).results || [])) cnt[r.sub] = r.n;
   const F = x => `${x[2] || x[0]} ${pc(x[1])}`, rows = [];
   for (const s of subs) {
-    let body = B.body; const mine = JSON.parse(s.codes || "[]");
+    const X = (B.alt && B.alt(s)) || B; let body = X.body; const mine = JSON.parse(s.codes || "[]");
     if (B.radar) { const L = mine.map(c => Q[c] ? [c, chg(Q[c]), Q[c].nm] : null).filter(Boolean).sort((a, b) => b[1] - a[1]);
       if (L.length) body += ` 你的雷達：${L.length > 3 ? `最強 ${L.slice(0, 2).map(F).join("、")}；最弱 ${L.slice(-2).reverse().map(F).join("、")}` : L.map(F).join("、")}。`; }
     if (k == "close" && cnt[s.id]) body += ` 今天共 ${cnt[s.id]} 則盤中警示。`;
     if (k == "am" && mine.length) body += ` 雷達監控中 ${mine.length} 檔。`;
-    rows.push(DB.prepare("INSERT INTO alerts(sub,ts,code,title,body,bad) VALUES(?,?,?,?,?,0)").bind(s.id, now, "BRIEF", B.title, body));
+    rows.push(DB.prepare("INSERT INTO alerts(sub,ts,code,title,body,bad) VALUES(?,?,?,?,?,0)").bind(s.id, now, "BRIEF", X.title, body));
   }
   await DB.batch(rows);
   for (const s of subs) await push(env, s);
@@ -571,28 +582,26 @@ const pts = x => (x > 0 ? "+" : x < 0 ? "−" : "") + nf(Math.abs(x)) + " 點";
 async function genNight(T, k, test){
   const q = await txNight(); if (!q || !q.px || !q.ref) return null;
   const today = T.day.replace(/-/g, ""), yday = dayAdd(T.day, -1).replace(/-/g, "");
-  const y = await spark(["ES=F", "NQ=F", "^GSPC", "^IXIC", "^SOX"]), g = x => y[x] || {};
+  const y = k == "no" ? await spark(["ES=F", "NQ=F"]) : {}, g = x => y[x] || {};
   const chg = (q.px / q.ref - 1) * 100, d = q.px - q.ref;
   if (k == "no") {
     if (!test && (q.date != today || q.time < "150000")) return null;          // 還沒開盤(或今天沒有夜盤)
     const gap = q.o ? (q.o / q.ref - 1) * 100 : chg, basis = q.spot ? q.px - q.spot : null, es = g("ES=F").chg, nq = g("NQ=F").chg;
     let body = `${q.nm} 開 ${nf(q.o || q.px)}（${gap >= .5 ? "開高" : gap <= -.5 ? "開低" : "平開"} ${pc(gap, 2)}），現 ${nf(q.px)}（${pts(d)}，${pc(chg, 2)}）`;
-    if (basis != null) body += `；今天加權收 ${nf(q.spot, 2)}，期現價差 ${pts(Math.round(basis))}（${basis > 30 ? "正價差，市場偏樂觀" : basis < -30 ? "逆價差，市場偏保守" : "差不多"}）`;
+    if (basis != null) body += `；和加權指數價差 ${pts(Math.round(basis))}（${basis > 30 ? "正價差，市場偏樂觀" : basis < -30 ? "逆價差，市場偏保守" : "差不多"}）`;
     if (es != null || nq != null) body += `；美股期貨 標普 ${pc(es, 2)}、那斯達克 ${pc(nq, 2)}`;
     const us = [es, nq].filter(x => x != null), ua = us.length ? us.reduce((a, b) => a + b, 0) / us.length : 0;
     const tone = chg >= .5 ? "偏多" : chg <= -.5 ? "偏空" : "持平", sync = Math.abs(ua) >= .3 && Math.sign(ua) == Math.sign(chg) && Math.abs(chg) >= .2;
-    body += `。→ 夜盤開盤${tone}${sync ? `，和美股期貨同方向（國際資金${ua > 0 ? "偏樂觀" : "偏謹慎"}）` : Math.abs(ua) >= .3 && Math.abs(chg) >= .2 ? "，但和美股期貨方向不同，容易來回震盪" : ""}；今晚美股開盤後波動通常會變大。`;
+    body += `。→ 夜盤開盤${tone}${sync ? `，和美股期貨同方向（國際資金${ua > 0 ? "偏樂觀" : "偏謹慎"}）` : Math.abs(ua) >= .3 && Math.abs(chg) >= .2 ? "，但和美股期貨方向不同，容易來回震盪" : ""}。`;
     return {title: `🌙 台指期夜盤開盤 ${md(T.day)}`, body, day: T.day};
   }
   // nc:夜盤收盤(05:00 收);最後成交要在 04:00 之後,日期是今天或昨天(跨午夜前後期交所寫法都接受)
   if (!test && (![today, yday].includes(q.date) || !(q.time >= "040000" && q.time <= "050500"))) return null;
   const amp = q.h && q.l ? (q.h - q.l) / q.ref * 100 : null, sess = dayAdd(T.day, -1);
   let body = `${q.nm} 收 ${nf(q.px)}，比日盤結算 ${pts(d)}（${pc(chg, 2)}）；夜盤最高 ${nf(q.h)}、最低 ${nf(q.l)}${amp != null ? `（振幅 ${amp.toFixed(1)}%）` : ""}，成交 ${nf(q.vol)} 口`;
-  const sp = g("^GSPC"), sox = g("^SOX");
-  if (sp.chg != null) body += `；美股 標普 ${pc(sp.chg, 2)}、那斯達克 ${pc(g("^IXIC").chg, 2)}、費半 ${pc(sox.chg, 2)}`;
   if (q.spot) body += `。→ 下個交易日加權開盤參考約 ${nf(Math.round(q.spot * (1 + chg / 100)))}（${pc(chg, 2)}，${chg >= .5 ? "偏多開高" : chg <= -.5 ? "偏空開低" : "平盤附近"}）`;
   else body += `。→ 下個交易日台股開盤${chg >= .5 ? "偏多" : chg <= -.5 ? "偏空" : "持平"}`;
-  body += `${amp != null && amp >= 1.5 ? "；夜盤震盪大，開盤後容易來回" : ""}（夜盤漲跌通常會反映在早上開盤，僅供參考）。`;
+  body += `${amp != null && amp >= 1.5 ? "；夜盤震盪大，開盤後容易來回" : ""}（僅供參考）。`;
   return {title: `🌙 台指期夜盤收盤 ${md(sess)}`, body, day: sess};
 }
 async function nightBriefs(env, T){
@@ -602,7 +611,16 @@ async function nightBriefs(env, T){
     if (k == "no" && await twHoliday(env, T.day)) continue;
     const day = k == "no" ? T.day : dayAdd(T.day, -1);
     if (await env.DB.prepare("SELECT 1 FROM briefs WHERE day=? AND k=?").bind(day, k).first()) continue;
-    const B = await genNight(T, k); if (B) out.push([k, await deliver(env, k, B.day, B)]);
+    let us = null;
+    if (k == "nc") {                                             // 隔夜總結:美股收盤(冬令 05:05 才有)等到 05:12,和夜盤收盤合成一則
+      us = await env.DB.prepare("SELECT body FROM briefs WHERE day=? AND k='usc'").bind(day).first();
+      if (!us && T.m < 312) continue;
+    }
+    let B = await genNight(T, k);
+    if (!B && k == "nc" && T.m >= 328 && us) B = {day, title: `🌙 台指期夜盤收盤 ${md(day)}`, body: "今天抓不到夜盤收盤資料。", skip: s => !bOn(s, "usc")};
+    if (!B) continue;
+    if (us) B.alt = s => bOn(s, "usc") ? {title: `🌅 隔夜總結 ${md(T.day)}`, body: `🇺🇸 ${us.body.split("。→")[0]}。\n🌙 ${B.body}`} : null;
+    out.push([k, await deliver(env, k, B.day, B)]);
   }
   return out;
 }
@@ -613,8 +631,11 @@ async function briefs(env, T){
     const Z = zone == "tw" ? T : N; if (Z.wd < 1 || Z.wd > 5 || Z.m < a || Z.m > b || (Z.m - a) % step) continue;
     if (zone == "tw") { if (hol == null) hol = await twHoliday(env, T.day); if (hol) continue; }
     if (await env.DB.prepare("SELECT 1 FROM briefs WHERE day=? AND k=?").bind(Z.day, k).first()) continue;
-    const B = k == "am" ? await genAm(T) : k == "pre" ? await genPre(T, env) : k == "chk" ? await genChk(T) : k == "inst" ? await genInst(T) : zone == "tw" ? await genTw(T, k) : await genUs(N, k);
-    if (B) out.push([k, await deliver(env, k, Z.day, B)]);
+    const B = k == "am" ? await genAm(T) : k == "pre" ? await genPre(T, env) : k == "chk" ? await genChk(T) || (T.m >= b ? await genTw(T, "open") : null) : k == "inst" ? await genInst(T) : zone == "tw" ? await genTw(T, k) : await genUs(N, k);
+    if (!B) continue;
+    if (k == "open") B.skip = s => bOn(s, "chk");                // 10 分鐘後的開盤檢查表已含開盤價、櫃買、台積電與雷達
+    if (k == "usc" && !await twHoliday(env, Z.day) && !await env.DB.prepare("SELECT 1 FROM briefs WHERE day=? AND k='nc'").bind(Z.day).first()) B.skip = s => bOn(s, "nc");   // 併入隔夜總結
+    out.push([k, await deliver(env, k, Z.day, B)]);
   }
   return out;
 }
