@@ -202,7 +202,7 @@ def main():
         print("== 快速模式 ==")
         heal_prices(); merge_etf_divs()
         for x in (("build_summary.py",), ("build_etf_val.py",), ("fetch_inst.py",), ("fetch_market.py",), ("fetch_turnover.py",), ("build_futures.py",), ("build_macro_map.py",), ("fetch_breadth.py", "--keep", "300", "--max", "300"), ("build_tech.py",),
-                  ("build_market_analysis.py",), ("fetch_news.py",), ("fetch_chips.py",),
+                  ("build_market_analysis.py",), ("fetch_news.py",), ("fetch_chips.py",), ("build_inst_rank.py",),
                   # 個股股價/估價也要當天:更新財報檔裡的現價(已抓過的季報會跳過,約 2～3 分鐘)→ 重算個股頁、評分、估價篩選
                   ("fetch_fundamentals.py",), ("build_value_picks.py",), ("build_experts.py",), ("build_stock_pages.py",), ("build_stock_screen.py",),
                   ("fetch_div_mix.py",),          # ETF 配息來源組成(集保 ETF 觀測站約 10 次請求,很快)
@@ -242,6 +242,7 @@ def main():
     step("fetch_div_mix.py")            # ETF 配息來源組成(證交所 e添富 收益分配公告:股利/利息/平準金/資本利得占比)
     step("fetch_ratings.py")            # 券商評等/法人共識目標價
     step("fetch_chips.py")              # 三大法人個股、集保大戶、熱力圖
+    step("build_inst_rank.py")          # 三大法人個股／ETF 買賣超前 20 名
     step("fetch_events.py")             # 法說會、內部人持股轉讓
     step("build_stock_pages.py")        # 量化評分、個股分析頁、月營收排行、搜尋名單
     step("build_stock_screen.py")       # 估價選股篩選器(台灣50/中型100/全上市櫃、便宜/合理價以下、景氣循環股)

@@ -37,6 +37,7 @@ def inst_day(d):
         for r in t.get("data", []):
             if len(r) >= 24: out[r[0].strip()] = [round(N(r[10]) / 1000), round(N(r[13]) / 1000), round(N(r[22]) / 1000), round(N(r[23]) / 1000)]
     time.sleep(3)
+    if "5347" not in out and (TODAY - d).days < 5: print(f"  三大法人 {d}: 上櫃還沒公布,先不存快取"); return out      # 存了會永久缺上櫃,下次重抓
     fh.save(p, out); print(f"  三大法人 {d}: {len(out)} 檔")
     return out
 

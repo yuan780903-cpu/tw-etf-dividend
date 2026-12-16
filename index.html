@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.16.6">
+<meta name="app-version" content="v2026.12.16.7">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -1766,6 +1766,13 @@ button{-webkit-tap-highlight-color:transparent}
 .in-x{font-size:12.5px;color:var(--sub)}.in-sp{display:flex;align-items:flex-end;gap:1px;height:24px}.in-sp i{width:4px;border-radius:1px;display:block}
 .in-say{font-size:14px;line-height:1.7;margin:12px 0 4px;background:#FFF8E6;border-radius:12px;padding:9px 12px}:root[data-theme="dark"] .in-say{background:#2A2414}
 @media(max-width:700px){.in-r{grid-template-columns:1fr auto;padding:12px 14px;gap:4px 10px}.in-n{grid-column:1}.in-l{display:none}.in-r>b{grid-column:2;grid-row:1;font-size:20px}.in-x{grid-column:1/-1}.in-sp{grid-column:1/-1}.in-t{font-size:20px}}
+/* 法人買賣超前 20 名 */
+.ir-h{margin-top:20px}.ir-h small{font-weight:500;color:var(--sub);font-size:12.5px;margin-left:6px}.ir-f{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.ir-f select{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:600}
+.ir-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ir-c{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);--k:#CF3A3A}.ir-c.s{--k:#1A8F57}.ir-c h4{margin:0;padding:10px 14px;background:var(--k);color:#fff;font-size:16px}
+.ir-hd,.ir-r{display:grid;grid-template-columns:minmax(0,1fr) 76px 100px;gap:8px;align-items:center}.ir-hd{font-size:12px;color:var(--sub);padding:6px 12px;border-bottom:1px solid var(--line)}.ir-hd span:not(:first-child){text-align:right}
+.ir-r{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) 76px 100px;gap:8px;align-items:center;padding:7px 12px;cursor:pointer;border-bottom:1px solid var(--line);background:linear-gradient(90deg,color-mix(in srgb,var(--k) 11%,transparent) var(--w),transparent var(--w))}.ir-r:last-child{border-bottom:0}.ir-r:hover{background-color:var(--bg)}.ir-r:focus-visible{box-shadow:inset 0 0 0 2px #2F5BEA}
+.ir-r i{font-style:normal;font-weight:800;font-size:13px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--bg);color:var(--ink)}.ir-r:nth-of-type(-n+3) i{background:var(--k);color:#fff}.ir-r b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}.ir-r small{display:block;font-size:11.5px;color:var(--sub)}.ir-r small.pos{color:var(--up)}.ir-r small.neg{color:var(--down)}.ir-r .num{text-align:right;font-size:13.5px;color:var(--ink)}.ir-r .v{font-weight:800;font-size:15px;color:var(--k)}.ir-r .v small{font-weight:500}
+@media(max-width:820px){.ir-g{grid-template-columns:1fr}}
 /* 月曆檢視 */
 .cm-v{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;margin:2px 0 4px}.cm-v button{border:0;background:none;color:var(--sub);font-weight:700;font-size:13.5px;padding:6px 16px;border-radius:9px;cursor:pointer}.cm-v button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
 .cm-h{display:flex;justify-content:space-between;align-items:center;margin:4px 0 8px}.cm-h h3{margin:0;font-size:26px;font-weight:800;color:var(--ink)}.cm-h div{display:flex;gap:6px}.cm-h button{border:0;background:var(--bg);color:var(--ink);border-radius:999px;min-width:38px;height:38px;padding:0 14px;font-size:15px;font-weight:700;cursor:pointer}.cm-h button:disabled{opacity:.3;cursor:default}
@@ -2111,7 +2118,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.6</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.7</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2239,7 +2246,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.6</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.7</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -3123,6 +3130,7 @@ function renderMkt(){
   <div class="box" id="mk-mg"><h2 class="sec">🏦 三大法人動向・資券 <small>外資、投信、自營商買賣超（收盤後約 15:00 公布）＋融資融券（約 21:30 公布）</small></h2>
     <div class="kid-mini">👶 <b>白話</b>：三大法人是市場上最有錢的三種大戶。<b>買超</b>＝他們今天買的比賣的多（把錢帶進來），<b>賣超</b>＝賣的比買的多（把錢帶走）。連續好幾天同一個方向，比單看一天更有意義。</div>
     <div id="instCard"><div class="sk" style="height:200px"></div></div>
+    <div id="irBox"></div>
     <div id="ixBox" class="ix"><div class="sk" style="height:320px"></div></div>
     <div class="ctool"><div class="chips" id="mgTab"></div><div class="chips" id="mgRg"></div></div>
     <div id="mgSay" class="mg-say"></div><div class="chart" id="mgChart"></div><div class="scrollx" id="mgTbl" style="max-height:420px"></div></div>
@@ -7168,6 +7176,32 @@ function dpBox(d){
 }
 /* ---- 📄 匯出 PDF(列印目前的個股頁)---- */
 function skPrint(){ document.body.classList.add("print-sk"); const done = () => { document.body.classList.remove("print-sk"); window.removeEventListener("afterprint", done); }; window.addEventListener("afterprint", done); setTimeout(() => window.print(), 80); setTimeout(done, 60000); }
+
+/* ================= 🏅 三大法人買賣超前 20 名(個股／ETF;data/inst_rank.json,build_inst_rank.py)================= */
+const IR = {kind: "stk", who: 7, by: "amt", d: 0, all: false};
+async function irUI(){
+  const host = $("#irBox"); if (!host) return; const J = await getJ("inst_rank"); if (!J || !J.days || !J.days.length) { host.innerHTML = ""; return; }
+  const W = [[7, "三大法人合計"], [4, "外資"], [5, "投信"], [6, "自營商"]], x = J.days[Math.min(IR.d, J.days.length - 1)], wn = W.find(w => w[0] == IR.who)[1], K = IR.kind == "etf" ? "ETF" : "個股";
+  const amt = r => r[IR.who] * (r[3] || 0) / 1e5, val = r => IR.by == "amt" ? amt(r) : r[IR.who], n = IR.all ? 20 : 10, wd = d => "日一二三四五六"[new Date(d + "T00:00:00").getDay()];
+  const side = s => x[IR.kind].filter(r => val(r) * s > 0).sort((a, b) => (val(b) - val(a)) * s).slice(0, 20);
+  const tbl = (s, t) => { const L = side(s), mx = Math.abs(L.length ? val(L[0]) : 1) || 1;
+    return `<div class="ir-c ${s > 0 ? "b" : "s"}"><h4>${t}前 20 名</h4><div class="ir-hd"><span>名次・名稱</span><span>收盤</span><span>${IR.by == "amt" ? "金額(億)" : "張數"}</span></div>${L.slice(0, n).map((r, i) => `<button class="ir-r" data-c="${r[0]}" style="--w:${(Math.abs(val(r)) / mx * 100).toFixed(1)}%"><i>${i + 1}</i><span><b>${esc(J.n[r[0]] || r[0])}</b><small>${r[0]}</small></span><span class="num">${r[1] == null ? "—" : fmt(r[1], 2)}<small class="${pc(r[2])}">${r[2] == null ? "—" : sgn(r[2], 2) + "%"}</small></span><span class="num v">${IR.by == "amt" ? sgn(amt(r), 2) : sgn(r[IR.who], 0)}<small>${IR.by == "amt" ? sgn(r[IR.who], 0) + " 張" : sgn(amt(r), 2) + " 億"}</small></span></button>`).join("") || '<p class="mknote" style="padding:12px">這一天沒有資料</p>'}</div>`; };
+  const bt = (k, v, t) => `<button data-k="${k}" data-v="${v}" class="${String(IR[k]) == String(v) ? "on" : ""}">${t}</button>`;
+  host.innerHTML = `<h3 class="mm-h3 ir-h">🏅 法人買賣超前 20 名・${K} <small>${x.d.slice(5).replace("-", "/")}（${wd(x.d)}）${x.otc ? "上市＋上櫃" : "上市（上櫃還沒公布，晚一點自動補上）"}</small></h3>
+    <div class="ir-f"><div class="cm-v">${bt("kind", "stk", "📈 個股")}${bt("kind", "etf", "🧺 ETF")}</div><div class="cm-v">${bt("by", "amt", "看金額")}${bt("by", "lot", "看張數")}</div>
+      <select id="irD" aria-label="選擇日期">${J.days.map((y, i) => `<option value="${i}" ${y == x ? "selected" : ""}>${y.d.slice(5).replace("-", "/")}（${wd(y.d)}）</option>`).join("")}</select></div>
+    <div class="ck-tabs">${W.map(w => bt("who", w[0], w[1])).join("")}</div>
+    <div class="ir-g">${tbl(1, "🔴 " + wn + "買超")}${tbl(-1, "🟢 " + wn + "賣超")}</div>
+    <div class="dctl"><button data-k="all" data-v="${!IR.all}">${IR.all ? "只看前 10 名" : "展開前 20 名"}</button><button id="irCsv">⬇ 匯出 CSV</button></div>
+    <p class="mknote">金額＝買賣超張數 × 當天均價，是<b>估算值</b>；張數是證交所、櫃買中心公布的數字（不含權證、ETN）。${IR.kind == "etf" ? "<b>ETF 要特別小心看</b>：自營商常是為了造市和避險而買賣，大量賣超不等於看壞這檔 ETF，想看真正的偏好可以切到「投信」或「外資」。" : "單日進出可能只是調節，連續幾天同方向更有參考價值。"}每個交易日傍晚後自動更新，可回看最近 ${J.days.length} 天。</p>`;
+  host.onclick = e => { const c = e.target.closest("[data-c]"), b = e.target.closest("[data-k]");
+    if (c) return openStock(c.dataset.c);
+    if (b) { const v = b.dataset.v; IR[b.dataset.k] = b.dataset.k == "who" ? +v : b.dataset.k == "all" ? v == "true" : v; irUI(); } };
+  $("#irD").onchange = e => { IR.d = +e.target.value; irUI(); };
+  $("#irCsv").onclick = () => { const R = [["方向", "名次", "代號", "名稱", "收盤", "漲跌%", "買賣超(張)", "估算金額(億)"]]; [[1, "買超"], [-1, "賣超"]].forEach(([s, t]) => side(s).forEach((r, i) => R.push([t, i + 1, '="' + r[0] + '"', J.n[r[0]] || "", r[1] ?? "", r[2] ?? "", r[IR.who], amt(r).toFixed(2)])));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + R.map(q => q.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\r\n")], {type: "text/csv"})); a.download = `${wn}買賣超_${K}_${x.d}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+}
+setTimeout(irUI, 1800);
 
 /* ================= 🏦 三大法人買賣超卡片(上市／上櫃／合計)================= */
 let INSTM = "twse";
