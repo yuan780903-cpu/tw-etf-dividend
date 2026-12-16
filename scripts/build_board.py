@@ -1,7 +1,7 @@
 """大盤總表一覽 -> data/board.json
 加權指數、櫃買指數、成交金額、漲跌家數、站上 200 日線比例、大盤本益比、外資買賣超、融資餘額、台指期(一般盤＋夜盤)
 """
-import json, os, sys, datetime as dt, urllib.request
+import json, os, sys, time, datetime as dt, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import fetch_history as fh, shares
 DATA = fh.DATA; UA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}   # 2026-12 起期交所 OpenAPI 沒帶 Accept 會回 HTML 說明頁
@@ -33,7 +33,17 @@ def main():
     vals = [v for v in vals if v[1]]
     if vals:
         v = vals[-1][1]; avg = sum(x[1] for x in vals[-21:-1]) / max(1, len(vals[-21:-1]))
-        B["turn"] = dict(v=round(v), avg20=round(avg), ratio=round(v / avg, 2) if avg else None, spark=[round(x[1]) for x in vals[-40:]])
+        iso = lambda t: f"{int(t.split('/')[0]) + 1911}-{t.split('/')[1]}-{t.split('/')[2]}"
+        # 開盤檢查表「預估量」的基準:近 5 個交易日 09:10～09:25 每分鐘累積成交金額(億,證交所 MI_5MINS);抓過的沿用上一版
+        oldp = ((L("board.json") or {}).get("turn") or {}).get("pace") or {}; pace = {}
+        for x in vals[-5:]:
+            d = iso(x[0]); pace[d] = oldp.get(d)
+            if not pace[d]:
+                j = get(f"https://www.twse.com.tw/rwd/zh/afterTrading/MI_5MINS?date={d.replace('-', '')}&response=json") or {}
+                pace[d] = {r[0][:2] + r[0][3:5]: round(N(r[7]) / 100) for r in j.get("data", []) if r[0].endswith(":00") and "09:10:00" <= r[0] <= "09:25:00" and N(r[7])}
+                time.sleep(1.5)
+        B["turn"] = dict(v=round(v), avg20=round(avg), ratio=round(v / avg, 2) if avg else None, spark=[round(x[1]) for x in vals[-40:]],
+                         d=iso(vals[-1][0]), prev=round(vals[-2][1]) if len(vals) > 1 else None, hist=[[iso(x[0]), round(x[1])] for x in vals[-21:]], pace={k: p for k, p in pace.items() if p})
     # 漲跌家數、站上 200 日線
     br = L("breadth.json")
     if br:

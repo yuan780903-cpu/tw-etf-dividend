@@ -10,7 +10,7 @@ const ORIGINS = ["https://yuan780903-cpu.github.io", "http://localhost:8770"];
 const PUSH_HOSTS = /^(fcm\.googleapis\.com|android\.googleapis\.com|updates\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+\.notify\.windows\.com|[a-z0-9-]+\.push\.apple\.com)$/;
 const UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124 Safari/537.36"};
 const YUA = {"User-Agent": "Mozilla/5.0"};   // Yahoo 會擋完整瀏覽器字串(429),用簡短版
-const DEF = {drop: 2, win: 15, pct: -5, lim: -8, sell: 3, up: true, brief: true, b_am: true, b_pre: true, b_open: true, b_close: true, b_inst: true, b_uso: true, b_usc: true, b_no: true, b_nc: true, b_mac: true};
+const DEF = {drop: 2, win: 15, pct: -5, lim: -8, sell: 3, up: true, brief: true, b_am: true, b_pre: true, b_open: true, b_chk: true, b_close: true, b_inst: true, b_uso: true, b_usc: true, b_no: true, b_nc: true, b_mac: true};
 
 const cors = req => { const o = req.headers.get("Origin") || ""; return {"Access-Control-Allow-Origin": ORIGINS.includes(o) ? o : ORIGINS[0], "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Vary": "Origin"}; };
 const J = (req, d, s = 200) => new Response(JSON.stringify(d), {status: s, headers: {"Content-Type": "application/json; charset=utf-8", ...cors(req)}});
@@ -97,8 +97,8 @@ function rules(c, q, st, cf, ref, m){
  * 🇺🇸 美股開盤 美東 09:35、美股收盤 美東 16:05(台灣冬令 22:35／05:05,夏令 21:35／04:05,程式自動換算)
  * 晨報、美股收盤都附「💱 美元兌台幣」:升貶幾角、近一個月位置、對台股的白話判讀(fxTwd/fxTxt)
  * 台股休市看證交所休市日；美股休市看最後成交日期不是今天就不發 */
-const BKEY = {am: "b_am", pre: "b_pre", open: "b_open", close: "b_close", inst: "b_inst", uso: "b_uso", usc: "b_usc", no: "b_no", nc: "b_nc"};
-const SLOTS = [["am", "tw", 510, 520, 1], ["pre", "tw", 524, 530, 1], ["open", "tw", 545, 552, 1], ["close", "tw", 815, 825, 1], ["inst", "tw", 900, 960, 5], ["uso", "ny", 575, 590, 1], ["usc", "ny", 965, 990, 1]];
+const BKEY = {am: "b_am", pre: "b_pre", open: "b_open", chk: "b_chk", close: "b_close", inst: "b_inst", uso: "b_uso", usc: "b_usc", no: "b_no", nc: "b_nc"};
+const SLOTS = [["am", "tw", 510, 520, 1], ["pre", "tw", 524, 530, 1], ["open", "tw", 545, 552, 1], ["chk", "tw", 555, 562, 1], ["close", "tw", 815, 825, 1], ["inst", "tw", 900, 960, 5], ["uso", "ny", 575, 590, 1], ["usc", "ny", 965, 990, 1]];
 const pc = (x, d = 1) => x == null || !isFinite(x) ? "—" : (x > 0 ? "+" : "") + x.toFixed(d) + "%";
 const nf = (x, d = 0) => x == null || !isFinite(x) ? "—" : Number(x).toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
 const yi = x => x == null || !isFinite(x) ? "—" : (x > 0 ? "+" : "") + nf(x, 1);
@@ -244,6 +244,8 @@ async function genPre(T, env, test){
   if (nt) { score.push(nt.p >= .2 ? 1 : nt.p <= -.2 ? -1 : 0);
     L.push(`④ 台指期夜盤：${nt.d > 0 ? "收紅" : nt.d < 0 ? "收黑" : "平盤"} ${pts(nt.d)}（${pc(nt.p, 2)}），收 ${nf(nt.px)}`); }
   else L.push("④ 台指期夜盤：沒有資料（前一晚可能沒有夜盤）");
+  const tb = await turnBase(T.day);
+  if (tb) L.push(`大盤量：前一交易日（${md(tb.pd)}）成交 ${nf(tb.pv)} 億，基準 20 日均量 ${nf(tb.avg)} 億，${(tb.pv / tb.avg).toFixed(2)} 倍（${volWord(tb.pv / tb.avg)}）`);
   const sc = score.reduce((a, b) => a + b, 0), np = score.filter(x => x > 0).length, nn = score.filter(x => x < 0).length;
   const say = sc >= 2 ? "多數偏多，開盤偏強，但別追高" : sc <= -2 ? "多數偏空，開盤偏弱，宜保守、先別急著進場" : nn && np ? "多空訊號互相拉扯，開盤可能震盪，等方向出來再動作" : "訊號不明顯，照原本計畫操作";
   return {title: `⏰ 開盤前檢查表 ${md(T.day)}`, body: L.join("；") + `。→ 綜合：${np} 項偏多、${nn} 項偏空，${say}（僅供參考）。`};
@@ -255,13 +257,52 @@ async function genAm(T){
   const fx = fxTxt(await fxTwd()), ext = await usExt(USX);
   return {title: `☀️ 巴菲遠晨報 ${md(T.day)}`, body: `美股：標普 ${pc(g("^GSPC").chg, 2)}、那斯達克 ${pc(g("^IXIC").chg, 2)}、費半 ${pc(g("^SOX").chg, 2)}；台積電 ADR ${pc(g("TSM").chg, 2)}；VIX ${g("^VIX").px ? g("^VIX").px.toFixed(1) : "—"}。${ext ? ext + " " : ""}${fx ? fx + " " : ""}台股 09:00 開盤。`};
 }
+/* 大盤成交金額:即時=證交所 MIS(元→億),基準=網站 board.json turn(每天收盤後更新):前一日、近 20 日均量、近 5 日同時刻累積量 */
+const BOARD = "https://yuan780903-cpu.github.io/tw-etf-dividend/data/board.json";
+async function turnBase(day){
+  try { const u = (await (await fetch(BOARD + "?t=" + Math.floor(Date.now() / 300e3))).json()).turn, H = (u.hist || []).filter(x => x[0] < day).slice(-20);
+    if (H.length < 10 || (Date.parse(day) - Date.parse(H[H.length - 1][0])) > 12 * 864e5) return null;
+    return {pd: H[H.length - 1][0], pv: H[H.length - 1][1], avg: H.reduce((a, x) => a + x[1], 0) / H.length, pace: u.pace || {}, hist: H}; } catch (e) { return null; }
+}
+async function twMin(day){   // 加權指數每分鐘收盤+累積成交金額(億)
+  try { const r = await fetch("https://mis.twse.com.tw/stock/api/getChartOhlcStatis.jsp?ex=tse&ch=t00.tw&fqy=1", {headers: {...UA, Referer: "https://mis.twse.com.tw/stock/index.jsp"}}), d = JSON.parse((await r.text()).trim()), s = d.staticObj || {};
+    if (s.key != "tse_" + day.replace(/-/g, "") || !+s.tz) return null;
+    return {amt: +s.tz / 1e8, bars: (d.ohlcArray || []).map(x => [x.ts, +x.c]).filter(x => x[0] && x[1])}; } catch (e) { return null; }
+}
+const volWord = r => r >= 1.3 ? "爆量" : r >= 1.1 ? "量增" : r <= .7 ? "明顯量縮" : r <= .9 ? "量縮" : "量能差不多";
+/* ✅ 開盤檢查表(09:15 起,試到 09:22):① 開盤價和昨收比 ② 第一根 5 分 K ③ 預估量和昨天比 ④ 前 15 分鐘高低點 */
+async function genChk(T, test){
+  const [q, M, B] = await Promise.all([mis(["tse_t00.tw"]), twMin(T.day), turnBase(T.day)]), t = q.t00;
+  if (!t || t.d != T.day.replace(/-/g, "") || !t.o || !M) return null;
+  const c5 = M.bars.find(x => x[0] == "090500"), b15 = M.bars.filter(x => x[0] <= "091500");
+  if (!c5 || b15[b15.length - 1][0] != "091500") return null;
+  const L = [], sc = [], gp = (t.o / t.y - 1) * 100;
+  sc.push(gp >= .1 ? 1 : gp <= -.1 ? -1 : 0);
+  L.push(`① 開盤 ${nf(t.o)}，比昨收 ${nf(t.y)} ${gp >= .1 ? "高" : gp <= -.1 ? "低" : "差不多"}（${pc(gp, 2)}）`);
+  const k5 = c5[1] - t.o; sc.push(Math.sign(k5));
+  L.push(`② 第一根 5 分 K ${k5 > 0 ? "收紅" : k5 < 0 ? "收黑" : "平盤"}：${nf(t.o)} → ${nf(c5[1])}（${pts(Math.round(k5))}）`);
+  // 預估量 = 目前累積 ÷ 近 5 日「同一分鐘累積量佔全天」的平均比例;開盤 15 分鐘樣本少,只是粗估
+  const hm = (t.t || "").slice(0, 5).replace(":", "");
+  if (B && hm >= "0910" && hm <= "0925") {
+    const day = Object.fromEntries(B.hist), fr = Object.keys(B.pace).filter(d => day[d] && B.pace[d][hm]).map(d => B.pace[d][hm] / day[d]), same = (B.pace[B.pd] || {})[hm];
+    const est = fr.length >= 3 ? M.amt / (fr.reduce((a, b) => a + b, 0) / fr.length) : null;
+    L.push(`③ 目前成交 ${nf(M.amt)} 億${same ? `（昨天同時間 ${nf(same)} 億）` : ""}${est ? `，粗估全天 ${nf(Math.round(est / 10) * 10)} 億 → 比昨天 ${nf(B.pv)} 億${est >= B.pv * 1.05 ? "大" : est <= B.pv * .95 ? "小" : "差不多"}` : `；昨天全天 ${nf(B.pv)} 億`}；基準 20 日均量 ${nf(B.avg)} 億${est ? `，約 ${(est / B.avg).toFixed(2)} 倍（${volWord(est / B.avg)}）` : ""}`);
+  } else L.push(`③ 目前成交 ${nf(M.amt)} 億${B ? `；基準：昨天 ${nf(B.pv)} 億、20 日均量 ${nf(B.avg)} 億` : "（昨天的基準量抓不到）"}`);
+  // 高低點:09:17 前直接用證交所當日高低(含分鐘內的尖點),之後改用每分鐘收盤,免得混到後面的價格
+  const v = b15.map(x => x[1]).concat(t.o), hi = t.t < "09:17" && t.h ? t.h : Math.max(...v), lo = t.t < "09:17" && t.l ? t.l : Math.min(...v);
+  const pos = t.px > hi ? "已突破高點" : t.px < lo ? "已跌破低點" : "還在區間內";
+  L.push(`④ 前 15 分鐘高 ${nf(hi)}、低 ${nf(lo)}（差 ${nf(hi - lo)} 點），現在 ${nf(t.px)}，${pos}`);
+  const s = sc[0] + sc[1], say = s == 2 ? "開高又收紅，開盤偏強；站穩前 15 分鐘高點才算續強" : s == -2 ? "開低又收黑，開盤偏弱；跌破前 15 分鐘低點要更保守" : sc[0] > 0 && sc[1] < 0 ? "開高收黑，追價力道不足，先別追高" : sc[0] < 0 && sc[1] > 0 ? "開低收紅，有人低接，看能不能站回昨收" : "方向不明，等突破前 15 分鐘高低點再說";
+  return {title: `✅ 開盤檢查表 ${md(T.day)}`, body: L.join("；") + `。→ ${say}（僅供參考）。`};
+}
 async function genTw(T, k){
   const q = await mis(["tse_t00.tw", "otc_o00.tw", "tse_2330.tw"]), t = q.t00, o = q.o00, s = q["2330"];
   if (!t || t.d != T.day.replace(/-/g, "") || (t.t || "") < (k == "open" ? "09:00" : "13:30")) return null;
   const ox = o ? `；櫃買 ${nf(o.px, 2)}（${pc(chg(o), 2)}）` : "", sx = s ? `；台積電 ${nf(s.px)}（${pc(chg(s), 2)}）` : "";
   if (k == "open") return {title: `🔔 台股開盤 ${md(T.day)}`, body: `加權開 ${nf(t.o)}（${pc(t.o && (t.o / t.y - 1) * 100, 2)}），現 ${nf(t.px)}（${pc(chg(t), 2)}）${ox}${sx}。`, radar: 1};
-  const ext = await usExt(USX, "close");   // 台股收盤(13:35)時美股正在夜盤
-  return {title: `🔔 台股收盤 ${md(T.day)}`, body: `加權收 ${nf(t.px, 2)}，${t.px >= t.y ? "漲" : "跌"} ${nf(Math.abs(t.px - t.y), 2)} 點（${pc(chg(t), 2)}）${ox}${sx}。${ext ? " " + ext : ""}`, radar: 1};
+  const [ext, M, B] = await Promise.all([usExt(USX, "close"), twMin(T.day), turnBase(T.day)]);   // 台股收盤(13:35)時美股正在夜盤
+  const vol = M ? `盤中成交 ${nf(M.amt)} 億${B ? `（昨天 ${nf(B.pv)} 億；基準 20 日均量 ${nf(B.avg)} 億，${(M.amt / B.avg).toFixed(2)} 倍，${volWord(M.amt / B.avg)}）` : ""}。` : "";
+  return {title: `🔔 台股收盤 ${md(T.day)}`, body: `加權收 ${nf(t.px, 2)}，${t.px >= t.y ? "漲" : "跌"} ${nf(Math.abs(t.px - t.y), 2)} 點（${pc(chg(t), 2)}）${ox}${sx}。${vol}${ext ? " " + ext : ""}`, radar: 1};
 }
 async function futOI(day){   // 期交所 臺股期貨 外資淨未平倉(口);CSV 是 Big5,只取數字欄,用每天第 3 列(自營商、投信、外資及陸資)
   const s = day.replace(/-/g, "/"), f = new Date(Date.parse(day) - 12 * 864e5).toISOString().slice(0, 10).replace(/-/g, "/");
@@ -565,7 +606,7 @@ async function briefs(env, T){
     const Z = zone == "tw" ? T : N; if (Z.wd < 1 || Z.wd > 5 || Z.m < a || Z.m > b || (Z.m - a) % step) continue;
     if (zone == "tw") { if (hol == null) hol = await twHoliday(env, T.day); if (hol) continue; }
     if (await env.DB.prepare("SELECT 1 FROM briefs WHERE day=? AND k=?").bind(Z.day, k).first()) continue;
-    const B = k == "am" ? await genAm(T) : k == "pre" ? await genPre(T, env) : k == "inst" ? await genInst(T) : zone == "tw" ? await genTw(T, k) : await genUs(N, k);
+    const B = k == "am" ? await genAm(T) : k == "pre" ? await genPre(T, env) : k == "chk" ? await genChk(T) : k == "inst" ? await genInst(T) : zone == "tw" ? await genTw(T, k) : await genUs(N, k);
     if (B) out.push([k, await deliver(env, k, Z.day, B)]);
   }
   return out;
@@ -761,7 +802,7 @@ export default {
         if (!BKEY[k]) return J(req, {error: "k 要是 " + Object.keys(BKEY).join("/")}, 400);
         if (row && Date.now() - row.ts < 30e3) return J(req, JSON.parse(row.v));
         if (u.searchParams.get("hm")) { const [h, m] = u.searchParams.get("hm").split(":").map(Number); T.m = h * 60 + m; }
-        const B = k == "am" ? await genAm(T) : k == "pre" ? await genPre(T, env, 1) : k == "inst" ? await genInst(T) : ["open", "close"].includes(k) ? await genTw(T, k) : k == "no" || k == "nc" ? await genNight(T, k, 1) : await genUs(N, k), o = {k, tw: T.day, ny: N.day + " " + Math.floor(N.m / 60) + ":" + String(N.m % 60).padStart(2, "0"), brief: B};
+        const B = k == "am" ? await genAm(T) : k == "pre" ? await genPre(T, env, 1) : k == "chk" ? await genChk(T, 1) : k == "inst" ? await genInst(T) : ["open", "close"].includes(k) ? await genTw(T, k) : k == "no" || k == "nc" ? await genNight(T, k, 1) : await genUs(N, k), o = {k, tw: T.day, ny: N.day + " " + Math.floor(N.m / 60) + ":" + String(N.m % 60).padStart(2, "0"), brief: B};
         await env.DB.prepare("INSERT OR REPLACE INTO state(k,v,ts) VALUES(?,?,?)").bind(sk, JSON.stringify(o), Date.now()).run();
         return J(req, o);
       }
