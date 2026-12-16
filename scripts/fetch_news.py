@@ -91,6 +91,7 @@ def views():
             seen.add(key)
             try: ts = int(email.utils.parsedate_to_datetime(pub).timestamp())
             except Exception: ts = 0
+            if ts < time.time() - 7 * 86400: continue      # 只收一週內(沒有日期的也不收)
             tgt = []
             for a, b, c in re.findall(r"(?:上看|挑戰|衝|上攻|測|站上|高點|迎|看)\s*(\d{1,2})(?:\.(\d))?\s*萬\s*(\d)?", t): tgt.append(int(a) * 10000 + int(b or c or 0) * 1000)
             tgt += [int(x) for x in re.findall(r"(?:上看|挑戰|衝|上攻|測|站上|高點|迎)\s*(\d{5})\s*點", t)] + [int(x) * 1000 for x in re.findall(r"(\d{2})\s*K", t)]
@@ -105,6 +106,7 @@ def views():
     for v in out[:45]:                               # 讀原文找出「單位＋職稱＋姓名」;找不到具體人名的不列(避免只寫「名師」「法人」)
         u, ppl = article_people(v["u"]); time.sleep(.4)
         ppl = [x for x in ppl if x["org"]]                                      # 一定要有確切單位名稱
+        for x in ppl: x["org"] = re.sub(r"^.*的", "", x["org"]) or x["org"]      # 「萬點的摩爾投顧」→「摩爾投顧」
         if not ppl: continue
         if u: v["u"] = u
         hit = [x for x in ppl if x["org"] and (x["org"][:2] in v["t"])]          # 標題提到的單位排第一
@@ -124,6 +126,7 @@ def main():
             print("news", k, "失敗", e); res[k] = []
     try: vw = views()
     except Exception as e: vw = (json.load(open(os.path.join(fh.DATA, "news.json"))) or {}).get("views", []) if os.path.exists(os.path.join(fh.DATA, "news.json")) else []; print("名師觀點失敗,沿用上次", e)
+    vw = [v for v in vw if v.get("ts", 0) >= time.time() - 7 * 86400]      # 沿用上次時也不能超過一週
     fh.save(os.path.join(fh.DATA, "news.json"), dict(updated=dt.datetime.now().strftime("%Y-%m-%d %H:%M"), feeds=res, views=vw))
     print("名師觀點:", len(vw), "則")
     print("news.json:", "、".join(f"{k} {len(v)}" for k, v in res.items()))

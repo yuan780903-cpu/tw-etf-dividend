@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.16.5">
+<meta name="app-version" content="v2026.12.16.6">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -2111,7 +2111,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.5</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.6</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2239,7 +2239,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.5</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.6</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -5157,7 +5157,7 @@ async function admCfg(){
       <label class="w">事件名稱<input id="mjN" placeholder="例如：黃仁勳出席參議院聽證會"></label><label class="w">對股市的影響（選填）<input id="mjW" placeholder="例如：聚焦出口管制，AI 供應鏈可能大幅波動"></label>
       <label class="w">新聞連結（選填）<input id="mjU" placeholder="https://..."></label><button id="mjGo">＋ 新增事件</button></div>
     <div id="mjL"></div>
-    <h3 class="mm-h3" style="margin-top:18px">🎤 名師觀點（手動補充到大盤頁「總結」）</h3>
+    <h3 class="mm-h3" style="margin-top:18px">🎤 名師觀點（手動補充到大盤頁「總結」，只顯示一週內，過期自動隱藏）</h3>
     <div class="ad-f"><label>日期<input id="vwD" type="date"></label><label>看法<select id="vwT"><option value="1">偏多</option><option value="0">中性</option><option value="-1">偏空</option></select></label>
       <label class="w">名師與職稱<input id="vwW" placeholder="例如：富邦投顧董事長 陳奕光"></label><label class="w">對後市看法<input id="vwV" placeholder="例如：選後台股回歸基本面，行情震盪趨堅"></label>
       <label class="w">操作策略（選填）<input id="vwS" placeholder="例如：留意年終作帳行情，操作宜去槓桿"></label><label class="w">看好類股（選填，用頓號分隔）<input id="vwC" placeholder="例如：散熱、ABF、塑化、金融"></label>
@@ -9221,7 +9221,8 @@ async function viewsUI(){
   const sum = $("#mk-sum"); if (!sum) return;
   let host = $("#mkViews"); if (!host) { host = document.createElement("div"); host.id = "mkViews"; host.className = "box"; sum.after(host); }
   const [N] = await Promise.all([getJ("news"), memCfg().catch(() => null)]);
-  const A = (N && N.views) || [], M = ((MCFG && MCFG.views) || []).slice().sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 8);
+  const wk = Date.now() - 7 * 864e5, wkD = new Date(wk).toLocaleDateString("sv", {timeZone: "Asia/Taipei"});      // 只收錄一週內:自動整理看發布時間,站長補充看日期
+  const A = ((N && N.views) || []).filter(v => v.ts * 1000 >= wk).sort((a, b) => b.ts - a.ts), M = ((MCFG && MCFG.views) || []).filter(v => v.d >= wkD).sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 8);
   if (!A.length && !M.length) { host.remove(); return; }
   const up = A.filter(v => v.tone > 0).length, dn = A.filter(v => v.tone < 0).length, tg = A.map(v => v.tgt).filter(Boolean).sort((a, b) => a - b);
   const pc = {}; A.forEach(v => (v.ppl || []).forEach(p => { const r = pc[p.name] || (pc[p.name] = { n: 0, t: {} }), k = p.org + p.ttl; r.n++; r.t[k] = (r.t[k] || 0) + 1; }));   // 同一人不同職稱寫法算同一位
@@ -9231,7 +9232,7 @@ async function viewsUI(){
   const sec = {}; A.forEach(v => (v.sec || []).forEach(x => sec[x] = (sec[x] || 0) + 1)); M.forEach(v => String(v.sec || "").split(/[、,，\s]+/).filter(Boolean).forEach(x => sec[x] = (sec[x] || 0) + 2));
   const hot = Object.entries(sec).sort((a, b) => b[1] - a[1]).slice(0, 8);
   const when = ts => { const d = new Date((ts + 8 * 3600) * 1000); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
-  host.innerHTML = `<h2 class="sec">🎤 名師看盤 <small>投顧、投信最近 7 天對台股後市的看法，註明單位、職稱與姓名（從新聞原文自動整理${M.length ? "＋站長整理" : ""}）</small></h2>
+  host.innerHTML = `<h2 class="sec">🎤 名師看盤 <small>只收錄一週內投顧、投信對台股後市的看法，註明單位、職稱與姓名（從新聞原文自動整理${M.length ? "＋站長整理" : ""}）</small></h2>
     <div class="vw-sum"><div>看多 <b style="color:#CF3A3A">${up}</b>・中性 <b>${A.length - up - dn}</b>・看空 <b style="color:#1A8F57">${dn}</b></div>
       ${tg.length ? `<div>指數目標 <b>${fmt(tg[0], 0)}～${fmt(tg[tg.length - 1], 0)}</b>（${tg.length} 則有提到，中位數 ${fmt(tg[tg.length >> 1], 0)}）</div>` : ""}
       ${orgs.length ? `<div>有發表看法的：${orgs.slice(0, 12).join("、")}</div>` : ""}
