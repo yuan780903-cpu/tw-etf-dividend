@@ -35,7 +35,7 @@ async function watchdog(env) {
 }
 
 /* 準時觸發(2026-12-14 起取代 GitHub 排程:GitHub schedule 常延遲好幾小時、甚至整天沒跑,12/14 15:40 就漏跑)
-   Cloudflare cron 台北 15:40(收盤行情)、21:40(配息公告/持股)、22:40(融資融券)各觸發一次完整更新(帳號 cron 數有上限,和看門狗共用同一條 40 分排程);
+   Cloudflare cron 台北 15:40(收盤行情)、18:40(法人買賣超,晚上 8 點健檢推播要用)、21:40(配息公告/持股)、22:40(融資融券)各觸發一次完整更新(帳號 cron 數有上限,和看門狗共用同一條 40 分排程);
    台股休市日跳過;20 分鐘內已有非 PTT 的更新(進行中或剛跑)就不重複觸發 */
 async function kick(env) {
   const day = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
@@ -106,7 +106,7 @@ export default {
     const at = new Date(ev.scheduledTime);
     if (env.GH_TOKEN && ev.cron == "30 23 * * SUN-THU" && at.getUTCDay() == 0)       // 台北週一 07:30:每週網站巡檢(共用看門狗的 cron,帳號 cron 數有上限)
       ctx.waitUntil(gh(env, "/actions/workflows/inspect.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main" }) }));
-    if (env.GH_TOKEN) ctx.waitUntil([7, 13, 14].includes(new Date(ev.scheduledTime).getUTCHours()) && ev.cron != "30 23 * * SUN-THU" ? kick(env) : watchdog(env)); },
+    if (env.GH_TOKEN) ctx.waitUntil([7, 10, 13, 14].includes(new Date(ev.scheduledTime).getUTCHours()) && ev.cron != "30 23 * * SUN-THU" ? kick(env) : watchdog(env)); },
   async fetch(req, env) {
     const o = req.headers.get("Origin") || "", H = cors(o), url = new URL(req.url);
     if (req.method == "OPTIONS") return new Response(null, { headers: H });
