@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.16.4">
+<meta name="app-version" content="v2026.12.16.5">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -1766,6 +1766,16 @@ button{-webkit-tap-highlight-color:transparent}
 .in-x{font-size:12.5px;color:var(--sub)}.in-sp{display:flex;align-items:flex-end;gap:1px;height:24px}.in-sp i{width:4px;border-radius:1px;display:block}
 .in-say{font-size:14px;line-height:1.7;margin:12px 0 4px;background:#FFF8E6;border-radius:12px;padding:9px 12px}:root[data-theme="dark"] .in-say{background:#2A2414}
 @media(max-width:700px){.in-r{grid-template-columns:1fr auto;padding:12px 14px;gap:4px 10px}.in-n{grid-column:1}.in-l{display:none}.in-r>b{grid-column:2;grid-row:1;font-size:20px}.in-x{grid-column:1/-1}.in-sp{grid-column:1/-1}.in-t{font-size:20px}}
+/* 月曆檢視 */
+.cm-v{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;margin:2px 0 4px}.cm-v button{border:0;background:none;color:var(--sub);font-weight:700;font-size:13.5px;padding:6px 16px;border-radius:9px;cursor:pointer}.cm-v button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.cm-h{display:flex;justify-content:space-between;align-items:center;margin:4px 0 8px}.cm-h h3{margin:0;font-size:26px;font-weight:800;color:var(--ink)}.cm-h div{display:flex;gap:6px}.cm-h button{border:0;background:var(--bg);color:var(--ink);border-radius:999px;min-width:38px;height:38px;padding:0 14px;font-size:15px;font-weight:700;cursor:pointer}.cm-h button:disabled{opacity:.3;cursor:default}
+.cm-g{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}.cm-w,.cm-b{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.cm-w{border-bottom:1px solid var(--line)}.cm-w span{text-align:right;font-size:13px;color:var(--sub);padding:7px 9px}
+.cm-d{all:unset;box-sizing:border-box;min-height:132px;min-width:0;display:flex;flex-direction:column;gap:2px;padding:5px 3px 6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;overflow:hidden}.cm-d:nth-child(7n){border-right:0}.cm-d:nth-last-child(-n+7){border-bottom:0}.cm-d.we{background:var(--bg)}.cm-d:hover{background:color-mix(in srgb,#2F5BEA 6%,var(--panel))}.cm-d.sel{box-shadow:inset 0 0 0 2px #2F5BEA}.cm-d:focus-visible{box-shadow:inset 0 0 0 3px #2F5BEA}
+.cm-n{display:flex;justify-content:space-between;align-items:center;padding:0 4px 2px;min-height:26px}.cm-n small{font-size:12px;color:var(--sub)}.cm-n b{font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}.cm-n u{text-decoration:none}.cm-d.out .cm-n,.cm-d.out .cm-p,.cm-d.out .cm-t{opacity:.45}.cm-d.now .cm-n u{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:#D62F3F;color:#fff;font-weight:800}
+.cm-p,.cm-t{font-size:12px;line-height:19px;height:19px;border-radius:6px;padding:0 6px;white-space:nowrap;overflow:hidden;flex:none}.cm-p{background:color-mix(in srgb,var(--c) 17%,var(--panel));color:color-mix(in srgb,var(--c) 72%,var(--ink));font-weight:600;text-overflow:ellipsis}
+.cm-t{display:flex;gap:4px;padding-left:9px;position:relative;color:var(--ink)}.cm-t:before{content:"";position:absolute;left:2px;top:2px;bottom:2px;width:4px;border-radius:2px;background:var(--c)}.cm-t b{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.cm-t i{font-style:normal;color:var(--sub);font-size:11px;font-variant-numeric:tabular-nums}.cm-d em{font-style:normal;font-size:11.5px;color:var(--sub);padding-left:8px}
+.cm-lg{display:flex;gap:14px;flex-wrap:wrap;margin:8px 2px;font-size:12.5px;color:var(--sub)}.cm-lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:5px}.cm-lg small{margin-left:auto}
+@media(max-width:700px){.cm-h h3{font-size:21px}.cm-g{border-radius:10px}.cm-w span{text-align:center;padding:5px 0;font-size:11.5px}.cm-d{min-height:92px;padding:3px 1px 4px;gap:2px}.cm-n{flex-direction:column-reverse;gap:0;padding:0}.cm-n small{font-size:9.5px;line-height:11px}.cm-n b{font-size:14px}.cm-n b{font-size:13.5px}.cm-d.now .cm-n u{min-width:22px;height:22px}.cm-p,.cm-t{font-size:10px;line-height:15px;height:15px;padding:0 2px;border-radius:4px;text-overflow:clip}.cm-t{padding-left:5px}.cm-t:before{left:0;width:3px}.cm-t b{text-overflow:clip}.cm-t i{display:none}.cm-d em{font-size:9.5px;padding:0;text-align:center}}
 /* 行事曆動向 */
 .cal-eff{margin:4px 0 0!important;font-size:12.5px;line-height:1.6;color:var(--ink)!important;background:var(--panel);border-radius:9px;padding:6px 9px}.cal-dir{display:inline-block;background:var(--c);color:#fff;border-radius:6px;padding:0 7px;font-weight:800;font-size:11.5px;margin-right:6px}
 .cal-e.hol b{color:#B45309}
@@ -2101,7 +2111,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.4</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.5</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2229,7 +2239,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.4</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.5</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -4786,7 +4796,7 @@ function renderMacro(){
         .map(([a, b, c]) => `<div><small>${a}</small><b class="num">${b}</b><i>${c}</i></div>`).join("")}</div>
       <small class="mc-src">資料：美國聖路易聯準銀行 FRED（官方統計）、Yahoo Finance 即時行情；更新 ${MC.updated}</small></div>
   </div>
-  <div class="box" id="mc-cal"><h2 class="sec">📅 經濟行事曆 <small>未來一個多月會公布哪些重要數據（時間已換成台北時間）</small></h2>
+  <div class="box" id="mc-cal"><h2 class="sec">📅 經濟行事曆 <small>台股、美股重要日子（時間已換成台北時間）</small></h2>
     <div class="kid-mini">👶 <b>白話</b>：就像學校的考試行事曆。美國公布物價（CPI）、就業、聯準會開會的那幾天，股市常會大漲大跌；提前知道哪天「要考試」，就不會被嚇到。</div><div id="calBody"><div class="sk" style="height:200px"></div></div></div>
   <div class="box" id="mc-imp"><h2 class="sec">📊 哪些總經數據最影響股市？ <small>影響程度沒有固定值，會隨市場當下最關心的主題改變（通膨高時看 CPI、怕衰退時看就業）；以下為一般情況的排序</small></h2><div id="impBody"><div class="sk" style="height:300px"></div></div>
     <h3 class="mm-h3" id="mc-map">📐 總經現況 vs 基準值 → 對應的大盤指數</h3>
@@ -7017,7 +7027,32 @@ setTimeout(() => { if (typeof isPaid == "function" && isPaid()) syncPull(); }, 3
 /* ================= 第二、三批:行事曆、族群、PTT、大戶吸籌、回測、綜合評分、填息、點評、PDF ================= */
 let SMART = null, FILL = null, PTT = null; getJ("smart").then(j => SMART = j); getJ("fill").then(j => FILL = j); getJ("ptt").then(j => PTT = j);
 /* ---- 📅 經濟行事曆 ---- */
-let CALF = "all";
+let CALF = "all", CALV = "month", CALM = null, CALDAY = null; try { CALV = localStorage.getItem("bfy_calv") || "month"; } catch (e) {}
+/* 🗓️ 月曆檢視(預設):整天的事件=色塊、有時間的=左側色條＋時間;點日期在下方看說明。農曆用瀏覽器內建 chinese 曆法換算 */
+const CAL_LD = d => { try { const p = new Intl.DateTimeFormat("en-u-ca-chinese", {month: "numeric", day: "numeric"}).formatToParts(d), g = t => parseInt((p.find(x => x.type == t) || {}).value), n = g("day"), m = g("month");
+  if (!n) return ""; return n == 1 ? ["正", "二", "三", "四", "五", "六", "七", "八", "九", "十", "冬", "臘"][m - 1] + "月" : n == 10 ? "初十" : n == 20 ? "二十" : n == 30 ? "三十" : ["初", "十", "廿"][Math.floor(n / 10)] + "一二三四五六七八九"[n % 10 - 1]; } catch (e) { return ""; } };
+const CAL_CL = e => /HOL|HALF|TWCLOSE|TWOPEN/.test(e.key || "") ? "#1A8F57" : e.key == "MAJ" || e.c == "GL" ? "#C2416B" : e.c == "US" ? "#8B3FD9" : "#D97706";
+const CAL_RK = e => (/HOL|HALF|TWCLOSE|TWOPEN/.test(e.key || "") ? 0 : ({極高: 1, 高: 2, 中高: 3, 中: 4})[e.imp] || 5) + (e.key == "MAJ" ? 2.5 : 0) + (e.key == "EXDIV" ? 6 : 0);
+function calMonth(host, all, td, item){
+  const iso = d => d.toLocaleDateString("sv"), ms = all.map(e => e.d.slice(0, 7)), lo = ms[0] < td.slice(0, 7) ? ms[0] : td.slice(0, 7), hi = ms[ms.length - 1] > td.slice(0, 7) ? ms[ms.length - 1] : td.slice(0, 7);
+  CALM = CALM || td.slice(0, 7); CALDAY = CALDAY || td;
+  const g = {}; all.forEach(e => (g[e.d] = g[e.d] || []).push(e));
+  for (const d in g) { const x = g[d].filter(e => e.key == "EXDIV"); if (x.length > 1) g[d] = g[d].filter(e => e.key != "EXDIV").concat({...x[0], n: `💰 除息 ${x.length} 檔`, sub: x}); g[d].sort((a, b) => CAL_RK(a) - CAL_RK(b) || (a.t || "99").localeCompare(b.t || "99")); }
+  const [y, m] = CALM.split("-").map(Number), s0 = new Date(y, m - 1, 1); s0.setDate(1 - s0.getDay()); const days = []; for (let i = 0; i < 42; i++) days.push(new Date(s0.getFullYear(), s0.getMonth(), s0.getDate() + i));
+  if (days[35].getMonth() != m - 1) days.length = 35; const mx = innerWidth < 700 ? 3 : 5, nm = e => esc(e.n.replace(/^(🌐|🎤|💰|🇺🇸|🇹🇼)\s*/u, "").replace("大型股法說會：", "法說 "));
+  const chip = e => e.t ? `<span class="cm-t" style="--c:${CAL_CL(e)}"><b>${nm(e)}</b><i>${e.t}</i></span>` : `<span class="cm-p" style="--c:${CAL_CL(e)}">${nm(e)}</span>`;
+  const cell = d => { const k = iso(d), L = g[k] || [], o = d.getMonth() != m - 1, n = L.length > mx ? mx - 1 : mx;
+    return `<button class="cm-d${o ? " out" : ""}${[0, 6].includes(d.getDay()) ? " we" : ""}${k == td ? " now" : ""}${k == CALDAY ? " sel" : ""}" data-d="${k}" aria-label="${d.getMonth() + 1}月${d.getDate()}日，${L.length} 件"><span class="cm-n"><small>${CAL_LD(d)}</small><b>${d.getDate() == 1 ? `${d.getMonth() + 1}月` : ""}<u>${d.getDate()}</u></b></span>${L.slice(0, n).map(chip).join("")}${L.length > n ? `<em>+${L.length - n} 個</em>` : ""}</button>`; };
+  const dl = g[CALDAY] || [], dd = new Date(CALDAY + "T00:00:00");
+  host.innerHTML = `<div class="cm-h"><h3>${y} 年 ${m} 月</h3><div><button data-n="-1" aria-label="上個月" ${CALM <= lo ? "disabled" : ""}>‹</button><button data-n="0">今天</button><button data-n="1" aria-label="下個月" ${CALM >= hi ? "disabled" : ""}>›</button></div></div>
+    <div class="cm-g"><div class="cm-w">${[..."日一二三四五六"].map(w => `<span>週${w}</span>`).join("")}</div><div class="cm-b">${days.map(cell).join("")}</div></div>
+    <p class="cm-lg"><span style="--c:#8B3FD9">美國</span><span style="--c:#D97706">台灣</span><span style="--c:#C2416B">重大事件</span><span style="--c:#1A8F57">休市・開市</span><small>點日期看說明</small></p>
+    <div class="cal-d cm-x"><div class="cal-h"><b>${dd.getMonth() + 1}/${dd.getDate()}（${"日一二三四五六"[dd.getDay()]}）</b>${CALDAY == td ? "<em>今天</em>" : ""}<i>${dl.length ? `${dl.length} 件` : "沒有排定的事件"}</i></div>${dl.map(e => e.sub ? `<div class="cal-e"><span class="cal-t">—</span><span class="cal-i" style="--c:#2F7FE0">${e.imp}</span><div><b>${esc(e.n)}</b><p>${e.sub.map(x => esc(x.n.replace(/^💰\s*/u, "").replace(" 除息", ""))).join("、")}</p></div></div>` : item(e)).join("")}</div>`;
+  host.onclick = ev => { const n = ev.target.closest("[data-n]"), c = ev.target.closest(".cm-d"); if (ev.target.closest("a")) return;
+    if (n) { if (n.dataset.n == "0") { CALM = td.slice(0, 7); CALDAY = td; } else { const q = new Date(y, m - 1 + +n.dataset.n, 1); CALM = iso(q).slice(0, 7); } }
+    else if (c) CALDAY = c.dataset.d; else return;
+    calMonth(host, all, td, item); if (c) { const x = host.querySelector(".cm-x"), b = x.getBoundingClientRect(); if (b.top > innerHeight - 120) x.scrollIntoView({block: "nearest", behavior: "smooth"}); } };
+}
 async function calUI(){
   const host = $("#calBody"); if (!host) return; const C = await getJ("calendar");
   try { await memCfg(); const td0 = new Date().toLocaleDateString("sv", {timeZone: "Asia/Taipei"});              // 站長手動補充的重大事件
@@ -7025,15 +7060,23 @@ async function calUI(){
       C.ev.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0); } } catch (e) {}
   if (!C || !C.ev) { host.innerHTML = `<p class="mknote">行事曆資料尚未產生（每天自動更新）。</p>`; return; }
   const td = new Date().toLocaleDateString("sv", {timeZone: "Asia/Taipei"}), W = "日一二三四五六", IC = {極高: "#CF3A3A", 高: "#EA580C", 中高: "#B7791F", 中: "#2F7FE0", 中低: "#94A3B8"};
+  if (!C.fomcDone) { C.fomcDone = 1; const K = new Set(C.ev.concat(C.old || []).filter(e => e.key == "FOMC").map(e => e.d));      // 隔年已公布的聯準會會議也放進月曆
+    C.far = (C.fomc || []).map(d => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + 1); return x.toLocaleDateString("sv"); }).filter(d => !K.has(d) && d > td).map(d => ({d, t: +d.slice(5, 7) > 3 && +d.slice(5, 7) < 11 ? "02:00" : "03:00", c: "US", n: "🇺🇸 FOMC 利率決策", imp: "極高", why: "聯準會宣布升息、降息或不變，會影響全球股市", src: "聯準會", key: "FOMC"})); }
+  const item = e => `<div class="cal-e ${/HOL|HALF|TWCLOSE|TWOPEN/.test(e.key || "") ? "hol" : ""}"><span class="cal-t">${e.t || "—"}</span><span class="cal-i" style="--c:${IC[e.imp] || "#64748B"}">${e.imp}</span><div><b>${esc(e.n)}</b>${e.approx ? `<small class="cal-ap">約</small>` : ""}${e.prev ? `<small class="cal-p">${esc(e.prev)}</small>` : ""}<p>${esc(e.why || "")}${e.u ? ` <a href="${esc(e.u)}" target="_blank" rel="noopener">看新聞 ↗</a>` : ""}${e.key == "MAJ" ? `<small style="display:block;color:var(--sub)">${e.man ? "站長補充" : "由新聞自動整理，日期以官方公告為準"}</small>` : ""}</p>${e.dir && e.key != "MAJ" ? `<p class="cal-eff"><span class="cal-dir" style="--c:${({偏多: "#CF3A3A", 偏空: "#1A8F57", 偏空風險: "#1A8F57", 波動大: "#B45309", 量縮: "#64748B", 看數據: "#2F5BEA", 中性: "#64748B"})[e.dir] || "#64748B"}">🔮 ${e.dir}</span>${esc(e.eff || "")}</p>` : ""}</div></div>`;
+  const hit = e => CALF == "all" || CALF == "past" || (CALF == "imp" ? ["極高", "高"].includes(e.imp) : CALF == "MAJ" ? e.key == "MAJ" : e.c == CALF);
   const paint = () => {
+    host.querySelector('[data-f="past"]').hidden = CALV == "month"; const box = host.querySelector(".cal-l"); box.onclick = null;
+    if (CALV == "month") { if (CALF == "past") { CALF = "all"; host.querySelector('[data-f="all"]').classList.add("on"); }
+      calMonth(box, (C.old || []).concat(C.ev, C.far).filter(hit).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0), td, item); return; }
     const L = C.ev.filter(e => e.d >= (CALF == "past" ? "0" : td) && (CALF == "all" || CALF == "past" || (CALF == "imp" ? ["極高", "高"].includes(e.imp) : CALF == "MAJ" ? e.key == "MAJ" : e.c == CALF)) && (CALF != "past" || e.d < td)).slice(0, 80), g = {};
     L.forEach(e => (g[e.d] = g[e.d] || []).push(e));
     host.querySelector(".cal-l").innerHTML = Object.entries(g).map(([d, es]) => { const dd = new Date(d + "T00:00:00"), dn = (dd - new Date(td + "T00:00:00")) / 864e5;
       return `<div class="cal-d ${d == td ? "today" : d < td ? "past" : ""}"><div class="cal-h"><b>${+d.slice(5, 7)}/${+d.slice(8)}（${W[dd.getDay()]}）</b>${d == td ? "<em>今天</em>" : dn == 1 ? "<em>明天</em>" : dn > 1 && dn <= 7 ? `<i>${dn} 天後</i>` : ""}</div>
-        ${es.map(e => `<div class="cal-e ${/HOL|HALF|TWCLOSE|TWOPEN/.test(e.key || "") ? "hol" : ""}"><span class="cal-t">${e.t || "—"}</span><span class="cal-i" style="--c:${IC[e.imp] || "#64748B"}">${e.imp}</span><div><b>${esc(e.n)}</b>${e.approx ? `<small class="cal-ap">約</small>` : ""}${e.prev ? `<small class="cal-p">${esc(e.prev)}</small>` : ""}<p>${esc(e.why || "")}${e.u ? ` <a href="${esc(e.u)}" target="_blank" rel="noopener">看新聞 ↗</a>` : ""}${e.key == "MAJ" ? `<small style="display:block;color:var(--sub)">${e.man ? "站長補充" : "由新聞自動整理，日期以官方公告為準"}</small>` : ""}</p>${e.dir && e.key != "MAJ" ? `<p class="cal-eff"><span class="cal-dir" style="--c:${({偏多: "#CF3A3A", 偏空: "#1A8F57", 偏空風險: "#1A8F57", 波動大: "#B45309", 量縮: "#64748B", 看數據: "#2F5BEA", 中性: "#64748B"})[e.dir] || "#64748B"}">🔮 ${e.dir}</span>${esc(e.eff || "")}</p>` : ""}</div></div>`).join("")}</div>`; }).join("") || `<p class="mknote">這個篩選沒有事件</p>`;
+        ${es.map(item).join("")}</div>`; }).join("") || `<p class="mknote">這個篩選沒有事件</p>`;
   };
-  host.innerHTML = `<div class="cal-f">${[["all", "全部"], ["imp", "⭐ 只看重要"], ["MAJ", "🌐 重大事件"], ["US", "🇺🇸 美國"], ["TW", "🇹🇼 台灣"], ["past", "⏪ 過去 7 天"]].map(([k, n]) => `<button data-f="${k}" class="${CALF == k ? "on" : ""}">${n}</button>`).join("")}</div><div class="cal-l"></div><p class="mknote">${esc(C.note || "")} 更新 ${C.updated}</p>`;
+  host.innerHTML = `<div class="cm-v" role="group" aria-label="顯示方式"><button data-v="month" class="${CALV == "month" ? "on" : ""}">🗓️ 月曆</button><button data-v="list" class="${CALV == "list" ? "on" : ""}">📋 清單</button></div><div class="cal-f">${[["all", "全部"], ["imp", "⭐ 只看重要"], ["MAJ", "🌐 重大事件"], ["US", "🇺🇸 美國"], ["TW", "🇹🇼 台灣"], ["past", "⏪ 過去 7 天"]].map(([k, n]) => `<button data-f="${k}" class="${CALF == k ? "on" : ""}">${n}</button>`).join("")}</div><div class="cal-l"></div><p class="mknote">${esc(C.note || "")} 更新 ${C.updated}</p>`;
   host.querySelector(".cal-f").onclick = e => { const b = e.target.closest("button"); if (!b) return; CALF = b.dataset.f; host.querySelectorAll(".cal-f button").forEach(x => x.classList.toggle("on", x == b)); paint(); };
+  host.querySelector(".cm-v").onclick = e => { const b = e.target.closest("button"); if (!b) return; CALV = b.dataset.v; try { localStorage.setItem("bfy_calv", CALV); } catch (x) {} host.querySelectorAll(".cm-v button").forEach(x => x.classList.toggle("on", x == b)); paint(); };
   paint();
 }
 /* ---- 🔥 族群輪動 ---- */

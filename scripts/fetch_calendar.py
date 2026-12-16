@@ -353,7 +353,12 @@ def main():
         k = (e["d"], e["n"])
         if k in seen: continue
         seen.add(k); out.append(e)
-    fh.save(os.path.join(DATA, "calendar.json"), dict(updated=dt.datetime.now().strftime("%Y-%m-%d %H:%M"), ev=out, fomc=fomc_days(),
+    P = L("calendar.json", {}) or {}; seen, hist = set(), []                      # 過去的事件留 100 天(月曆檢視往前翻用),不影響 ev
+    for e in P.get("old", []) + P.get("ev", []):
+        k = (e["d"], e["n"])
+        if (today - dt.timedelta(days=100)).isoformat() <= e["d"] < start.isoformat() and k not in seen: seen.add(k); hist.append(e)
+    hist.sort(key=lambda e: (e["d"], e.get("t") or "99", e["n"]))
+    fh.save(os.path.join(DATA, "calendar.json"), dict(old=hist, updated=dt.datetime.now().strftime("%Y-%m-%d %H:%M"), ev=out, fomc=fomc_days(),
             note="美國時間已換算成台北時間；標「約」的台灣日期依官方慣例推算，實際以發布單位公告為準。美股休市依紐約證交所規則推算、台股休市來自證交所公告。「可能動向」是依最新數據趨勢的規則判斷，不是預測保證。"))
     print("calendar.json:", len(out), "件;", sum(1 for e in out if e["c"] == "US"), "美國 /", sum(1 for e in out if e["c"] == "TW"), "台灣")
 
