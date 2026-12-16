@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.16.15">
+<meta name="app-version" content="v2026.12.16.16">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -19,7 +19,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --bg:#f3f5fa; --panel:#ffffff; --ink:#141a2e; --sub:#5b6478; --line:#e4e8f1;
@@ -2130,7 +2132,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.15</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.16</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2259,7 +2261,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.15</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.16</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -2314,16 +2316,28 @@ let PF = load();   // 我的持股 [{id, lots}]
 function load(){ try{ return JSON.parse(localStorage.getItem("etf_pf")) || [{id:"00878",lots:10},{id:"0056",lots:10},{id:"00940",lots:20}] }catch(e){ return [] } }
 function save(){ try{ localStorage.setItem("etf_pf", JSON.stringify(PF)) }catch(e){} }
 
-fetch("data/summary.json?" + Date.now()).then(r => r.json()).then(d => {
+/* 讀網站資料:①沒更新就不重新下載(no-cache＝每次都向伺服器確認,沒變只回 304) ②網路斷線或伺服器忙時自動重試 3 次;404 不重試 */
+async function dfetch(url){
+  for (let i = 0; ; i++) {
+    try { const r = await fetch(url, {cache: "no-cache", signal: AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined});
+      if (r.ok) { const v = JSON.parse(await r.text()); return {ok: true, status: 200, json: async () => v}; }
+      if (r.status == 404) return {ok: false, status: 404, json: async () => { throw Object.assign(new Error("404"), {status: 404}); }};
+      throw new Error("HTTP " + r.status);
+    } catch (e) { if (i >= 3) { NETBAD = true; throw e; } await new Promise(ok => setTimeout(ok, [800, 2500, 6000][i])); }
+  }
+}
+var NETBAD = false;                          // 有資料重試後仍讀不到:網路恢復時提示重新整理(不自動重整,避免打斷輸入)
+window.addEventListener("online", () => { if (!NETBAD) return; NETBAD = false; if (!S) return location.reload(); toast("網路恢復了，切換一下分頁就會重新讀取資料", 3500); });
+dfetch("data/summary.json").then(r => r.json()).then(d => {
   /* 原始分類只看名稱，這些 ETF 的成分股八成以上在海外，更正為海外 */
   { const O = new Set("00411A 00703 00712 00737 00739 00771 00783 00851 00875 00893 00895 00897 00898 00899 00902 00903 00908 00909 00910 00911 00917 00920 00941 00951 00965 009805 009806 009807 009819 009820 009821 009822 009826 009830 009831 009834 009835 00982D 00983A 00983D 00986A 00990A 00998A".split(" ")); d.etfs.forEach(e => { if (O.has(e.id)) e.region = "海外"; }); }
   S = d.etfs; TX = d.taiex; STAMP = d.updated;
   ETFUPD = d.updated; if ($("#bdTiles")) setTimeout(boardUI, 0);
   renderPF(); renderPlan(); o2Init();
-  fetch("data/upcoming.json?" + Date.now()).then(r => r.ok ? r.json() : []).then(u => {
+  dfetch("data/upcoming.json").then(r => r.ok ? r.json() : []).then(u => {
     (u || []).forEach(x => { if (!UP[x.id] || x.ex < UP[x.id].ex) UP[x.id] = x; }); o2Paint();
   }).catch(() => {});
-});
+}).catch(e => { console.error("主資料", e); if (!S) toast("資料暫時讀不到，請檢查網路；恢復連線後會自動重新載入", 8000); });
 
 
 
@@ -2382,7 +2396,7 @@ function perPay(e, p){                         // 每股每次配多少
 async function loadDV(id){
   if (DV[id]) return DV[id];
   const e = S.find(x => x.id == id);
-  DV[id] = await fetch(`data/dividends/${id}${e && e.adj ? ".adj" : ""}.json`).then(r => r.ok ? r.json() : []).catch(() => []);
+  DV[id] = await dfetch(`data/dividends/${id}${e && e.adj ? ".adj" : ""}.json`).then(r => r.ok ? r.json() : []).catch(() => []);
   return DV[id];
 }
 const ym = d => d.getFullYear() * 100 + d.getMonth() + 1;
@@ -2569,7 +2583,7 @@ function taBox(e){
   </div>`;
 }
 async function dailyChart(el, e){
-  const p = await fetch(`data/prices/${e.id}.json`).then(r => r.json()).catch(() => []);
+  const p = await dfetch(`data/prices/${e.id}.json`).then(r => r.json()).catch(() => []);
   const dv = DV[e.id] || [];
   const all = p.filter(r => r[4] > 0), c = all.map(r => r[4]);
   const ma = n => c.map((_,i) => i >= n-1 ? c.slice(i-n+1, i+1).reduce((a,b)=>a+b,0)/n : null);
@@ -2609,7 +2623,7 @@ async function openDetail(id){
     $("#ov").classList.add("on"); document.body.style.overflow = "hidden";
   }
   const [h, dv] = await Promise.all([
-    fetch(`data/holdings/${id}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})),
+    dfetch(`data/holdings/${id}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})),
     loadDV(id), evLoad(), dmLoad(),
   ]);
   const up = e.chg >= 0, G = CAT[e.category].g;
@@ -3031,7 +3045,7 @@ async function triggerCloud(){
 async function watchCloud(){
   let W = null; try { W = JSON.parse(localStorage.getItem("cloudWatch") || "null"); } catch (e) {}
   if (!W || Date.now() - W.t0 > 90 * 60e3) {
-    let h0 = ""; try { h0 = (await fetch("data/health.json?" + Date.now()).then(r => r.json())).updated || ""; } catch (e) {}
+    let h0 = ""; try { h0 = (await dfetch("data/health.json").then(r => r.json())).updated || ""; } catch (e) {}
     W = {t0: Date.now(), h0}; try { localStorage.setItem("cloudWatch", JSON.stringify(W)); } catch (e) {}
   }
   cwLoop(W);
@@ -3047,7 +3061,7 @@ function cwLoop(W){
     const min = Math.round((Date.now() - W.t0) / 60e3);
     if (min > 90) return stop("☁️ 雲端更新超過 90 分鐘還沒完成，系統的看門狗會自動補跑；稍後再回來看即可。", "warn");
     let run = null; try { run = (await fetch(CFG.dispatch.replace("/dispatch", "/status") + "?t=" + Date.now()).then(r => r.json())).run; } catch (e) {}
-    let H = null; try { H = await fetch("data/health.json?" + Date.now()).then(r => r.json()); } catch (e) {}
+    let H = null; try { H = await dfetch("data/health.json").then(r => r.json()); } catch (e) {}
     if (H && H.updated && H.updated != W.h0) {
       stop(`✅ 雲端資料更新完成（${H.updated}），重新載入中…`, "ok"); setTimeout(() => location.reload(), 1800); return;
     }
@@ -3089,7 +3103,7 @@ async function loadMkt(){
   if (MK) return;
   $("#mkt").innerHTML = `<div class="box"><div class="sk" style="height:140px"></div></div><div class="box"><div class="sk" style="height:320px"></div></div>`;
   try {
-    const [[m, a, g], tv] = await Promise.all([Promise.all(["market", "market_analysis", "global"].map(f => fetch(`data/${f}.json?` + Date.now()).then(r => r.json()))), fetch("data/turnover.json?" + Date.now()).then(r => r.json()).catch(() => null)]);
+    const [[m, a, g], tv] = await Promise.all([Promise.all(["market", "market_analysis", "global"].map(f => dfetch(`data/${f}.json`).then(r => r.json()))), dfetch("data/turnover.json").then(r => r.json()).catch(() => null)]);
     const TV = new Map(((tv || {}).rows || []).map(r => [r[0], r]));
     const ix = Object.fromEntries(m.cols.map((c, i) => [c, i]));
     const R = m.rows.map(r => Object.fromEntries(m.cols.map((c, i) => [c, r[i]])));
@@ -3462,7 +3476,7 @@ let VP = null, vpInd = "全部", vpZone = "全部", vpSort = "rank", vpQ = "";
 async function loadVP(){
   if (VP) return;
   $("#vp").innerHTML = `<div class="box"><div class="sk" style="height:160px"></div></div><div class="box"><div class="sk" style="height:420px"></div></div>`;
-  try { VP = await fetch("data/value_picks.json?" + Date.now()).then(r => r.json()); renderVP(); }
+  try { VP = await dfetch("data/value_picks.json").then(r => r.json()); renderVP(); }
   catch (e) { $("#vp").innerHTML = `<div class="box empty">選股資料載入失敗，請稍後重新整理（${e.message}）</div>`; }
 }
 const ZC = {"便宜": "#16a34a", "合理偏低": "#0ea5e9", "合理偏高": "#f59e0b", "偏貴": "#ef4444"};
@@ -3644,7 +3658,7 @@ const lvl = x => x == null ? null : FZ.find(z => x < z[0])[1];
 /* ================= 投資教學 =================
    每課:動畫圖解 + 白話說明 + 公式/判斷基準 + 「現在的實際數字」(讀網站最新資料) ;另有 3 個完整案例 */
 const LJ = {};
-const getJ = n => LJ[n] || (LJ[n] = fetch(`data/${n}.json?` + Date.now()).then(r => r.json()).catch(() => null));
+const getJ = n => LJ[n] || (LJ[n] = dfetch(`data/${n}.json`).then(r => r.json()).catch(e => { if (e.status != 404) delete LJ[n]; return null; }));   // 失敗不留空值,下次用到會重新讀
 let LD = null;                              // {a: market_analysis, v: value_picks, m: market rows}
 async function loadLearn(){
   if ($("#learn").dataset.ok) return;
@@ -5509,7 +5523,7 @@ async function openStock(code){
   if (/^00\d{2,4}[A-Z]?$/.test(code) && typeof openDetail == "function" && S && S.find(e => e.id == code)) return openDetail(code);
   $("#dlg").innerHTML = `<div class="dhd" style="background:linear-gradient(135deg,#1E3FAE,#2F5BEA)"><i class="grab"></i><button class="x" onclick="closeDetail()" aria-label="關閉">✕</button><div><h2>${code}</h2><p>載入中…</p></div></div><div class="dbd" style="display:block"><div class="sk" style="height:320px"></div></div>`;
   $("#ov").classList.add("on"); document.body.style.overflow = "hidden"; $("#dlg").scrollTop = 0; $("#dlg").classList.add("skw");
-  let d = null; try { d = await fetch(`data/stk/${code}.json?` + Date.now()).then(r => r.ok ? r.json() : null); } catch (e) {}
+  let d = null; try { d = await dfetch(`data/stk/${code}.json`).then(r => r.ok ? r.json() : null); } catch (e) {}
   await loadProf();
   if (!d) { const p = PROF[code]; $("#dlg").querySelector(".dbd").innerHTML = `<div class="box">${p ? profHTML(code) : `<p class="mknote">查無「${esc(code)}」的個股資料（可能是 ETF、興櫃或剛上市）。</p>`}</div>`; $("#dlg").querySelector(".dhd h2").textContent = (p && p.name) || code; return; }
   SKP = {tab: "ov", d}; skRender();
@@ -8501,7 +8515,7 @@ function pnMD(d){ const x = new Date(d + "T00:00:00Z"); return `${x.getUTCMonth(
 function pnPrevWk(d){ const x = new Date(d + "T00:00:00Z"); do { x.setUTCDate(x.getUTCDate() - 1); } while (x.getUTCDay() == 0 || x.getUTCDay() == 6); return x.toISOString().slice(0, 10); }
 async function pnPx(id){
   PFNP = PFNP || {};
-  if (!PFNP[id]) PFNP[id] = fetch(`data/prices/${id}.json`).then(r => r.ok ? r.json() : []).catch(() => []);
+  if (!PFNP[id]) PFNP[id] = dfetch(`data/prices/${id}.json`).then(r => r.ok ? r.json() : []).catch(() => []);
   return PFNP[id];
 }
 function pnFill(px, ex, cash){                // 填息:除息前一天收盤 → 除息後第幾個交易日收盤漲回去
@@ -8512,7 +8526,7 @@ function pnFill(px, ex, cash){                // 填息:除息前一天收盤 �
   return {pre: pre[4], now, n: aft.length, day: i >= 0 ? i + 1 : null, need: pre[4] - now, prog};
 }
 async function pnBuild(){
-  if (!PFNU) PFNU = fetch("data/upcoming.json?" + Date.now()).then(r => r.ok ? r.json() : []).catch(() => []);
+  if (!PFNU) PFNU = dfetch("data/upcoming.json").then(r => r.ok ? r.json() : []).catch(() => []);
   const U = await PFNU || [], td = pnToday(), L = [], sch = schedule().items;
   await Promise.all(PF.map(p => loadDV(p.id)));
   for (const p of PF) {
