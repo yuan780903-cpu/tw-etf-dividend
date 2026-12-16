@@ -5,6 +5,7 @@
 網站「🩺 資料健康」面板會讀 health.json;任何一項 error 會在網頁頂端提醒
 """
 import json, os, sys, subprocess, datetime as dt
+import time; os.environ["TZ"] = "Asia/Taipei"; time.tzset()      # 一律用台灣日期(雲端存檔步驟是 UTC,凌晨到 8 點會差一天)
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import fetch_history as fh
 DATA = fh.DATA; ROOT = os.path.dirname(DATA)

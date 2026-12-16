@@ -1,6 +1,7 @@
 """✅ 官方數字核對(每次雲端更新最後由 validate.py 呼叫):重新抓官方公布值,逐檔和網站上的數字比對
 回傳 [{name 項目, n 比對筆數, bad 不符筆數, status, msg 例子}] → health.json 的 off(網頁「🩺 資料健康」視窗顯示);抓不到官方資料就標「略過」,不算錯"""
 import json, os, sys, datetime as dt
+import time; os.environ["TZ"] = "Asia/Taipei"; time.tzset()      # 一律用台灣日期(雲端存檔步驟是 UTC,凌晨到 8 點會差一天)
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import fetch_history as fh, official
 DATA = fh.DATA; N = official.N; get = official.get
