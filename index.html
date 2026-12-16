@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.16.12">
+<meta name="app-version" content="v2026.12.16.13">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -1755,6 +1755,8 @@ button{-webkit-tap-highlight-color:transparent}
 .dp-box{border:2px solid #F3DFAE;background:linear-gradient(120deg,#FFFBF0,var(--panel))}:root[data-theme="dark"] .dp-box{background:linear-gradient(120deg,#2A2414,var(--panel));border-color:#4A3F20}.dp-one{font-size:15.5px;margin:6px 0}.dp-box ul{margin:6px 0;padding-left:4px;list-style:none;display:flex;flex-direction:column;gap:5px;font-size:14px;line-height:1.65}
 .sk-pdf{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:7px 12px;font-weight:800;cursor:pointer}
 @media(max-width:800px){.cpt summary{grid-template-columns:24px minmax(0,1fr) 110px;}.cpt-bar{display:none}.cpt summary .cpt-v:last-child{grid-column:2/-1}.ptt-2{grid-template-columns:1fr}.cal-e{grid-template-columns:46px 40px 1fr}}
+.wr-r{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0}.wr-r label,.wr-c label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;min-width:0}.wr-r select,.wr-r input,.wr-c input:not([type=file]){width:100%;max-width:100%;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel);color:var(--ink)}.wr-r input[type=color]{padding:4px}.wr .bk-l{max-width:none}.wr-c textarea{width:100%;font-size:16px;margin:0}.wr-c{display:grid;gap:10px}.wr-b summary{cursor:pointer;font-weight:800;padding:8px 0}.wr-pv{margin-top:8px;border:1px solid var(--line);width:794px;overflow:hidden}#wrV{overflow:hidden}#wrPr{position:absolute;left:-3000px;top:0;width:794px}.wr [hidden]{display:none!important}
+@media print{body.print-wr>*:not(#wrPr){display:none!important}body.print-wr{margin:0!important;padding:0!important;background:#fff!important}body.print-wr #wrPr{position:static;display:block!important}}
 @media print{body.print-sk>*:not(#ov){display:none!important}body.print-sk #ov{position:static!important;background:none!important;display:block!important;padding:0!important}body.print-sk #dlg{position:static!important;max-height:none!important;overflow:visible!important;box-shadow:none!important;width:100%!important;transform:none!important}
   body.print-sk .sk-act,body.print-sk .x,body.print-sk .grab,body.print-sk .sk-tabs,body.print-sk #glFab,body.print-sk .bp-px{display:none!important}body.print-sk .box{break-inside:avoid}}
 /* ===== 三大法人卡片 ===== */
@@ -2127,7 +2129,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.12</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.13</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2255,7 +2257,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.12</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.13</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -6965,7 +6967,8 @@ function hcCheck(h, D, td){
     if (nv && nv.prem >= 1) p("prem", "warn", `溢價 ${fmt(nv.prem, 2)}%，市價比淨值貴`);
     if (/[LR]$/.test(c)) p("lev", "warn", "槓桿／反向型 ETF，長期持有會有耗損，適合短期操作");
     if (e.aum && e.aum < 5e8) p("aum", "warn", `規模只有 ${fmt(e.aum / 1e8, 1)} 億元，規模過小可能被清算下市`);
-    if (a.ret1m != null && a.ret1m <= -10) p("m1", "warn", `近 1 個月跌 ${fmt(-a.ret1m, 1)}%`);
+    const fx = pe.fill && pe.fill[0] >= ago(30) ? +pe.fill[1] || 0 : 0, m1 = a.ret1m != null && fx && e.price ? ((e.price + fx) * (1 + a.ret1m / 100) / e.price - 1) * 100 : a.ret1m;   // 近一個月有除息:把配息加回來再判斷,避免除息當成下跌
+    if (m1 != null && m1 <= -10) p("m1", "warn", `近 1 個月跌 ${fmt(-m1, 1)}%${fx ? "（已加回配息）" : ""}`);
     if (pe.fill && pe.fill[3] == null && pe.fill[4] >= 20) p("fill", "info", `${md(pe.fill[0])} 除息後 ${pe.fill[4]} 個交易日還沒填息`);
     if (v.z == "昂貴") p("val", "info", "價位在自己的歷史昂貴區"); if (v.z == "便宜") p("val", "good", "價位在自己的歷史便宜區");
     if (a.ret3m != null && a.ret3m >= 10) p("m3", "good", `近 3 個月漲 ${fmt(a.ret3m, 1)}%`);
@@ -7069,7 +7072,7 @@ function renderPt(){
     </div>
     ${B ? `<div class="pt-vs ${R.total >= B.total ? "win" : "lose"}"><b>${R.total >= B.total ? "🏆 你贏過大盤" : "📉 暫時輸給大盤"}</b>：如果同樣的錢、同樣的時間都拿去買 0050（含配息），現在總損益是 <b class="${cls(B.total)}">${B.total >= 0 ? "+" : ""}${M(B.total)}</b>${B.x != null && !short ? `、年化 ${sgn(B.x * 100, 2)}%` : ""}；你是 <b class="${cls(R.total)}">${R.total >= 0 ? "+" : ""}${M(R.total)}</b>，差 ${M(Math.abs(R.total - B.total))}。</div>` : ""}
     <div id="ptHc"></div>
-    <div class="pt-act"><button id="ptAdd" class="ok">＋ 新增交易</button><button id="ptBk">🔗 匯入證券戶</button><button id="ptCsv">⬇️ 匯出 CSV</button><label class="pt-up">⬆️ 還原匯出的 CSV<input type="file" id="ptFile" accept=".csv,text/csv" hidden></label>
+    <div class="pt-act"><button id="ptAdd" class="ok">＋ 新增交易</button><button id="ptBk">🔗 匯入證券戶</button><button id="ptWr">📄 客戶週報</button><button id="ptCsv">⬇️ 匯出 CSV</button><label class="pt-up">⬆️ 還原匯出的 CSV<input type="file" id="ptFile" accept=".csv,text/csv" hidden></label>
       <label class="pt-fee">手續費折扣 <select id="ptDisc">${[1, .8, .65, .6, .5, .38, .28, .2].map(v => `<option value="${v}" ${PTFEE.disc == v ? "selected" : ""}>${v == 1 ? "不打折" : (v * 10).toFixed(v * 10 % 1 ? 1 : 0) + " 折"}</option>`).join("")}</select></label></div>
     <div id="ptForm"></div>
     ${R.H.length ? `<div class="pt-2"><div><h3 class="mm-h3">📦 目前持股</h3><div class="gx-tw" style="max-height:none"><table class="gx-tb pt-tb"><thead><tr><th>股票</th><th>股數</th><th>平均成本</th><th>現價</th><th>市值</th><th>未實現損益</th><th>已實現</th><th>股利</th></tr></thead><tbody>
@@ -7082,7 +7085,7 @@ function renderPt(){
   const b = (id, f) => { const e = $("#" + id); if (e) e.onclick = f; };
   b("ptAdd", () => ptForm()); b("ptImp", () => { const td = new Date().toISOString().slice(0, 10);
     hold.forEach(c => PTX.push({id: Date.now().toString(36) + c, d: td, c, t: "buy", sh: Math.round(+HOLD[c].lots * 1000), px: +HOLD[c].cost, fee: 0, tax: 0, note: "由自選股持股匯入（買進日以今天代替，可修改）"})); ptSave(); renderPt(); toast(`已匯入 ${hold.length} 檔`, 1400); });
-  b("ptCsv", ptExport); b("ptBk", bkOpen);
+  b("ptCsv", ptExport); b("ptBk", bkOpen); b("ptWr", wrOpen);
   $("#ptFile").onchange = e => { const f = e.target.files[0]; if (f) f.text().then(ptImport); };
   $("#ptDisc").onchange = e => { PTFEE.disc = +e.target.value; ptSave(); };
   host.querySelectorAll("[data-del]").forEach(x => x.onclick = () => { if (!confirm("刪除這筆交易？")) return; PTX = PTX.filter(t => t.id != x.dataset.del); ptSave(); renderPt(); });
@@ -7216,6 +7219,169 @@ function bkPaint(){
     pick.forEach((r, i) => { const o = old.find(t => t.c == r.c); PTX.push({id: Date.now().toString(36) + "k" + i, d: o ? o.d : td, c: r.c, t: "buy", sh: r.sh, px: +(r.px || ptPx(r.c) || 0).toFixed(4), amt: 0, fee: 0, tax: 0, note: `由${b}庫存匯入${o ? "" : "（買進日以匯入日代替）"}`, src: tag}); });
     BKX = null; ptSave(); renderPt(); toast(`已更新 ${pick.length} 檔`, 1800); if (BKQ.length) bkNext();
   };
+}
+
+/* ================= 📄 客戶週報(投資組合頁):wrModel 算數字、wrFlow 排 A4(持股多自動加頁)、wrCard 排圖卡 1080×1350 =================
+   客戶名單與品牌設定只存這台裝置(bfy_wr,刻意不放進 SYNCK);近期除息:ETF 用 data/dividends、股票用 Yahoo 除息事件(pf_events 只收今天以後的) */
+const wrE = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const wrN = (n, d = 0) => n == null || isNaN(n) ? "—" : Number(n).toLocaleString("zh-TW", {minimumFractionDigits: d, maximumFractionDigits: d});
+const wrS = (n, d = 0, u = "") => n == null || isNaN(n) ? "—" : (n > 0 ? "+" : n < 0 ? "−" : "") + wrN(Math.abs(n), d) + u;
+const wrC = n => n > 0 ? "up" : n < 0 ? "dn" : "";
+const wrMD = d => +d.slice(5, 7) + "/" + +d.slice(8, 10), wrW = d => "日一二三四五六"[new Date(d + "T00:00:00Z").getUTCDay()];
+const wrAt = (rows, d) => { let r = null; for (const x of rows) if (x[0] <= d) r = x; else break; return r; };
+function wrModel({base, end, hold, px, D}){          // base=上週最後交易日,end=本週最後交易日;hold=[{c,sh}];px={代號:[[日期,收盤]]}
+  const H = hold.map(h => {
+    const P = px[h.c], a = wrAt(P.r, base), b = wrAt(P.r, end), q = D.ch[h.c];
+    if (!a || !b) throw new Error(`${h.c} ${D.n(h.c)} 抓不到這段期間的收盤價，請稍後再試，或先從持股中移除`);
+    const div = +P.dv.filter(x => x[0] > base && x[0] <= end).reduce((s, x) => s + x[1], 0).toFixed(4);
+    return {c: h.c, sh: h.sh, n: D.n(h.c), ld: b[0] < end ? b[0] : "", a: a[1], b: b[1], div, pct: (b[1] + div - a[1]) / a[1] * 100, amt: (b[1] + div - a[1]) * h.sh, val: b[1] * h.sh, v0: a[1] * h.sh, f5: q ? q.f5 : null, t5: q ? q.t5 : null,
+      al: D.al(h)};
+  }).sort((x, y) => y.val - x.val);
+  const val = H.reduce((s, h) => s + h.val, 0), v0 = H.reduce((s, h) => s + h.v0, 0), amt = H.reduce((s, h) => s + h.amt, 0);
+  const T = D.turn.rows, iE = T.findIndex(r => r[0] == end), iB = T.findIndex(r => r[0] == base), wk = T.slice(iB + 1, iE + 1), pr = T.slice(iB - 19, iB + 1), av = (L) => L.reduce((s, r) => s + r[1], 0) / L.length;
+  const I = D.inst.twse.rows.filter(r => r[0] > base && r[0] <= end), sum = k => I.reduce((s, r) => s + r[k], 0);
+  const G = [["^GSPC", "美國標普 500"], ["^IXIC", "美國那斯達克"], ["^SOX", "美國費城半導體"], ["^N225", "日本日經 225"], ["TWD=X", "美元兌台幣"]].map(([k, n]) => { const r = (D.glob.idx[k] || D.glob.macro[k]).rows, a = wrAt(r, base), b = wrAt(r, end); return {n, v: b[1], d: b[0], pct: (b[1] / a[1] - 1) * 100}; });
+  const lim = new Date(Date.parse(end) + 7 * 864e5).toISOString().slice(0, 10), inN = d => d > end && d <= lim, mine = [];
+  for (const h of H) { const e = D.pf.e[h.c] || {}, s = (D.pf.sx || {})[h.c];
+    (e.ex || []).filter(x => inN(x[0])).forEach(x => mine.push([x[0], "", `${h.n} 除息`, `每股 ${x[1]} 元`])); (e.pay || []).filter(x => inN(x[0])).forEach(x => mine.push([x[0], "", `${h.n} 配息入帳`, `每股 ${x[1]} 元`]));
+    if (s && inN(s[0])) mine.push([s[0], "", `${h.n} 除${s[1]}`, s[2] ? `每股 ${(+s[2]).toFixed(2)} 元` : ""]); }
+  const pub = D.cal.ev.filter(e => inN(e.d) && !/^(🌐|💰)/u.test(e.n) && (/高/.test(e.imp) || /休市/.test(e.n))).map(e => [e.d, e.t, e.n.replace(/^\p{Extended_Pictographic}\s*|^[\u{1F1E6}-\u{1F1FF}]{2}\s*/gu, ""), e.c == "US" ? "美國" : "台灣"]);
+  return {base, end, from: wk[0][0], days: wk.length, H, val, amt, pct: amt / v0 * 100, ix: {a: T[iB][4], b: T[iE][4], pct: (T[iE][4] / T[iB][4] - 1) * 100, L: T.slice(iE - 59, iE + 1).map(r => [r[0], r[4]])}, turn: {wk: av(wk), pr: av(pr)},
+    inst: [["外資", sum(1)], ["投信", sum(2)], ["自營商", sum(3)]], G, ev: [...mine.map(x => [...x, 1]), ...pub.map(x => [...x, 0])].sort((a, b) => (a[0] + a[1]).localeCompare(b[0] + b[1])),
+    al: H.filter(h => h.al.length).sort((a, b) => b.al.some(x => x[1]) - a.al.some(x => x[1]))};
+}
+function wrPoints(M){
+  const w = [...M.H].sort((a, b) => Math.abs(b.amt) - Math.abs(a.amt))[0], d = M.pct - M.ix.pct, P = [];
+  P.push(`持股本週${M.amt < 0 ? "減少" : "增加"} <b>${wrN(Math.abs(M.amt))} 元</b>（${wrS(M.pct, 2, "%")}），同期加權指數 ${wrS(M.ix.pct, 2, "%")}，${Math.abs(d) < .3 ? "和大盤差不多" : `表現${d > 0 ? "優於" : "落後"}大盤 ${wrN(Math.abs(d), 1)} 個百分點`}。`);
+  P.push(`影響最大的是 <b>${wrE(w.n)}</b>，占這週變動的 ${wrN(Math.abs(w.amt) / M.H.reduce((s, h) => s + Math.abs(h.amt), 0) * 100)}%。`);
+  const n = M.al.length, m = M.ev.filter(e => e[4]).length;
+  P.push(`${n ? `<b>${n} 檔</b>持股有需要留意的變化` : "持股沒有出現需要留意的變化"}；未來 7 天${m ? `持股有 <b>${m} 件</b>除息或入帳` : "持股沒有除息或入帳"}。`);
+  return P;
+}
+function wrLine(L, w, h, col){
+  const v = L.map(x => x[1]), lo = Math.min(...v), hi = Math.max(...v), st = [500, 1000, 2000, 2500, 5000].find(s => (hi - lo) / s <= 4) || 10000, y0 = Math.floor(lo / st) * st, y1 = Math.ceil(hi / st) * st, l = 46, r = 62, t = 8, b = 20;
+  const X = i => l + i / (L.length - 1) * (w - l - r), Y = n => t + (y1 - n) / (y1 - y0) * (h - t - b); let g = "";
+  for (let n = y0; n <= y1; n += st) g += `<line x1="${l}" x2="${w - r}" y1="${Y(n)}" y2="${Y(n)}" stroke="#E3E6EC"/><text x="${l - 6}" y="${Y(n) + 4}" text-anchor="end">${wrN(n)}</text>`;
+  const ms = L.map((x, i) => [i, x[0]]).filter(([i, d]) => i && d.slice(0, 7) != L[i - 1][0].slice(0, 7)); ms.forEach(([i, d]) => g += `<text x="${X(i)}" y="${h - 4}" text-anchor="middle">${+d.slice(5, 7)} 月</text>`);
+  const e = L.length - 1; return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="加權指數近 60 個交易日走勢">${g}<polyline fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" points="${L.map((x, i) => X(i).toFixed(1) + "," + Y(x[1]).toFixed(1)).join(" ")}"/><circle cx="${X(e)}" cy="${Y(v[e])}" r="4.5" fill="${col}" stroke="#fff" stroke-width="2"/><text class="v" x="${X(e) + 9}" y="${Y(v[e]) + 4}">${wrN(v[e])}</text></svg>`;
+}
+const wrBars = (A, u) => { const m = Math.max(...A.map(x => Math.abs(x[1]))) || 1; return `<table class="bars">${A.map(([n, v]) => `<tr><td>${n}</td><td class="bx"><i class="${v < 0 ? "dnb" : "upb"}" style="${v < 0 ? "right" : "left"}:50%;width:${Math.abs(v) / m * 49}%"></i></td><td class="r ${wrC(v)}">${wrS(v, 0, u)}</td></tr>`).join("")}</table>`; };
+const wrCSS = c => `*{box-sizing:border-box;margin:0;padding:0}.wrR{line-height:normal;letter-spacing:normal;text-align:left;font-size:16px;font-weight:400;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:#1C2433;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-variant-numeric:tabular-nums}
+.pg{width:794px;height:1122px;padding:44px 52px 40px;position:relative;background:#fff;overflow:hidden;page-break-after:always}.pg:last-child{page-break-after:auto}
+.hd{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:3px solid ${c}}.lg{width:40px;height:40px;border-radius:10px;background:${c};color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center}.lg img{width:100%;height:100%;object-fit:contain;border-radius:10px}.hd b{font-size:17px}.hd span{margin-left:auto;text-align:right;font-size:12.5px;color:#5B6577;line-height:1.6}
+h1{font-size:29px;margin:24px 0 4px;letter-spacing:.5px}.sub{color:#5B6577;font-size:13.5px}h2{font-size:17px;margin:25px 0 10px}h2 small{font-weight:400;font-size:12px;color:#5B6577;margin-left:6px}
+.pt{margin:17px 0 0;list-style:none;display:grid;gap:9px}.pt li{font-size:15px;line-height:1.65;padding-left:15px;position:relative}.pt li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:${c}}
+.k{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.k div{background:#F4F6FA;border-radius:12px;padding:14px 16px}.k small{display:block;font-size:12.5px;color:#5B6577}.k b{display:block;font-size:24px;margin-top:3px}.k em{font-style:normal;font-size:12.5px;color:#5B6577}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{font-size:12px;color:#5B6577;font-weight:600;text-align:right;padding:7px 6px;border-bottom:1.5px solid #CDD3DE;white-space:nowrap}td{padding:9px 6px;border-bottom:1px solid #E8EBF1;text-align:right;white-space:nowrap}th:first-child,td:first-child,.l{text-align:left}td small{color:#5B6577;font-size:11.5px;display:block}.up{color:#C8202F}.dn{color:#0B7A45}.r{text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}.bars td{border:0;padding:6px 4px}.bars td:first-child{width:54px}.bars .r{width:74px;font-weight:700}.bx{position:relative}.bx:before{content:"";position:absolute;left:50%;top:2px;bottom:2px;width:1px;background:#AAB2C0}.bx i{position:absolute;top:9px;height:12px}.upb{background:#D9404C;border-radius:0 4px 4px 0}.dnb{background:#2B9A63;border-radius:4px 0 0 4px}
+svg text{font-size:11px;fill:#5B6577;font-family:inherit}svg .v{font-size:13px;font-weight:700;fill:#1C2433}
+.al{display:grid;gap:8px}.al div{display:grid;grid-template-columns:62px 178px 1fr;gap:10px;align-items:start;font-size:13.5px;line-height:1.6;border-bottom:1px solid #E8EBF1;padding-bottom:8px}.tg{font-size:12px;font-weight:700;border-radius:6px;padding:2px 0;text-align:center}.tg.b{background:#FBE3E5;color:#A81522}.tg.w{background:#FFF0D2;color:#7A4B00}
+.ev td{padding:7px 6px}.ev .m td{background:#F4F6FA;font-weight:700}.ft{position:absolute;left:52px;right:52px;bottom:26px;border-top:1px solid #E3E6EC;padding-top:9px;font-size:10.8px;line-height:1.65;color:#5B6577}.note{font-size:12px;color:#5B6577;line-height:1.65;margin-top:8px}`;
+const wrLogo = B => `<div class="lg">${B.logo ? `<img src="${B.logo}">` : wrE((B.name || "週")[0])}</div>`;
+function wrFlow(root, M, B){                // root:寬 794 的容器(要在畫面上才量得到高度);一塊一塊放,超過一頁就換頁
+  const rg = `${M.end.slice(0, 4)}/${wrMD(M.from)}～${wrMD(M.end)}`, dv = M.H.filter(h => h.div), mk = (t, h, c) => { const e = document.createElement(t); if (c) e.className = c; e.innerHTML = h || ""; return e; };
+  const hd = `<div class="hd">${wrLogo(B)}<b>${wrE(B.name)}</b><span>${wrE(B.contact)}<br>${wrE(B.tel)}</span></div>`, P = []; let pg;
+  const page = () => { pg = mk("section", hd, "pg"); root.append(pg); P.push(pg); return pg; }, over = (e, more = 0) => e.getBoundingClientRect().bottom - pg.getBoundingClientRect().top + more > 1056;
+  const block = (h, more) => { const t = mk("div", h); pg.append(t); if (over(t, more)) { t.remove(); page().append(t); } };
+  const list = (A, box, row) => { let b = box(), n = 0; pg.append(b); A.forEach(h => { const r = row(h); b.append(r); n++; if (n > 1 && over(r)) { r.remove(); page(); b = box(); b.style.marginTop = "22px"; pg.append(b); b.append(r); n = 1; } }); };
+  page(); block(`<h1>每週持股報告</h1><div class="sub">${wrE(B.client)}　｜　${rg}（${M.days} 個交易日）</div>
+<ul class="pt">${wrPoints(M).map(x => `<li>${x}</li>`).join("")}</ul>
+<div class="k"><div><small>持股市值</small><b>${wrN(M.val)}</b><em>元，${M.H.length} 檔</em></div><div><small>本週增減（含息）</small><b class="${wrC(M.amt)}">${wrS(M.amt)}</b><em>${wrS(M.pct, 2, "%")}</em></div><div><small>加權指數</small><b class="${wrC(M.ix.pct)}">${wrS(M.ix.pct, 2, "%")}</b><em>${wrN(M.ix.b, 2)} 點</em></div></div>`);
+  block(`<h2>持股明細 <small>依市值排序</small></h2>`, 90);
+  list(M.H, () => mk("table", `<tr><th>股票</th><th>市值占比</th><th>收盤價</th><th>本週漲跌</th><th>影響金額（元）</th><th>外資（張）</th><th>投信（張）</th></tr>`), h => { const t = mk("tbody", `<tr><td><b>${wrE(h.n)}</b><small>${h.c}・${wrN(h.sh)} 股</small></td><td>${wrN(h.val / M.val * 100, 1)}%</td><td>${wrN(h.b, h.b < 100 ? 2 : 1)}</td><td class="${wrC(h.pct)}"><b>${wrS(h.pct, 2, "%")}</b></td><td class="${wrC(h.amt)}">${wrS(h.amt)}</td><td>${wrS(h.f5)}</td><td>${wrS(h.t5)}</td></tr>`); return t; });
+  block(`<p class="note">外資、投信為近 5 個交易日買賣超合計。${dv.length ? `本週除息已加回計算：${dv.map(h => `${wrE(h.n)}每股 ${h.div} 元`).join("、")}。` : ""}漲跌以 ${wrMD(M.base)} 收盤價為基準；加權指數不含股息。${M.H.filter(h => h.ld).map(h => `${wrE(h.n)}以 ${wrMD(h.ld)} 最後成交價計算。`).join("")}</p>`); block(`<h2>需要留意的持股</h2>`, 60);
+  if (M.al.length) list(M.al, () => mk("div", "", "al"), h => { const b = h.al.some(x => x[1]); return mk("div", `<span class="tg ${b ? "b" : "w"}">${b ? "要留意" : "觀察"}</span><b>${wrE(h.n)} ${h.c}</b><span>${h.al.map(x => wrE(x[2])).join("；")}</span>`); }); else block(`<p class="note">依公開資料檢查，沒有出現需要留意的項目。</p>`);
+  page(); pg.insertAdjacentHTML("beforeend", `<h2 style="margin-top:22px">大盤走勢 <small>加權指數，近 60 個交易日</small></h2>${wrLine(M.ix.L, 690, 196, B.color)}
+<p class="note">本週平均每日成交 ${wrN(M.turn.wk)} 億元，比前 20 個交易日平均（${wrN(M.turn.pr)} 億元）${M.turn.wk >= M.turn.pr ? "多" : "少"} ${wrN(Math.abs(M.turn.wk / M.turn.pr - 1) * 100)}%。</p>
+<div class="two"><div><h2>三大法人買賣超 <small>本週合計，億元</small></h2>${wrBars(M.inst, "")}</div><div><h2>國際市場 <small>同期漲跌</small></h2><table>${M.G.map(g => `<tr><td style="padding:6px">${g.n}</td><td style="padding:6px">${wrN(g.v, 2)}</td><td style="padding:6px" class="${wrC(g.pct)}"><b>${wrS(g.pct, 2, "%")}</b></td></tr>`).join("")}</table></div></div>
+<h2>未來 7 天行事曆 ${M.ev.some(e => e[4]) ? "<small>底色標示的是你的持股</small>" : ""}</h2><table class="ev">${M.ev.slice(0, 11).map(e => `<tr class="${e[4] ? "m" : ""}"><td style="width:104px">${wrMD(e[0])}（${wrW(e[0])}）</td><td class="l" style="width:62px">${e[1] || ""}</td><td class="l">${wrE(e[2])}</td><td>${wrE(e[3])}</td></tr>`).join("") || `<tr><td>沒有重要事件</td></tr>`}</table>`);
+  P.forEach((p, i) => p.append(mk("div", `第 ${i + 1} 頁，共 ${P.length} 頁`+(i == P.length - 1 ? `　｜　資料來源：臺灣證券交易所、證券櫃檯買賣中心、公開資訊觀測站、FinMind、Yahoo Finance（截至 ${wrMD(M.end)}）。<br>美國市場以台北時間當日可取得的最近收盤計算。「要留意」指出現處置、外資投信同賣、營收年減逾 20% 等情形；「觀察」為單一較輕的變化。本報告不構成投資建議，過去表現不代表未來。` : "　｜　本報告由公開資料自動整理，不構成投資建議，也不代表應該買進或賣出。"), "ft")));
+  return P.length;
+}
+function wrCard(M, B){
+  return `<style>${wrCSS(B.color)}.c{background:#fff;width:1080px;height:1350px;padding:64px 68px;position:relative}.c .hd{gap:20px;padding-bottom:26px;border-width:5px}.c .lg{width:76px;height:76px;font-size:38px;border-radius:18px}.c .hd b{font-size:34px}.c .hd span{font-size:25px}
+h1{font-size:58px;margin:34px 0 4px}.c .sub{font-size:29px}.big{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:28px 0 10px}.big div{background:#F4F6FA;border-radius:26px;padding:20px 34px}.big small{font-size:28px;color:#5B6577;display:block}.big b{font-size:72px;line-height:1.25}
+.c table{font-size:33px}.c td{padding:13px 8px}.c td small{font-size:24px}.c .nx{margin-top:24px;font-size:28px;line-height:1.6}.c .ft{left:68px;right:68px;bottom:42px;font-size:22px;padding-top:18px}</style><div class="wrR"><div class="c"><div class="hd">${wrLogo(B)}<b>${wrE(B.name)}</b><span>${wrE(B.contact)}</span></div><h1>本週持股重點</h1><div class="sub">${wrMD(M.from)}～${wrMD(M.end)}，共 ${M.H.length} 檔${M.H.length > 5 ? "，列出市值前 5 檔" : ""}</div>
+<div class="big"><div><small>我的持股（含息）</small><b class="${wrC(M.pct)}">${wrS(M.pct, 2, "%")}</b></div><div><small>加權指數</small><b class="${wrC(M.ix.pct)}">${wrS(M.ix.pct, 2, "%")}</b></div></div>
+<table>${M.H.slice(0, 5).map(h => { const b = h.al.some(x => x[1]); return `<tr><td><b>${wrE(h.n)}</b><small>${h.c}</small></td><td style="width:170px">${h.al.length ? `<span class="tg ${b ? "b" : "w"}" style="font-size:25px;padding:6px 16px;border-radius:12px">${b ? "要留意" : "觀察"}</span>` : ""}</td><td class="${wrC(h.pct)}" style="width:220px"><b>${wrS(h.pct, 2, "%")}</b></td></tr>`; }).join("")}</table>
+<div class="nx"><b>未來 7 天：</b>${M.ev.slice().sort((a, b) => b[4] - a[4]).slice(0, 3).map(e => `${wrMD(e[0])} ${wrE(e[2])}`).join("、") || "沒有重要事件"}</div><div class="ft">公開資料自動整理，不構成投資建議。圖卡不顯示張數與金額。</div></div></div>`;
+}
+/* --- 資料:收盤價與除息、健檢警示 --- */
+const WRD = {};                             // 代號 → {r:[[日期,收盤]], dv:[[除息日,現金]]}
+async function wrPx(c){
+  if (WRD[c]) return WRD[c];
+  if (HCD.etf[c]) { const [p, d] = await Promise.all([`prices/${c}`, `dividends/${c}`].map(getJ)); if (p && p.length) return WRD[c] = {r: p.slice(-80).map(x => [x[0], x[4]]), dv: (d || []).filter(x => x.ex && x.cash).map(x => [x.ex, +x.cash])}; }
+  const ds = t => new Date((t + 28800) * 1000).toISOString().slice(0, 10);
+  for (const s of ["TW", "TWO"]) try { const x = (await yc(`${c}.${s}`, "range=3mo&interval=1d&events=div")).chart.result[0], q = x.indicators.quote[0].close, r = x.timestamp.map((t, i) => [ds(t), q[i] == null ? null : +q[i].toFixed(2)]).filter(v => v[1] > 0);
+    if (r.length > 5) return WRD[c] = {r, dv: Object.values((x.events || {}).dividends || {}).map(v => [ds(v.date), +v.amount.toFixed(2)])}; } catch (e) {}
+  const B = await skBars(c); if (!B.length) return {r: [], dv: []};
+  return {r: B.map(b => [b.d, b.c]), dv: [], nodv: 1};
+}
+async function wrBuild(hold, per){
+  const D = await hcData(), [pf, turn, inst, glob, cal] = await Promise.all(["pf_events", "turnover", "inst_hist", "global", "calendar"].map(getJ)); await loadNames();
+  if (!turn || !inst || !glob || !cal || !pf) throw new Error("資料載入失敗，請檢查網路後再試一次");
+  const px = {}; for (let i = 0; i < hold.length; i += 6) await Promise.all(hold.slice(i, i + 6).map(async h => px[h.c] = await wrPx(h.c)));
+  const T = turn.rows, iE = T.length - 1, end = T[iE][0], mon = new Date(Date.parse(end) - (new Date(end + "T00:00:00Z").getUTCDay() + 6) % 7 * 864e5).toISOString().slice(0, 10), base = per == "w" ? T.filter(r => r[0] < mon).pop()[0] : T[iE - 5][0];
+  const M = wrModel({base, end, hold, px, D: {pf, turn, inst, glob, cal, ch: D.ch, n: ptName, al: h => ((hcCheck(h, D, end) || {L: []}).L).filter(x => (x.lv == "bad" || x.lv == "warn") && !x.k.startsWith("day")).map(x => [x.k, x.lv == "bad" ? 1 : 0, x.t])}});
+  M.nodv = hold.filter(h => px[h.c].nodv).map(h => h.c); return M;
+}
+/* --- 介面 --- */
+let WR = null, WRM = null;                  // WR={b:品牌, cl:[{id,n,h:[[代號,股數]]}]}
+const wrLoad = () => { let x = {}; try { x = JSON.parse(LS.g("bfy_wr") || "{}"); } catch (e) {} WR = {b: {name: "", contact: "", tel: "", color: "#1F4E9E", logo: "", ...x.b}, cl: Array.isArray(x.cl) ? x.cl : []}; if (!/^#[0-9a-f]{6}$/i.test(WR.b.color)) WR.b.color = "#1F4E9E"; if (!/^data:image\/[a-z+]+;base64,[A-Za-z0-9+/=]+$/.test(WR.b.logo)) WR.b.logo = ""; };
+const wrSave = () => { try { localStorage.setItem("bfy_wr", JSON.stringify(WR)); return true; } catch (e) { toast("裝置空間不足，沒有存成功", 2500); return false; } };
+const wrBr = who => ({...WR.b, name: WR.b.name || "巴菲遠不負責任財富系統", client: who});
+function wrParse(T){                        // 二維表 → [[代號,股數]];沿用證券戶匯入的辨識,另外支援沒有標題列
+  const keep = BKX; BKX = {N: {}, R: {}, T, M: null}; NAMES.forEach(n => { BKX.N[n[0]] = n[1]; BKX.R[n[1].replace(/\s|\*/g, "")] = n[0]; });
+  try { const M = BKX.M = bkGuess(T); if (M.s < 0) { const w = Math.max(...T.map(r => r.length)), ok = i => i != M.c && T.filter(r => bkNum(r[i]) > 0).length >= T.length / 2; M.s = [...Array(w).keys()].find(i => i > M.c && ok(i)) ?? [...Array(w).keys()].find(ok) ?? -1; }
+    const L = bkRows().rows.map(r => [r.c, r.sh]); return {L, miss: T.length - (M.h + 1) - T.filter((r, i) => i > M.h && r.some(x => bkCode(x))).length}; } finally { BKX = keep; }
+}
+const wrTxt = h => h.map(([c, s]) => `${c}\t${ptName(c)}\t${s}`).join("\n");
+async function wrOpen(){
+  const f = $("#ptForm"); if (f.querySelector(".wr")) { f.innerHTML = ""; return; } BKX = null; await loadNames(); wrLoad(); WRM = null;
+  const mine = ptCalc().H.map(h => ({c: h.c, sh: h.sh})), b = WR.b, inp = (k, l, p) => `<label class="bk-l">${l}<input data-b="${k}" value="${esc(b[k])}" placeholder="${p}"></label>`;
+  f.innerHTML = `<div class="bk wr"><h3 class="mm-h3">📄 客戶週報</h3><p class="bk-p">選好對象就能產生 A4 報告和手機圖卡。<b>客戶名單只存在這台裝置，不會上傳，也不會跟著會員同步。</b>清除瀏覽器資料會一起刪掉，請定期備份。</p>
+    <div class="wr-r"><label>報告對象<select id="wrW"></select></label><label>期間<select id="wrD"><option value="5">最近 5 個交易日</option><option value="w">本週一到現在</option></select></label></div>
+    <div id="wrC"></div>
+    <details class="wr-b" ${b.name ? "" : "open"}><summary>品牌設定</summary><div class="wr-r">${inp("name", "品牌名稱", "巴菲遠不負責任財富系統")}${inp("contact", "服務人員", "服務人員：姓名")}${inp("tel", "聯絡電話", "聯絡電話：0900-000-000")}<label class="bk-l">主色<input type="color" data-b="color" value="${esc(b.color)}"></label></div>
+      <div class="pt-act"><label class="pt-up">選擇 Logo 圖片<input type="file" id="wrLg" accept="image/*" hidden></label><button id="wrLx" ${b.logo ? "" : "hidden"}>移除 Logo</button></div></details>
+    <div class="pt-act"><button class="ok" id="wrGo">產生預覽</button><button id="wrPdf" hidden>列印／存成 PDF</button><button id="wrImg" hidden>下載圖卡</button><button id="wrBk">備份客戶名單</button><label class="pt-up">還原名單<input type="file" id="wrRs" accept=".json" hidden></label><button id="wrX">關閉</button></div>
+    <p class="bk-p" id="wrS" role="status"></p><div id="wrV"></div></div>`;
+  let cur = mine.length ? "me" : WR.cl[0] ? WR.cl[0].id : "new";
+  const sel = $("#wrW"), clear = () => { WRM = null; $("#wrV").innerHTML = ""; $("#wrS").textContent = ""; $("#wrPdf").hidden = $("#wrImg").hidden = true; };
+  const paint = () => { clear(); sel.innerHTML = `<option value="me">我的投資組合（${mine.length} 檔）</option>${WR.cl.map(c => `<option value="${c.id}">${esc(c.n)}（${c.h.length} 檔）</option>`).join("")}<option value="new">＋ 新增客戶</option>`; sel.value = cur;
+    const c = WR.cl.find(x => x.id == cur); $("#wrC").innerHTML = cur == "me" ? "" : `<div class="wr-c"><label class="bk-l">客戶稱呼<input id="wrN" value="${esc(c ? c.n : "")}" placeholder="例如：王先生"></label><label class="bk-l">持股，一行一檔：代號和股數，也可以貼上券商庫存表格<textarea id="wrT" rows="5" placeholder="2330 1000&#10;0056 5000">${esc(c ? wrTxt(c.h) : "")}</textarea></label>
+      <div class="pt-act"><button class="ok" id="wrOk">儲存客戶</button><label class="pt-up">從檔案讀取<input type="file" id="wrF" accept=".csv,.txt,.xlsx,.htm,.html" hidden></label>${c ? `<button id="wrDel">刪除客戶</button>` : ""}</div></div>`;
+    if (cur == "me") return;
+    $("#wrF").onchange = async e => { const x = e.target.files[0]; e.target.value = ""; if (x) try { const r = wrParse(await bkRead(x)); if (!r.L.length) throw new Error("沒有讀到持股"); $("#wrT").value = wrTxt(r.L); toast(`讀到 ${r.L.length} 檔，請核對後儲存`, 2200); } catch (z) { toast(z.message, 3000); } };
+    $("#wrOk").onclick = () => save(); const d = $("#wrDel"); if (d) d.onclick = () => { if (!confirm(`刪除「${c.n}」的持股資料？刪除後無法復原。`)) return; WR.cl = WR.cl.filter(x => x != c); wrSave(); cur = mine.length ? "me" : WR.cl[0] ? WR.cl[0].id : "new"; paint(); }; };
+  const save = quiet => { const n = $("#wrN").value.trim(), T = $("#wrT").value.trim() ? bkText($("#wrT").value) : [], r = T.length ? wrParse(T) : {L: []}; if (!n) { toast("請填客戶稱呼", 1800); return null; } if (!r.L.length) { toast("沒有讀到持股，請一行填一檔：代號和股數", 2600); return null; }
+    let c = WR.cl.find(x => x.id == cur); if (!c) WR.cl.push(c = {id: "c" + Date.now().toString(36)}); c.n = n; c.h = r.L; if (!wrSave()) return null; cur = c.id; paint(); if (r.miss > 0) toast(`已儲存 ${r.L.length} 檔，有 ${r.miss} 行看不懂，沒有存進去`, 3500); else if (!quiet) toast(`已儲存 ${r.L.length} 檔`, 1500); return c; };
+  sel.onchange = () => { cur = sel.value; paint(); }; $("#wrD").onchange = clear; paint();
+  f.querySelectorAll("[data-b]").forEach(x => x.onchange = () => { WR.b[x.dataset.b] = x.value.trim(); wrSave(); if (WRM) show(); });
+  $("#wrLg").onchange = async e => { const x = e.target.files[0]; e.target.value = ""; if (!x) return; try { const im = await createImageBitmap(x), k = Math.min(1, 240 / Math.max(im.width, im.height)), cv = document.createElement("canvas"); cv.width = im.width * k; cv.height = im.height * k; cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); WR.b.logo = cv.toDataURL("image/png"); wrSave(); $("#wrLx").hidden = false; if (WRM) show(); toast("已套用 Logo", 1400); } catch (z) { toast("這張圖片讀不出來，請改用 PNG 或 JPG", 2400); } };
+  $("#wrLx").onclick = () => { WR.b.logo = ""; wrSave(); $("#wrLx").hidden = true; if (WRM) show(); };
+  $("#wrBk").onclick = () => skSave(new Blob([JSON.stringify({type: "bfy-weekly", ...WR})], {type: "application/json"}), `客戶週報名單備份_${new Date().toLocaleDateString("sv", {timeZone: "Asia/Taipei"})}.json`);
+  $("#wrRs").onchange = async e => { const x = e.target.files[0]; e.target.value = ""; if (!x) return; try { const j = JSON.parse(await x.text()), ok = j.type == "bfy-weekly" && Array.isArray(j.cl); if (!ok) throw 0; const cl = j.cl.filter(c => c && c.n && Array.isArray(c.h)).map((c, i) => ({id: "r" + Date.now().toString(36) + i, n: String(c.n).slice(0, 40), h: c.h.filter(h => /^[0-9A-Z]{4,7}$/.test(h[0]) && +h[1] > 0).map(h => [h[0], +h[1]])}));
+      if (WR.cl.length && !confirm(`目前有 ${WR.cl.length} 位客戶，要換成備份裡的 ${cl.length} 位嗎？`)) return; LS.s("bfy_wr", JSON.stringify({b: j.b, cl})); f.innerHTML = ""; wrOpen(); toast(`已還原 ${cl.length} 位客戶`, 1800); } catch (z) { toast("這不是客戶週報的備份檔", 2400); } };
+  $("#wrX").onclick = () => f.innerHTML = "";
+  const show = () => { const v = $("#wrV"), {M, who} = WRM; v.innerHTML = ""; const o = document.createElement("div"); o.className = "wr-pv"; v.append(o); const n = wrMount(o, M, wrBr(who)); o.style.zoom = Math.min(1, v.clientWidth / 794); $("#wrPdf").hidden = $("#wrImg").hidden = false;
+    $("#wrS").textContent = `${wrMD(M.from)}～${wrMD(M.end)}，${M.H.length} 檔，共 ${n} 頁。${M.nodv.length ? `${M.nodv.join("、")} 沒有取得除息資料，請自行確認這段期間有沒有除息。` : ""}`; };
+  $("#wrGo").onclick = async () => { let who = "我的投資組合", hold = mine; if (cur != "me") { const c = save(true); if (!c) return; who = c.n; hold = c.h.map(([c, sh]) => ({c, sh})); } if (!hold.length) return toast("投資組合還沒有持股", 1800);
+    const g = $("#wrGo"); g.disabled = true; $("#wrS").textContent = "整理資料中…"; try { const M = await wrBuild(hold, $("#wrD").value); if (!$("#wrV")) return; WRM = {M, who}; show(); } catch (e) { console.error("週報", e); if ($("#wrS")) { clear(); $("#wrS").textContent = e.message; } } g.disabled = false; };
+  $("#wrPdf").onclick = () => wrPrint(WRM.M, wrBr(WRM.who)); $("#wrImg").onclick = () => wrPng(WRM.M, wrBr(WRM.who));
+}
+function wrMount(host, M, B){ const s = host.attachShadow({mode: "open"}); s.innerHTML = `<style>${wrCSS(B.color)}.wrR{width:794px}</style><div class="wrR"></div>`; return wrFlow(s.querySelector(".wrR"), M, B); }
+function wrPrint(M, B){                      // 報告放在 body 直屬的 #wrPr,列印時只留它;檔名用分頁標題帶
+  document.getElementById("wrPr")?.remove(); const h = document.createElement("div"), st = document.createElement("style"), t = document.title; h.id = "wrPr"; document.body.append(h); wrMount(h, M, B);
+  st.textContent = "@page{size:A4;margin:0}"; document.head.append(st); document.body.classList.add("print-wr"); document.title = `每週持股報告_${B.client}_${M.end}`.replace(/[\\/:*?"<>|]/g, "");
+  const done = () => { document.body.classList.remove("print-wr"); document.title = t; st.remove(); h.remove(); window.removeEventListener("afterprint", done); }; window.addEventListener("afterprint", done); setTimeout(() => window.print(), 150);
+}
+async function wrPng(M, B){
+  toast("產生圖卡中…", 2000); const h = document.createElement("div"); h.style.cssText = "position:fixed;left:-3000px;top:0;width:1080px"; document.body.append(h); const s = h.attachShadow({mode: "open"}); s.innerHTML = wrCard(M, B);
+  try { await skH2C(); const im = s.querySelector("img"); if (im) await im.decode().catch(() => {}); const go = () => htmlToImage.toBlob(s.querySelector(".c"), {width: 1080, height: 1350, pixelRatio: 1, backgroundColor: "#fff", fontEmbedCSS: ""}); let b = await go(); if (im) b = await go();      // Safari 第一次會漏圖片
+    const name = `本週持股重點_${B.client}_${M.end}.png`.replace(/[\\/:*?"<>|]/g, ""), file = new File([b], name, {type: "image/png"});
+    if (navigator.maxTouchPoints > 1 && navigator.canShare && navigator.canShare({files: [file]})) { try { await navigator.share({files: [file]}); return; } catch (e) { if (e.name == "AbortError") return; } }
+    skSave(b, name); toast("已下載圖卡", 1500); } catch (e) { toast("圖卡產生失敗：" + (e.message || e), 2800); } finally { h.remove(); }
 }
 
 /* ================= ☁️ 多裝置同步:自選股、持股、雷達、價位提醒、交易紀錄、試算 綁在會員帳號 ================= */
