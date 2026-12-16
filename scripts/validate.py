@@ -45,6 +45,7 @@ def trading_gap(d):
 # 名稱, 檔案, 取筆數, 取日期, 允許落後幾個交易日, 其他檢查
 SPEC = [
   ("大盤歷史", "market.json", lambda j: len(j["rows"]), lambda j: j["rows"][-1][0], 1, lambda j: [f"{r[0]} 加權單日 {((r[1] / p[1]) - 1) * 100:.1f}%" for p, r in zip(j["rows"][-30:-1], j["rows"][-29:]) if abs(r[1] / p[1] - 1) > .11]),
+  ("大盤成交量", "turnover.json", lambda j: len(j["rows"]), lambda j: j["d"], 1, lambda j: [f"{r[0]} 成交 {r[1]} 億異常" for r in j["rows"][-5:] if not 300 < r[1] < 60000]),
   ("大盤總表", "board.json", lambda j: 1, lambda j: j["taiex"]["d"], 1, None),
   ("三大法人", "inst.json", lambda j: len((j.get("twse") or {}).get("fiH") or []), lambda j: j["twse"]["d"], 1, lambda j: [f"外資單日 {j['twse']['fi']} 億異常"] if abs(j["twse"]["fi"]) > 5000 else []),
   ("ETF 總表", "summary.json", lambda j: len(j["etfs"]), lambda j: max(e.get("date") or "" for e in j["etfs"]), 1, lambda j: [f"{e['id']} 價格異常" for e in j["etfs"] if not e.get("price") or e["price"] <= 0][:5]),
@@ -75,7 +76,7 @@ SPEC = [
   ("股利", "stock_div.json", lambda j: len(j["stocks"]), lambda j: j["updated"], 3, None),
   ("法說會", "events.json", lambda j: len(j["conf"]), lambda j: j["updated"], 3, None),
 ]
-MIN = {"market.json": 1000, "summary.json": 300, "scores.json": 1500, "experts.json": 1500, "dingcun.json": 300, "tech.json": 1500, "risk.json": 1500,
+MIN = {"market.json": 1000, "turnover.json": 1200, "summary.json": 300, "scores.json": 1500, "experts.json": 1500, "dingcun.json": 300, "tech.json": 1500, "risk.json": 1500,
        "options.json": 5, "heatmap.json": 1500, "chips.json": 1500, "rev_rank.json": 1500, "macro.json": 15, "concepts.json": 10, "smart.json": 1500,
        "calendar.json": 10, "ptt.json": 50, "news.json": 20, "backtest.json": 3, "fill.json": 300, "stock_div.json": 1500, "events.json": 50, "inst.json": 10, "futures.json": 100, "macro_map.json": 15, "inst_hist.json": 200}
 

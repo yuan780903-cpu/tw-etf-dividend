@@ -66,6 +66,8 @@ def analyze(prices, divs, taiex_close):
     pr = [p for p in prices if p[4] > 0]
     if len(pr) < 30: return None
     h, lo, c, v = [p[2] for p in pr], [p[3] for p in pr], [p[4] for p in pr], [p[5] for p in pr]
+    for k in range(len(v)):                          # 剛收盤時當天成交量可能還沒公布:沿用前一天,不要整支當掉
+        if v[k] is None: v[k] = v[k - 1] if k else 0
     px = c[-1]
     ma = {n: _ma(c, n) for n in (5, 20, 60, 120, 240)}
     ma20_10 = _ma(c[:-10], 20) if len(c) > 30 else None

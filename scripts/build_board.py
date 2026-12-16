@@ -8,8 +8,10 @@ DATA = fh.DATA; UA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
 L = lambda n, d=None: json.load(open(os.path.join(DATA, n))) if os.path.exists(os.path.join(DATA, n)) else d
 N = lambda x: float(str(x).replace(",", "").replace("%", "")) if str(x).replace(",", "").replace("%", "").replace("-", "", 1).replace(".", "", 1).isdigit() else None
 def get(u):
-    try: return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read())
-    except Exception as e: print("  失敗", u[:70], e); return None
+    for k in range(3):                                   # 下載到一半斷線(IncompleteRead)就重試
+        try: return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read())
+        except Exception as e: print("  失敗", u[:70], e); time.sleep(2 * (k + 1))
+    return None
 def pct(hist, v):
     h = [x for x in hist if x is not None]
     return round(sum(1 for x in h if x <= v) / len(h) * 100) if h and v is not None else None
@@ -90,6 +92,9 @@ def main():
             B["tx"] = dict(month=near, day=day, night=night, basis=round(day["last"] - last["tx"], 2) if same and day["last"] else None)
             old = (L("board.json") or {}).get("tx") or {}
             if (old.get("day") or {}).get("d", "") > (day or {}).get("d", ""): B["tx"] = old   # 不要用比較舊的資料蓋掉上一版
+    if not B.get("tx"):                                  # 期交所這次抓不到:沿用上一版(卡片會標日期)
+        old = (L("board.json") or {}).get("tx")
+        if old: B["tx"] = old
     # 恐慌度、收錄個股數
     ma = L("market_analysis.json") or {}
     B["fear"] = {k: dict(v=x.get("score"), lv=x.get("level"), prev=x.get("prev")) for k, x in (ma.get("fear") or {}).items() if isinstance(x, dict)}

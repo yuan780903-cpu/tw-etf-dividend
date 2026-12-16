@@ -140,7 +140,7 @@ cards = [
          "外資在台指期「多單 − 空單」，代表外資的避險與看空程度。",
          "2024 年起投信槓桿 ETF（正 2）大量買期貨多單、外資常在對面避險，外資空單因此結構性變多，單看口數會高估看空程度；請搭配「外資＋投信」（真實淨空）與 🐻 外資空單分析判斷。",
          "外資偏多，期貨不會壓抑現貨。", "外資看空或積極避險；空單堆到極端時一旦回補，常引發急漲（軋空）。", False,
-         lambda v, p: f"目前淨{'多' if v > 0 else '空'} {V(abs(v))} 口，在 5 年第 {p:.0f} 百分位；扣掉投信對作後真實淨空 {V(abs(fiit[-1] or 0))} 口，在近一年第 {pct_rank(fiit[-250:], fiit[-1]):.0f} 百分位（越低越偏空）。", 0),
+         lambda v, p: f"目前淨{'多' if v > 0 else '空'} {V(abs(v))} 口，在 5 年第 {p:.0f} 百分位；扣掉投信對作後真實淨空 {V(abs(last(fiit)[0] or 0))} 口，在近一年第 {pct_rank(fiit[-250:], last(fiit)[0]) or 0:.0f} 百分位（越低越偏空）。", 0),
     card("vixTw", "台指 VIX 恐慌指數", "", vixTw,
          "選擇權市場預期未來 30 天的波動幅度。",
          "20 以下平靜；20～30 緊張；30～40 恐慌；40 以上極度恐慌。",
@@ -469,7 +469,7 @@ if v is not None:
 txv = col("txV"); i, v = lastn(txv)
 if v:
     avg = st.mean([x for x in txv[max(0, i - 20):i] if x]); r = v / avg; up = (ret1[i] or 0) > 0
-    D_("市場內部", "成交量", f"{v:,.0f} 億", f"{r:.2f} 倍均量", (1 if up else -1) if r > 1.2 else 0,
+    D_("市場內部", "成交量", f"{v:,.0f} 億股", f"{r:.2f} 倍均量", (1 if up else -1) if r > 1.2 else 0,
        f"今天成交量是近 20 日平均的 {r:.2f} 倍。" + ("價漲量增：上漲有人跟，比較健康。" if up and r > 1.2 else "價跌量增：急著賣的人多，恐慌或斷頭賣壓。" if (not up) and r > 1.2 else "量能普通。"), D[i])
 BPJ = os.path.join(DATA, "breadth.json")
 if os.path.exists(BPJ):

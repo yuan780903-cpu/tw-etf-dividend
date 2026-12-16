@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.16.1">
+<meta name="app-version" content="v2026.12.16.2">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -495,6 +495,11 @@ td.r,th.r{text-align:right}
 .icd details{font-size:12.5px;line-height:1.7;color:var(--sub)}
 .icd details summary{cursor:pointer;font-weight:700;color:var(--ink)}
 .icd details p{margin-top:6px}.icd details b{color:var(--ink)}
+.vol-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.vol-k>div{border:1px solid var(--line);background:var(--field);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.vol-k small,.vol-k i{font-style:normal;font-size:12px;color:var(--sub)}.vol-k>div>b{font-size:21px}.vol-k .pos{color:var(--up)}.vol-k .neg{color:var(--down)}.vol-say{margin:12px 0 0;font-size:14px}.vol-h{margin:22px 0 4px;font-size:16px}.vol-h small{font-weight:500;color:var(--sub);font-size:12px}.vol-l{font-size:12.5px;color:var(--sub);min-width:40px}
+.vol-mx{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;margin-top:8px}.vol-mx th{font-size:13px;font-weight:700;padding:4px 2px}.vol-mx th small{display:block;font-weight:500;color:var(--sub);font-size:11px}.vol-mx td{background:var(--field);border:1px solid var(--line);border-radius:10px;text-align:center;padding:8px 2px;vertical-align:middle}.vol-mx td b{display:block;font-size:16px}.vol-mx td span,.vol-mx td small{display:block;font-size:11.5px;color:var(--sub)}.vol-mx td.few b{opacity:.55}.vol-mx td.on{outline:2.5px solid #7c3aed;outline-offset:-1px}.vol-mx .pos{color:var(--up)}.vol-mx .neg{color:var(--down)}
+#volDay td,#volDay th,#volYr td{white-space:nowrap}.vol-c+.mknote{margin-top:8px}.vol-c{display:grid;gap:7px;margin-top:8px}.vol-c>div{display:grid;grid-template-columns:190px 1fr 48px 78px;gap:10px;align-items:center;font-size:13px}.vol-c em{position:relative;height:12px;background:var(--track);border-radius:6px}.vol-c em i{position:absolute;top:0;bottom:0;border-radius:6px}.vol-c small{color:var(--sub)}
+@media(max-width:700px){.vol-k{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vol-k>div{padding:10px}.vol-k>div>b{font-size:17px}.vol-mx{border-spacing:3px}.vol-mx th{font-size:12px}.vol-mx th small{font-size:10px}.vol-mx td b{font-size:14px}.vol-mx td span,.vol-mx td small{font-size:10.5px}.vol-c>div{grid-template-columns:1fr 70px 42px;gap:6px;font-size:12px}.vol-c small{display:none}}
 .ctool{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .ctool .chips{flex-wrap:wrap}
 .chart{margin-top:10px;position:relative}
@@ -2095,7 +2100,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.1</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.2</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2223,7 +2228,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.1</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.2</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -3049,11 +3054,16 @@ async function loadMkt(){
   if (MK) return;
   $("#mkt").innerHTML = `<div class="box"><div class="sk" style="height:140px"></div></div><div class="box"><div class="sk" style="height:320px"></div></div>`;
   try {
-    const [m, a, g] = await Promise.all(["market", "market_analysis", "global"].map(f => fetch(`data/${f}.json?` + Date.now()).then(r => r.json())));
+    const [[m, a, g], tv] = await Promise.all([Promise.all(["market", "market_analysis", "global"].map(f => fetch(`data/${f}.json?` + Date.now()).then(r => r.json()))), fetch("data/turnover.json?" + Date.now()).then(r => r.json()).catch(() => null)]);
+    const TV = new Map(((tv || {}).rows || []).map(r => [r[0], r]));
     const ix = Object.fromEntries(m.cols.map((c, i) => [c, i]));
     const R = m.rows.map(r => Object.fromEntries(m.cols.map((c, i) => [c, r[i]])));
-    R.forEach((r, i) => {                                   // 衍生:漲跌%、融資增減、20 日波動率
-      const p = R[i - 1];
+    R.forEach((r, i) => {                                   // 衍生:漲跌%、融資增減、20 日波動率、成交金額與量比
+      const p = R[i - 1], t = TV.get(r.d);
+      if (t) { r.amt = t[1]; r.shr = t[2]; r.cnt = t[3]; }
+      if (i >= 20) { const w = R.slice(i - 20, i).map(x => x.amt).filter(x => x != null); if (w.length >= 18) { r.amt20 = w.reduce((s, x) => s + x, 0) / w.length; r.amtR = r.amt != null ? r.amt / r.amt20 : null; } }
+      if (i >= 59) { let s = 0; for (let k = i - 59; k <= i; k++) s += R[k].tx; r.bias = (r.tx / (s / 60) - 1) * 100; }
+      r.mPct = p && r.mAmt != null && p.mAmt ? (r.mAmt / p.mAmt - 1) * 100 : null;
       r.chg = p ? (r.tx / p.tx - 1) * 100 : null;
       r.mDiff = p && r.mAmt != null && p.mAmt != null ? r.mAmt - p.mAmt : null;
       if (i >= 20) { const xs = []; for (let k = i - 19; k <= i; k++) xs.push(Math.log(R[k].tx / R[k - 1].tx));
@@ -3067,7 +3077,7 @@ function renderMkt(){
   const {a} = MK, t = a.tech, f = a.forecast;
   const stCol = a.score >= 12 ? "#16a34a" : a.score > -12 ? "#64748b" : "#dc2626";
   $("#mkt").innerHTML = `<div class="mk">
-  <nav class="mk-nav" id="mkNav">${[["mk-brief", "🗞️ 摘要"], ["mk-board", "📋 總表"], ["mk-sum", "🧭 總結"], ["mk-news", "📰 快訊"], ["mk-heat", "🗺️ 熱力圖"], ["mk-key", "🔑 關鍵數字"], ["mk-mg", "🏦 法人・資券"], ["mk-fut", "🐻 外資空單"], ["mk-cpt", "🔥 族群"], ["mk-ptt", "💬 PTT"], ["mk-opt", "🧮 期權・ADR"], ["mk-fear", "😱 恐慌度"], ["mk-la", "📐 線型"], ["mk-fc", "🎯 區間"], ["mk-cards", "🚦 燈號"], ["mk-chart", "📈 疊圖"], ["mk-glob", "🌏 全球"], ["mk-gx", "🔎 各國區間"], ["mk-det", "📋 明細"], ["mk-ev", "🔬 回測"]].map(([id, n]) => `<button data-to="${id}">${n}</button>`).join("")}</nav>
+  <nav class="mk-nav" id="mkNav">${[["mk-brief", "🗞️ 摘要"], ["mk-board", "📋 總表"], ["mk-sum", "🧭 總結"], ["mk-news", "📰 快訊"], ["mk-heat", "🗺️ 熱力圖"], ["mk-key", "🔑 關鍵數字"], ["mk-vol", "📊 成交量"], ["mk-mg", "🏦 法人・資券"], ["mk-fut", "🐻 外資空單"], ["mk-cpt", "🔥 族群"], ["mk-ptt", "💬 PTT"], ["mk-opt", "🧮 期權・ADR"], ["mk-fear", "😱 恐慌度"], ["mk-la", "📐 線型"], ["mk-fc", "🎯 區間"], ["mk-cards", "🚦 燈號"], ["mk-chart", "📈 疊圖"], ["mk-glob", "🌏 全球"], ["mk-gx", "🔎 各國區間"], ["mk-det", "📋 明細"], ["mk-ev", "🔬 回測"]].map(([id, n]) => `<button data-to="${id}">${n}</button>`).join("")}</nav>
   <div class="box" id="mk-brief"><div class="sk" style="height:150px"></div></div>
   <div class="bd-wrap" id="mk-board"><div class="bd-hd"><h2>📋 今日盤勢總表</h2><span id="bdUpd"></span></div><div id="bdLive"></div><div class="bd" id="bdTiles"><div class="sk" style="height:150px;grid-column:1/-1"></div></div>
     <details class="bd-say"><summary><b>白話</b>每張卡片怎麼看？</summary><p>「百分位」＝跟自己歷史比，例如第 90 百分位代表比過去 90% 的日子都高（偏熱／偏貴），第 10 百分位代表接近低檔。站上 200 日線比例＝股價在長期均線之上的股票占比，越低代表越多股票跌破長期趨勢、市場越悲觀。台指期夜盤＝下午 3 點到隔天清晨 5 點的期貨交易，可以提前反映美股與國際消息；正價差代表期貨比現貨高（偏樂觀），逆價差相反。點卡片可跳到下方詳細分析。</p></details></div>
@@ -3096,6 +3106,9 @@ function renderMkt(){
   <div class="box" id="mk-key"><h2 class="sec">🔑 影響漲跌的關鍵數字 <small>今天的數字 vs 前一天，對短線漲跌是利多還是利空，一句話說明</small></h2>
     <div id="keyBody"></div></div>
 
+  <div class="box" id="mk-vol"><h2 class="sec">📊 大盤成交量 <small>上市每日成交金額：5 年歷史、基準均量、和其他指標交叉分析；每天收盤後自動更新</small></h2>
+    <div class="kid-mini">👶 <b>白話</b>：成交量就是今天大家總共買賣了多少錢，像夜市的人潮。<b>價格是方向，量是力氣</b>：漲的時候人多，比較走得遠；跌的時候人突然變多，代表很多人急著賣。量大不大要跟<b>最近 20 天平均</b>比才準。</div>
+    <div id="volBody"><div class="sk" style="height:320px"></div></div></div>
   <div class="box" id="mk-mg"><h2 class="sec">🏦 三大法人動向・資券 <small>外資、投信、自營商買賣超（收盤後約 15:00 公布）＋融資融券（約 21:30 公布）</small></h2>
     <div class="kid-mini">👶 <b>白話</b>：三大法人是市場上最有錢的三種大戶。<b>買超</b>＝他們今天買的比賣的多（把錢帶進來），<b>賣超</b>＝賣的比買的多（把錢帶走）。連續好幾天同一個方向，比單看一天更有意義。</div>
     <div id="instCard"><div class="sk" style="height:200px"></div></div>
@@ -3173,7 +3186,7 @@ function renderMkt(){
 
   <p class="mknote">資料來源：臺灣證券交易所（臺股儀表板、信用交易統計）、臺灣期貨交易所（台指 VIX）、FinMind（三大法人、期貨未平倉）、Yahoo Finance（全球指數、美股 VIX）。融資相關為上市資料。所有區間、分數與機率皆為歷史統計推估，不構成任何投資建議。</p>
   </div>`;
-  mkChartUI(); gChartUI(); detailUI(); if (MK.a.fear) fearUI(); else $("#mk-fear").remove(); if (MK.a.drivers) keyUI(); else $("#mk-key").remove(); laUI(); mgUI(); nwUI(); gxUI(); heatUI(); boardUI(); optUI(); cptUI(); pttUI(); instUI(); ixUI(); futUI(); briefUI(true); viewsUI();
+  mkChartUI(); gChartUI(); detailUI(); volUI(); if (MK.a.fear) fearUI(); else $("#mk-fear").remove(); if (MK.a.drivers) keyUI(); else $("#mk-key").remove(); laUI(); mgUI(); nwUI(); gxUI(); heatUI(); boardUI(); optUI(); cptUI(); pttUI(); instUI(); ixUI(); futUI(); briefUI(true); viewsUI();
   gate("#mk-la", "線型分析：任一檔個股自動畫趨勢線、頸線，判斷 W 底／M 頭，並列出全市場符合線型的股票"); gate("#mk-gx", "各國大盤區間查詢：自訂期間的走勢、統計分析、每日明細與 CSV 下載、各國排名"); gate("#mk-det", "大盤 5 年每日明細與 CSV 下載"); gate("#mk-ev", "歷史回測：過去發生同樣情況後，大盤 1 週／1 個月／1 季的實際走勢");
   $("#mkNav").onclick = e => { const b = e.target.closest("[data-to]"); if (!b) return; const el = document.getElementById(b.dataset.to);
     if (el) window.scrollTo({top: el.getBoundingClientRect().top + scrollY - (innerWidth > 700 ? 150 : 70), behavior: "smooth"}); };
@@ -3204,7 +3217,7 @@ function svgChart(el, dates, series, {H = 300, fmtL = v => fmt(v), fmtR = v => f
   if (n < 2) { el.innerHTML = `<div class="empty">資料不足</div>`; return; }
   const X = i => P.l + i / (n - 1) * (W - P.l - P.r);
   const ext = ax => { const v = series.filter(s => s.axis == ax).flatMap(s => s.vals).filter(x => x != null); if (!v.length) return null;
-    let mn = Math.min(...v), mx = Math.max(...v); if (zeroR && ax == "R") { mn = Math.min(mn, 0); mx = Math.max(mx, 0); } const pad = (mx - mn) * .06 || 1; return [mn - pad, mx + pad]; };
+    let mn = Math.min(...v), mx = Math.max(...v); if (zeroR && ax == "R") { mn = Math.min(mn, 0); mx = Math.max(mx, 0); } const pad = (mx - mn) * .06 || 1; return [zeroR && ax == "R" && mn == 0 ? 0 : mn - pad, mx + pad]; };
   const E = {L: ext("L"), R: ext("R")};
   const Y = (v, ax) => { const [mn, mx] = E[ax]; return P.t + (1 - (v - mn) / (mx - mn)) * (H - P.t - P.b); };
   const ticks = ax => E[ax] ? [0, .25, .5, .75, 1].map(t => E[ax][0] + t * (E[ax][1] - E[ax][0])) : [];
@@ -3233,8 +3246,93 @@ function svgChart(el, dates, series, {H = 300, fmtL = v => fmt(v), fmtR = v => f
   const hit = el.querySelector(".hit"); hit.onmousemove = show; hit.onmouseleave = hide; hit.ontouchmove = show; hit.ontouchend = hide;
 }
 
+/* ================= 📊 大盤成交量:5 年歷史+交叉分析(data/turnover.json,每天收盤後自動加一筆) =================
+   量比 = 當天成交金額 ÷ 前 20 個交易日平均(不含當天);分組:量縮 <0.9、正常 0.9～1.1、量增 1.1～1.3、爆量 ≥1.3(和推播用同一把尺) */
+const VOLG = [["量縮", "＜0.9 倍", x => x < .9], ["正常", "0.9～1.1 倍", x => x >= .9 && x < 1.1], ["量增", "1.1～1.3 倍", x => x >= 1.1 && x < 1.3], ["爆量", "≥1.3 倍", x => x >= 1.3]];
+const VOLX = {
+  chg: {n: "當天漲跌", u: "%", d: 1, g: [["大跌", "＜-1%", v => v < -1], ["小漲小跌", "±1% 內", v => v >= -1 && v <= 1], ["大漲", "＞+1%", v => v > 1]]},
+  fi: {n: "外資買賣超", u: "億", d: 0, w: ["賣超多", "中間", "買超多"]},
+  mPct: {n: "融資增減", u: "%", d: 2, w: ["融資減", "中間", "融資增"]},
+  vixUs: {n: "美股 VIX", u: "", d: 0, g: [["平靜", "＜20", v => v < 20], ["緊張", "20～30", v => v >= 20 && v < 30], ["恐慌", "≥30", v => v >= 30]]},
+  bias: {n: "離季線距離", u: "%", d: 1, w: ["偏低", "中間", "偏高"]},
+};
+const VOL = {rg: 250, x: "chg", h: 20, more: false};
+const volG = x => x == null ? -1 : VOLG.findIndex(g => g[2](x));
+const volRel = r => r.amtR == null || r.chg == null ? "—" : (r.chg > .1 ? "價漲" : r.chg < -.1 ? "價跌" : "價平") + ["量縮", "量平", "量增", "爆量"][volG(r.amtR)];
+const avgOf = a => a.reduce((s, v) => s + v, 0) / a.length;
+function volUI(){
+  const R = MK.R.filter(r => r.amt != null); if (!$("#volBody")) return;
+  if (R.length < 60) { $("#volBody").innerHTML = `<div class="empty">成交量資料還沒準備好</div>`; return; }
+  const l = R[R.length - 1], p = R[R.length - 2], y1 = R.slice(-250), rk = a => Math.round(a.filter(r => r.amt <= l.amt).length / a.length * 100), mx = R.reduce((a, r) => r.amt > a.amt ? r : a), yrs = R[0].d.slice(0, 4);
+  const SAY = {"價漲量縮": "漲了但追的人少，力道要再觀察", "價漲量平": "溫和上漲，量能普通", "價漲量增": "有人跟著買，上漲比較扎實", "價漲爆量": "買氣很旺，但短線也容易過熱", "價跌量縮": "賣的人不多，比較像沒人買而不是恐慌", "價跌量平": "一般的回檔", "價跌量增": "急著賣的人變多，賣壓偏重", "價跌爆量": "恐慌性賣壓，短線波動會很大"};
+  $("#volBody").innerHTML = `<div class="vol-k">
+    <div><small>${l.d.slice(5).replace("-", "/")} 成交金額</small><b class="num">${fmt(l.amt, 0)} 億</b><i>前一日 ${fmt(p.amt, 0)} 億（<span class="${pc(l.amt - p.amt)}">${sgn((l.amt / p.amt - 1) * 100, 1)}%</span>）</i></div>
+    <div><small>基準：前 20 日均量</small><b class="num">${fmt(l.amt20, 0)} 億</b><i>今天是 <b>${fmt(l.amtR, 2)} 倍</b>・${VOLG[volG(l.amtR)][0]}</i></div>
+    <div><small>和過去比（贏過幾 % 的日子）</small><b class="num">近 1 年 ${rk(y1)}%</b><i>${yrs} 年底以來 ${rk(R)}%</i></div>
+    <div><small>5 年最大量（${yrs} 年底以來）</small><b class="num">${fmt(mx.amt, 0)} 億</b><i>${mx.d}・當天 ${sgn(mx.chg, 1)}%</i></div></div>
+    <p class="vol-say">💡 ${l.d.slice(5).replace("-", "/")} 是「<b>${volRel(l)}</b>」：${SAY[volRel(l)] || "指數幾乎沒動，等方向出來"}。</p>
+    <div class="ctool"><div class="chips" id="volRg"></div></div><div class="chart" id="volChart"></div>
+    <div class="legend" style="flex-wrap:wrap"><span><i style="background:#94a3b8"></i>加權指數（左軸）</span><span><i style="background:#0ea5e9"></i>成交金額（億，右軸）</span><span><i style="background:#f59e0b"></i>20 日均量</span></div>
+    <h3 class="vol-h">🔀 交叉分析：量 × 其他指標，之後大盤怎麼走</h3>
+    <div class="ctool"><span class="vol-l">搭配</span><div class="chips" id="volX"></div></div><div class="ctool"><span class="vol-l">看之後</span><div class="chips" id="volHz"></div></div>
+    <div id="volMx"></div>
+    <h3 class="vol-h">🔗 成交量大的日子，通常還發生什麼</h3><div id="volCor"></div>
+    <h3 class="vol-h">📅 每年比較</h3><div id="volYr"></div>
+    <h3 class="vol-h">📋 每日紀錄 <small>每天收盤後自動加一筆</small></h3><div id="volDay"></div>`;
+  volChartUI(); volMxUI(); volCorUI(R); volYrUI(R); volDayUI();
+}
+function volChartUI(){
+  const O = [[63, "3 月"], [126, "半年"], [250, "1 年"], [750, "3 年"], [9999, "5 年"]], R = MK.R.filter(r => r.amt != null).slice(-VOL.rg);
+  $("#volRg").innerHTML = O.map(([k, n]) => `<span class="chip ${VOL.rg == k ? "on" : ""}" data-r="${k}">${n}</span>`).join("");
+  $("#volRg").onclick = ev => { const c = ev.target.closest("[data-r]"); if (c) { VOL.rg = +c.dataset.r; volChartUI(); } };
+  svgChart($("#volChart"), R.map(r => r.d), [{name: "成交金額(億)", vals: R.map(r => r.amt), axis: "R", color: "#0ea5e9", type: "bar", fmt: v => fmt(v, 0)},
+    {name: "前 20 日均量(億)", vals: R.map(r => r.amt20), axis: "R", color: "#f59e0b", w: 2, fmt: v => fmt(v, 0)}, {name: "加權指數", vals: R.map(r => r.tx), axis: "L", color: "#94a3b8", w: 2.5, fmt: v => fmt(v, 0)}], {zeroR: true, fmtR: v => fmt(v, 0)});
+}
+function volMxUI(){
+  const A = MK.R, X = VOLX[VOL.x], h = VOL.h;
+  $("#volX").innerHTML = Object.entries(VOLX).map(([k, o]) => `<span class="chip ${VOL.x == k ? "on" : ""}" data-k="${k}">${o.n}</span>`).join("");
+  $("#volHz").innerHTML = [[1, "隔天"], [5, "1 週"], [20, "1 個月"], [60, "3 個月"]].map(([k, n]) => `<span class="chip ${h == k ? "on" : ""}" data-h="${k}">${n}</span>`).join("");
+  $("#volX").onclick = ev => { const c = ev.target.closest("[data-k]"); if (c) { VOL.x = c.dataset.k; volMxUI(); } };
+  $("#volHz").onclick = ev => { const c = ev.target.closest("[data-h]"); if (c) { VOL.h = +c.dataset.h; volMxUI(); } };
+  let G = X.g;
+  if (!G) { const s = A.map(r => r[VOL.x]).filter(v => v != null).sort((a, b) => a - b), q1 = s[Math.floor(s.length / 3)], q2 = s[Math.floor(s.length * 2 / 3)], f = v => sgn(v, X.d) + X.u;   // 沒有公認門檻的指標:依 5 年資料平均分三等份
+    G = [[X.w[0], "＜" + f(q1), v => v < q1], [X.w[1], "", v => v >= q1 && v <= q2], [X.w[2], "＞" + f(q2), v => v > q2]]; }
+  const cell = G.map(() => VOLG.map(() => [])), all = []; let now = null;
+  A.forEach((r, i) => { const c = volG(r.amtR), v = r[VOL.x]; if (c < 0 || v == null) return; const g = G.findIndex(x => x[2](v)); if (g < 0) return;
+    now = [g, c, r.d]; if (i + h < A.length) { const f = (A[i + h].tx / r.tx - 1) * 100; cell[g][c].push(f); all.push(f); } });
+  const st = a => a.length ? {m: avgOf(a), w: Math.round(a.filter(v => v > 0).length / a.length * 100), n: a.length} : null, B = st(all);
+  const td = (a, on) => { const s = st(a); if (!s) return `<td class="${on ? "on" : ""}"><small>沒發生過</small></td>`; const few = s.n < 30;
+    return `<td class="${on ? "on" : ""} ${few ? "few" : ""}"><b class="num ${pc(+s.m.toFixed(1))}">${sgn(s.m, 1)}%</b><span>上漲 ${s.w}%</span><small>${s.n} 天${few ? "・少" : ""}</small></td>`; };
+  const nw = now && st(cell[now[0]][now[1]]);
+  $("#volMx").innerHTML = `<table class="vol-mx"><tr><th>${X.n} ＼ 量</th>${VOLG.map(g => `<th>${g[0]}<small>${g[1]}</small></th>`).join("")}</tr>${G.map((g, i) => `<tr><th>${g[0]}<small>${g[1]}</small></th>${VOLG.map((_, j) => td(cell[i][j], now && now[0] == i && now[1] == j)).join("")}</tr>`).join("")}</table>
+    <p class="mknote">基準（任何一天）：之後平均 <b>${sgn(B.m, 1)}%</b>、上漲機率 <b>${B.w}%</b>，共 ${fmt(B.n, 0)} 天。${now ? `紫框＝最新一天（${now[2].slice(5).replace("-", "/")}，${G[now[0]][0]}＋${VOLG[now[1]][0]}）${nw ? `，過去同樣情況之後平均 ${sgn(nw.m, 1)}%、上漲機率 ${nw.w}%，${nw.n < 30 ? "但天數太少，只能參考" : Math.abs(nw.m - B.m) < .5 ? "和平常差不多" : nw.m > B.m ? "比平常好" : "比平常差"}` : ""}。` : ""}每格是平均漲跌、上漲機率、天數；連續幾天會重複計算同一段行情，且過去 5 年大盤大多上漲，請拿「基準」比較，不是預測。</p>`;
+}
+function volCorUI(R){
+  const abs = k => r => r[k] == null ? null : Math.abs(r[k]), V = [["當天漲跌幅度（不分漲跌）", abs("chg")], ["當天高低震盪", r => r.txH && r.txL ? (r.txH - r.txL) / r.tx * 100 : null], ["外資買賣超金額（不分買賣）", abs("fi")], ["融資增減", r => r.mPct], ["美股 VIX", r => r.vixUs], ["離季線距離", r => r.bias]];
+  const cor = f => { const P = R.map(r => [r.amtR, f(r)]).filter(x => x[0] != null && x[1] != null), n = P.length; if (n < 60) return null; const a = avgOf(P.map(x => x[0])), b = avgOf(P.map(x => x[1])); let s = 0, u = 0, w = 0; P.forEach(([x, y]) => { s += (x - a) * (y - b); u += (x - a) ** 2; w += (y - b) ** 2; }); return s / Math.sqrt(u * w); };
+  const C = V.map(([n, f]) => [n, cor(f)]).filter(x => x[1] != null).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+  $("#volCor").innerHTML = `<div class="vol-c">${C.map(([n, c]) => `<div><span>${n}</span><em><i style="${c >= 0 ? "left:50%" : "right:50%"};width:${Math.abs(c) * 50}%;background:${c >= 0 ? "#0ea5e9" : "#f59e0b"}"></i></em><b class="num">${sgn(c, 2)}</b><small>${Math.abs(c) >= .5 ? "關係明顯" : Math.abs(c) >= .3 ? "有一點關係" : "幾乎沒關係"}</small></div>`).join("")}</div>
+    <p class="mknote">用「量比」和同一天的其他數字算相關：＋1＝量越大它也越大，－1＝相反，0＝沒關係。一起發生不代表誰造成誰。</p>`;
+}
+function volYrUI(R){
+  const Y = {}; R.forEach(r => (Y[r.d.slice(0, 4)] = Y[r.d.slice(0, 4)] || []).push(r)); let pv = null;
+  const L = Object.entries(Y).filter(([, a]) => a.length >= 60).map(([y, a]) => { const m = avgOf(a.map(r => r.amt)), hi = a.reduce((x, r) => r.amt > x.amt ? r : x), lo = a.reduce((x, r) => r.amt < x.amt ? r : x), g = pv ? (m / pv - 1) * 100 : null; pv = m;
+    return `<tr><td>${y}${y == R[R.length - 1].d.slice(0, 4) ? "（到目前）" : ""}</td><td class="r num"><b>${fmt(m, 0)}</b></td><td class="r num ${pc(g)}">${g == null ? "—" : sgn(g, 0) + "%"}</td><td class="r num">${fmt(hi.amt, 0)}<br><small>${hi.d.slice(5).replace("-", "/")}</small></td><td class="r num">${fmt(lo.amt, 0)}<br><small>${lo.d.slice(5).replace("-", "/")}</small></td></tr>`; }).reverse();
+  $("#volYr").innerHTML = `<div class="scrollx" style="max-height:none"><table class="ev"><tr><th>年</th><th class="r">日均量(億)</th><th class="r">比前一年</th><th class="r">最大量</th><th class="r">最小量</th></tr>${L.join("")}</table></div>`;
+}
+function volDayUI(){
+  const A = MK.R.filter(r => r.amt != null), L = A.slice(VOL.more ? -60 : -10).reverse();
+  $("#volDay").innerHTML = `<div class="scrollx" style="max-height:${VOL.more ? "520px" : "none"}"><table class="ev"><tr><th>日期</th><th class="r">成交金額(億)</th><th class="r">量比</th><th class="r">漲跌</th><th>價量</th><th class="r">成交股數(億股)</th><th class="r">筆數(萬)</th></tr>${L.map(r => `<tr><td>${r.d}</td><td class="r num"><b>${fmt(r.amt, 0)}</b></td><td class="r num">${fmt(r.amtR, 2)}</td><td class="r num ${pc(r.chg)}">${sgn(r.chg, 2)}%</td><td>${volRel(r)}</td><td class="r num">${fmt(r.shr, 1)}</td><td class="r num">${fmt(r.cnt, 0)}</td></tr>`).join("")}</table></div>
+    <div class="dctl"><button id="volMore">${VOL.more ? "收合" : "看近 60 天"}</button><button id="volCsv">⬇ 匯出 5 年 CSV</button></div><p class="mknote">共 ${fmt(A.length, 0)} 個交易日（${A[0].d}～${A[A.length - 1].d}）。資料：證交所每日市場成交資訊，只含上市；量比＝當天 ÷ 前 20 日平均。</p>`;
+  $("#volMore").onclick = () => { VOL.more = !VOL.more; volDayUI(); };
+  $("#volCsv").onclick = () => { const C = [["d", "日期"], ["amt", "成交金額(億)"], ["amt20", "前20日均量(億)"], ["amtR", "量比"], ["shr", "成交股數(億股)"], ["cnt", "成交筆數(萬)"], ["tx", "加權指數"], ["chg", "漲跌%"], ["fi", "外資(億)"], ["mAmt", "融資餘額(億)"], ["mPct", "融資增減%"], ["vixUs", "美股VIX"], ["bias", "離季線%"]];
+    const csv = "﻿" + [C.map(c => c[1]).concat("價量").join(","), ...A.map(r => C.map(([k]) => r[k] == null ? "" : typeof r[k] == "number" ? +r[k].toFixed(2) : r[k]).concat(volRel(r)).join(","))].join("\n"), a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"})); a.download = `大盤成交量_${A[0].d}_${A[A.length - 1].d}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+}
+
 /* ---------- 疊圖 ---------- */
 const OVER = {
+  amt:   {n: "成交金額", u: "億", c: "#0ea5e9", bar: 1, note: "上市每日成交金額；和前 20 日均量比較、交叉分析請看「📊 成交量」區塊。"},
   mAmt:  {n: "融資金額", u: "億", c: "#f97316", note: "融資增加＋指數上漲＝散戶追價；指數跌融資卻不減＝套牢籌碼；融資急減＝斷頭/降槓桿、籌碼轉乾淨。"},
   keep:  {n: "整戶維持率", u: "%", c: "#dc2626", marks: [{v: 160, t: "160% 危險線", c: "#dc2626"}, {v: 130, t: "130% 追繳線", c: "#7f1d1d"}], note: "官方資料 2026/8/3 起才有；低於 160% 斷頭賣壓明顯升高。"},
   below: {n: "追繳戶數", u: "戶", c: "#dc2626", bar: 1, marks: [{v: 700, t: "700 戶異常線", c: "#dc2626"}], note: "官方資料 2026/8/3 起；平時 100～300 戶，超過 700 戶屬異常。"},
@@ -3279,7 +3377,7 @@ function gChartUI(){
 
 /* ---------- 5 年明細表 ---------- */
 const DCOL = [
-  ["d", "日期"], ["tx", "加權指數", 2], ["chg", "漲跌%", 2, "pn"], ["txV", "成交(億)", 0], ["mAmt", "融資金額(億)", 1], ["mDiff", "融資增減(億)", 1, "pn"],
+  ["d", "日期"], ["tx", "加權指數", 2], ["chg", "漲跌%", 2, "pn"], ["amt", "成交金額(億)", 0], ["amtR", "量比", 2], ["txV", "成交股數(億股)", 1], ["mAmt", "融資金額(億)", 1], ["mDiff", "融資增減(億)", 1, "pn"],
   ["mKeep", "估算維持率%", 1], ["keep", "整戶維持率%", 2, "keep"], ["below", "追繳戶數", 0, "below"], ["callAmt", "追繳金額(億)", 2], ["exeN", "處分戶數", 0], ["exeAmt", "處分金額(億)", 2],
   ["fi", "外資(億)", 1, "pn"], ["it", "投信(億)", 1, "pn"], ["dl", "自營(億)", 1, "pn"], ["tot", "三大法人(億)", 1, "pn"], ["ffi", "外資期貨淨OI(口)", 0, "ffi"],
   ["vixTw", "台指VIX", 2, "vix"], ["vixUs", "美股VIX", 2, "vix"]];
@@ -3632,7 +3730,7 @@ const CH = [
      body: "量是價的先行指標。<b>價漲量增</b>代表有人追、上漲健康；<b>價漲量縮</b>代表追價意願不足；<b>價跌量增</b>代表有人急著賣（恐慌或斷頭）；跌到後來<b>量縮不跌</b>，常是賣壓接近出清。",
      rule: ["價漲量增：健康上漲", "爆量長黑：恐慌或倒貨", "量縮止跌：賣壓減輕"],
      live: () => { const m = LD.m; if (!m) return ""; const v = m.cols.indexOf("txV"), xs = m.rows.slice(-21).map(r => r[v]).filter(x => x); const now = xs[xs.length - 1], avg = xs.slice(0, -1).reduce((s, x) => s + x, 0) / (xs.length - 1);
-       return `最新成交量 <b>${fmt(now, 0)} 億</b>，是近 20 日平均（${fmt(avg, 0)} 億）的 <b>${fmt(now / avg, 2)} 倍</b>。`; }},
+       return `最新成交量 <b>${fmt(now, 0)} 億股</b>，是近 20 日平均（${fmt(avg, 0)} 億股）的 <b>${fmt(now / avg, 2)} 倍</b>。`; }},
   ]},
   {id: "chip", ic: "🧭", name: "籌碼與市場情緒", sub: "誰在買、誰在賣、大家怕不怕", lessons: [
     {id: "c1", t: "三大法人：外資、投信、自營商", lv: "基礎", an: "inst",

@@ -126,7 +126,7 @@ def fetch_vix_us():
     save("vixus", have); print(f"美股VIX 共 {len(have)} 天"); return have
 
 # ---------- 合併成每日一列 ----------
-COLS = ["d", "tx", "txH", "txL", "txV",            # 加權指數 收/高/低/成交(億)
+COLS = ["d", "tx", "txH", "txL", "txV",            # 加權指數 收/高/低/成交股數(億股)
         "mShr", "mAmt", "mVal", "mKeep", "sShr",    # 融資餘額(張) 融資金額(億) 融資擔保市值(億) 估算融資維持率% 融券餘額(張)
         "keep", "below", "callN", "callAmt", "exeN", "exeAmt", "mAcc",   # 官方整戶維持率% 低於130%戶數 追繳戶數 追繳金額(億) 處分戶數 處分金額(億) 融資戶數
         "fi", "it", "dl", "tot",                    # 外資 投信 自營商 合計 買賣超(億)

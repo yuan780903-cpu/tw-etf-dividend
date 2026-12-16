@@ -177,7 +177,7 @@ def main():
 
     if QUICK:                          # 一鍵快速更新(約 10～15 分鐘):只重算當天會變的大盤、法人、籌碼、風險、期權
         print("== 快速模式 ==")
-        for x in (("build_summary.py",), ("build_etf_val.py",), ("fetch_inst.py",), ("fetch_market.py",), ("build_futures.py",), ("build_macro_map.py",), ("fetch_breadth.py", "--keep", "300", "--max", "300"), ("build_tech.py",),
+        for x in (("build_summary.py",), ("build_etf_val.py",), ("fetch_inst.py",), ("fetch_market.py",), ("fetch_turnover.py",), ("build_futures.py",), ("build_macro_map.py",), ("fetch_breadth.py", "--keep", "300", "--max", "300"), ("build_tech.py",),
                   ("build_market_analysis.py",), ("fetch_news.py",), ("fetch_chips.py",),
                   # 個股股價/估價也要當天:更新財報檔裡的現價(已抓過的季報會跳過,約 2～3 分鐘)→ 重算個股頁、評分、估價篩選
                   ("fetch_fundamentals.py",), ("build_value_picks.py",), ("build_experts.py",), ("build_stock_pages.py",), ("build_stock_screen.py",),
@@ -196,6 +196,7 @@ def main():
     # 7. 大盤儀表板(融資/維持率/追繳/法人/期貨/VIX/全球指數),失敗不影響 ETF 資料
     step("fetch_inst.py")              # 三大法人買賣超(上市＋上櫃),大盤歷史/總表/總經/行事曆共用(先抓,當天就有)
     step("fetch_market.py")
+    step("fetch_turnover.py")          # 大盤成交量 5 年歷史(每天累積一筆)
     step("build_futures.py")           # 外資台指期空單:合理區間、空單成本、避險比例
     step("fetch_breadth.py", "--keep", "300", "--max", "300")   # 市場廣度(恐慌度用)
     step("scan_patterns.py")   # 線型選股(全市場掃描)
