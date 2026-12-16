@@ -144,7 +144,7 @@ def main():
     fh.save(os.path.join(RAW, "detail.json"), det)
     # 熱力圖
     q = quotes(); items = []
-    import shares; FIX = shares.par_fix(F)
+    import shares; FIX = shares.par_fix(F, mcap=True)
     for c, f in F.items():
         t = f.get("ttm") or {}; cap = t.get("cap")
         if not cap: continue

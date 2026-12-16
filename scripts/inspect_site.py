@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""🛡️ 每週網站自動巡檢＋自動修復(GitHub Actions inspect.yml,每週日台北 10:00;也可手動觸發)
+"""🛡️ 每週網站自動巡檢＋自動修復(GitHub Actions inspect.yml,每週一台北 07:30;也可手動觸發)
 檢查 5 大類,能修的自動修,修不了的寫進 data/inspect.json(網站頁尾「🛡️ 每週巡檢」看得到),仍有嚴重問題就開 GitHub Issue 通知:
   1. 網站本體:首頁打得開、版本號、程式語法(node --check)、實際開網頁有沒有 JS 錯誤(Playwright)、圖示/logo/manifest 等檔案都在
      → 程式語法壞了:自動把 index.html 還原到最近一個語法正常的版本
@@ -163,6 +163,8 @@ def check_data():
             add(g, "每日資料健康", "fixed", why, "已自動觸發完整更新，重新檢查正常"); FIXES.append("觸發完整更新修好資料：" + why)
         else: add(g, "每日資料健康", "err", why, f"自動更新結果：{res or '沒有觸發（測試模式或沒有權杖）'}" + (f"，仍有問題：{'、'.join(i['name'] for i in e2)}" if e2 else ""))
     else: add(g, "每日資料健康", "warn" if warns else "ok", f"最後檢查 {H.get('updated')}，{len(H.get('items', []))} 份資料" + (f"；注意：{'、'.join(i['name'] + '（' + (i.get('msg') or '') + '）' for i in warns[:4])}" if warns else " 全部正常"))
+    off = (H or {}).get("off") or []; nb = [o for o in off if o["status"] == "warn"]
+    add(g, "官方數字核對", "warn" if nb or not off else "ok", ("、".join(f"{o['name']} {o['bad']} 筆不符" for o in nb) if nb else f"{len(off)} 項、{sum(o['n'] for o in off):,} 筆數字與官方一致") if off else "還沒有核對紀錄")
     # 行事曆:未來 3 週要有美國與台灣的數據日
     C = getj(RAW + "data/calendar.json") or {}
     ev = C.get("ev", []); fut = [e for e in ev if ymd(e.get("d")) and TODAY <= ymd(e["d"]) <= TODAY + dt.timedelta(days=21) and not str(e.get("key", "")).endswith(("HOL", "HALF"))]
@@ -274,7 +276,7 @@ def main():
     except Exception: old = {}
     hist = ([{"d": NOW.strftime("%Y-%m-%d %H:%M"), "overall": overall, **n}] + old.get("hist", []))[:12]
     out = {"updated": NOW.strftime("%Y-%m-%d %H:%M"), "version": ver, "overall": overall, "count": n, "items": ITEMS, "fixes": FIXES, "hist": hist,
-           "note": "每週日台北 10:00 自動巡檢；能修的自動修（資料重抓、行事曆重抓、logo 重產、首頁程式還原），修不了的會在 GitHub 開 Issue 通知。"}
+           "note": "每週一台北 07:30 自動巡檢；能修的自動修（資料重抓、行事曆重抓、logo 重產、首頁程式還原），修不了的會在 GitHub 開 Issue 通知。"}
     if DRY:                                                   # 測試模式:只輸出到 INSPECT_OUT(有設才寫),不 commit
         if os.environ.get("INSPECT_OUT"): json.dump(out, open(os.environ["INSPECT_OUT"], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         return

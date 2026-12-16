@@ -57,6 +57,7 @@ def fetch_prices(sid):
     rows = finmind("TaiwanStockPrice", sid, START)
     out = []
     for r in rows:
+        if not r.get("close"): continue      # 當天沒成交(價格 0):不存,避免走勢圖掉到 0
         f = 1.0   # 分割前的價格乘上比例,讓走勢圖連續(還原分割,不還原配息)
         for d, ratio in SPLITS.get(sid, []):
             if r["date"] < d: f *= ratio

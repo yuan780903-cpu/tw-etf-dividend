@@ -85,6 +85,29 @@ def fill_taiex():
     if add:
         rows += [add[d] for d in sorted(add)]; fh.save(p, rows); print("  加權指數用證交所補上:", ", ".join(sorted(add)))
 
+def heal_prices():
+    """ETF 歷史價自我修復:當天沒成交、價格記成 0 的列拿掉(會讓走勢圖、最大跌幅、波動度算錯)"""
+    n = 0
+    for f in os.listdir(os.path.join(DATA, "prices")):
+        p = os.path.join(DATA, "prices", f); R = load(p, []) or []; Q = [r for r in R if r[4]]
+        if Q and len(Q) != len(R): fh.save(p, Q); n += len(R) - len(Q)
+    if n: print("清除價格 0 的列", n)
+
+def merge_etf_divs():
+    """ETF 配息補漏:證交所/櫃買「除權息計算結果」近 100 天 → 補進 data/dividends(不吃 FinMind 額度)。
+    以前從沒配過息的 ETF 不會再查,第一次配息會一直漏掉(例:00949 2026-11-18);發放日之後由 FinMind 補"""
+    import fetch_divs
+    try: _, past = fetch_divs.calendar()
+    except Exception as e: print("ETF 除息結果失敗:", e); return
+    n = 0; cut = (TODAY - dt.timedelta(days=100)).isoformat()
+    for x in past:
+        p = os.path.join(DATA, "dividends", x["c"] + ".json")
+        if not x["c"].startswith("0") or x["k"] != "息" or not x["d"] or x["d"] < cut or not x["val"] or not os.path.exists(os.path.join(DATA, "prices", x["c"] + ".json")): continue
+        D = load(p, []) or []
+        if any(abs((dt.date.fromisoformat(d["ex"]) - dt.date.fromisoformat(x["d"])).days) <= 3 for d in D): continue
+        D.append(dict(ex=x["d"], pay="", cash=x["val"], ann="")); D.sort(key=lambda d: d["ex"]); fh.save(p, D); n += 1; print("  補 ETF 配息", x["c"], x["d"], x["val"])
+    print("ETF 配息補漏", n, "筆")
+
 QUICK = os.environ.get("MODE", "full") == "quick"   # 一鍵更新:只重算當天會變的大盤/法人/籌碼/股價/估價(約 10～15 分鐘)
 
 STEPS = []                     # 每一步的結果,寫進 data/run_log.json 給資料健康面板看
@@ -164,7 +187,7 @@ def main():
             recent = last_ex and (TODAY - dt.date.fromisoformat(last_ex)).days < 45          # 剛除息:等發放日/金額確認
             soon = TODAY.month in (s.get("exMonths") or []) or (TODAY.month % 12 + 1) in (s.get("exMonths") or [])
             return (0 if sid in upcoming else 1 if recent else 2 if soon else 3, -age)
-        queue = sorted([e for e in master if e["id"] not in need_full and summ.get(e["id"], {}).get("perYear", 1)], key=urgency)
+        queue = sorted([e for e in master if e["id"] not in need_full and (summ.get(e["id"], {}).get("perYear", 1) or (TODAY - dt.date.fromisoformat(STAMPS.get(e["id"], "2000-01-01"))).days >= 30)], key=urgency)   # 沒配過息的每 30 天也複查一次
         n = 0
         for e in queue:
             if urgency(e)[1] == 0: continue        # 今天已更新
@@ -177,6 +200,7 @@ def main():
 
     if QUICK:                          # 一鍵快速更新(約 10～15 分鐘):只重算當天會變的大盤、法人、籌碼、風險、期權
         print("== 快速模式 ==")
+        heal_prices(); merge_etf_divs()
         for x in (("build_summary.py",), ("build_etf_val.py",), ("fetch_inst.py",), ("fetch_market.py",), ("fetch_turnover.py",), ("build_futures.py",), ("build_macro_map.py",), ("fetch_breadth.py", "--keep", "300", "--max", "300"), ("build_tech.py",),
                   ("build_market_analysis.py",), ("fetch_news.py",), ("fetch_chips.py",),
                   # 個股股價/估價也要當天:更新財報檔裡的現價(已抓過的季報會跳過,約 2～3 分鐘)→ 重算個股頁、評分、估價篩選
@@ -190,6 +214,7 @@ def main():
     step("fetch_holdings.py", "--oldest", os.environ.get("HOLDINGS_PER_RUN", "70"), *(["--ids", ",".join(new_ids)] if new_ids else []))
 
     # 6. 總表
+    heal_prices(); merge_etf_divs()
     step("build_summary.py")
     step("build_etf_val.py")           # ETF 估價:便宜/合理/昂貴價＋位階(殖利率法、成長軌道法)
 

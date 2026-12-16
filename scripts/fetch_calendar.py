@@ -98,6 +98,20 @@ def fomc():
         elif "Meeting" in tt: out.append(dict(d=loc.date().isoformat(), t=loc.strftime("%H:%M"), c="US", n="🇺🇸 FOMC 利率決策", imp="極高", why="全世界最重要的利率決定，影響所有股市", prev="", src="Fed", key="FOMC"))
     return out
 
+def fomc_days():
+    """聯準會利率會議日期(美東最後一天),讀官網會議行事曆全部年份 → 網頁「利率會議」清單用,新年度公布就自動出現"""
+    M = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), 1)}; out = []
+    try:
+        h = get("https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"); h = h.decode("utf-8", "ignore") if isinstance(h, bytes) else h
+        for y, b in re.findall(r">(20\d\d) FOMC Meetings</a>(.*?)(?=>20\d\d FOMC Meetings</a>|$)", h, re.S):
+            for mo, d in zip(re.findall(r"fomc-meeting__month[^>]*>\s*<strong>([^<]+)", b), re.findall(r"fomc-meeting__date[^>]*>([^<]+)", b)):
+                if "notation" in d or "unscheduled" in d or "cancel" in d: continue
+                g = re.findall(r"\d+", d); k = M.get(mo.split("/")[-1].strip()[:3].lower())
+                if g and k: out.append(f"{y}-{k:02d}-{int(g[-1]):02d}")
+    except Exception as e: print("  聯準會會議日期失敗", e)
+    out = sorted(set(d for d in out if d >= f"{dt.date.today().year}-01-01"))
+    return out if len(out) >= 4 else (L("calendar.json", {}) or {}).get("fomc") or []
+
 def nth_wd(y, m, wd, n):
     ds = [d for d in range(1, calendar.monthrange(y, m)[1] + 1) if dt.date(y, m, d).weekday() == wd]
     return dt.date(y, m, ds[min(n, len(ds)) - 1])
@@ -339,7 +353,7 @@ def main():
         k = (e["d"], e["n"])
         if k in seen: continue
         seen.add(k); out.append(e)
-    fh.save(os.path.join(DATA, "calendar.json"), dict(updated=dt.datetime.now().strftime("%Y-%m-%d %H:%M"), ev=out,
+    fh.save(os.path.join(DATA, "calendar.json"), dict(updated=dt.datetime.now().strftime("%Y-%m-%d %H:%M"), ev=out, fomc=fomc_days(),
             note="美國時間已換算成台北時間；標「約」的台灣日期依官方慣例推算，實際以發布單位公告為準。美股休市依紐約證交所規則推算、台股休市來自證交所公告。「可能動向」是依最新數據趨勢的規則判斷，不是預測保證。"))
     print("calendar.json:", len(out), "件;", sum(1 for e in out if e["c"] == "US"), "美國 /", sum(1 for e in out if e["c"] == "TW"), "台灣")
 

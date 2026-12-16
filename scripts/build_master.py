@@ -36,12 +36,12 @@ for x in d:
     if sid in etf: continue
     cat, region, tags = classify(sid, name)
     etf[sid] = dict(id=sid, name=name, market="上市" if x["type"]=="twse" else "上櫃",
-                    listed=x["date"], category=cat, region=region, tags=tags)
+                    category=cat, region=region, tags=tags)
 # REITs 受益證券也收進來(一樣會配息)
 for x in d:
     if x["industry_category"] == "受益證券" and x["stock_id"] not in etf:
         etf[x["stock_id"]] = dict(id=x["stock_id"], name=x["stock_name"], market="上市" if x["type"]=="twse" else "上櫃",
-                                  listed=x["date"], category="不動產", region="台股", tags=["REITs"])
+                                  category="不動產", region="台股", tags=["REITs"])
 
 out = sorted(etf.values(), key=lambda e: e["id"])
 json.dump(out, open(os.path.join(ROOT, "data", "etf_master.json"), "w"), ensure_ascii=False, indent=1)

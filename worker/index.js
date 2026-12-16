@@ -102,7 +102,11 @@ async function pttRoute(req, env, url, H) {
 }
 
 export default {
-  async scheduled(ev, env, ctx) { if (env.GH_TOKEN) ctx.waitUntil([7, 13, 14].includes(new Date(ev.scheduledTime).getUTCHours()) && ev.cron != "30 23 * * SUN-THU" ? kick(env) : watchdog(env)); },
+  async scheduled(ev, env, ctx) {
+    const at = new Date(ev.scheduledTime);
+    if (env.GH_TOKEN && ev.cron == "30 23 * * SUN-THU" && at.getUTCDay() == 0)       // 台北週一 07:30:每週網站巡檢(共用看門狗的 cron,帳號 cron 數有上限)
+      ctx.waitUntil(gh(env, "/actions/workflows/inspect.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main" }) }));
+    if (env.GH_TOKEN) ctx.waitUntil([7, 13, 14].includes(new Date(ev.scheduledTime).getUTCHours()) && ev.cron != "30 23 * * SUN-THU" ? kick(env) : watchdog(env)); },
   async fetch(req, env) {
     const o = req.headers.get("Origin") || "", H = cors(o), url = new URL(req.url);
     if (req.method == "OPTIONS") return new Response(null, { headers: H });

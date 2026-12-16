@@ -61,6 +61,25 @@ def calendar():
     up = [x for x in up if x["d"] and x["d"] >= TODAY.isoformat()]; up.sort(key=lambda x: x["d"]); past.sort(key=lambda x: x["d"], reverse=True)
     print(f"除權息預告 {len(up)} 筆、今年已除權息 {len(past)} 筆"); return up, past
 
+def fix_cash(stocks, past):
+    """股利分派彙總表有些公司的「資本公積發放現金」沒填每股金額(例:台泥 2025 年度 0.8 元顯示 0)→ 現金股利少算。
+    用證交所/櫃買每天公布殖利率時採用的「每股股利」(現金+股票)補差額;單次配息且有除息結果的,直接用除息結果的精確金額"""
+    import official
+    ex = {}
+    for p in past:
+        if p["k"] == "息": ex.setdefault(p["c"], []).append(p["val"])
+    n = 0
+    for c, s in stocks.items():
+        for y, a in s["y"].items():
+            D = official.div_total(c, y)
+            if D is None or D - a["cash"] - a["stk"] <= max(.02, .03 * D): continue
+            cash = D - a["stk"]; e = ex.get(c) or []
+            if int(y) == TODAY.year - 1 and len(e) == 1 and abs(e[0] - cash) <= .03 * cash + .011: cash = e[0]
+            elif abs(cash - round(cash, 1)) <= max(.003, (s.get("px") or 0) * 6e-5): cash = round(cash, 1)
+            a["cash"] = round(cash, 3); a["fix"] = 1; a["k"] = max(a["k"], 1); n += 1
+            if a.get("eps") and a["eps"] > 0: a["pay"] = round(a["cash"] / a["eps"] * 100, 1)
+    print(f"  現金股利用官方每股股利補正 {n} 筆")
+
 def main():
     F = json.load(open(os.path.join(DATA, "fund", "fundamentals.json")))["companies"]
     years = list(range(ROC - 5, ROC + 1)); stocks = {}
@@ -81,7 +100,7 @@ def main():
             a["eps"] = fy.get("eps"); a["pay"] = round(a["tot"] / ni * 100, 1) if ni and ni > 0 and a["tot"] else None
             a["cash"] = round(a["cash"], 4); a["stk"] = round(a["stk"], 4); a["tot"] = round(a["tot"])
             a.pop("ni", None)
-    up, past = calendar()
+    up, past = calendar(); fix_cash(stocks, past)
     out = dict(updated=dt.datetime.now().strftime("%Y-%m-%d %H:%M"), years=[str(r + 1911) for r in years], stocks=stocks, up=up, past=past[:2000],
                note="股利依「股利所屬年度」歸戶，同一年度多次配息會加總；殖利率用目前股價計算。")
     fh.save(os.path.join(DATA, "stock_div.json"), out)

@@ -4,7 +4,7 @@
 """
 import json, os, sys, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import fetch_history as fh, shares
+import fetch_history as fh, shares, official
 DATA = fh.DATA
 L = lambda n, d=None: (json.load(open(os.path.join(DATA, n))) if os.path.exists(os.path.join(DATA, n)) else d)
 F = L("fund/fundamentals.json")["companies"]; EX = L("experts.json", {"stocks": {}})["stocks"]; DV = L("stock_div.json", {"stocks": {}, "years": []})
@@ -13,6 +13,12 @@ VPj = L("value_picks.json", {"top": [], "others": []}); VP = {x["id"]: x for x i
 HM = {x[0]: x for x in L("heatmap.json", {"items": []})["items"]}
 OUT = os.path.join(DATA, "stk"); os.makedirs(OUT, exist_ok=True)
 FIX = shares.par_fix(F)          # 非 10 元面額:{代號: 實際股數}
+def bps_of(c, t):
+    """每股淨值:優先用官方「每股參考淨值」(已扣庫藏股);沒有才用 權益÷股本"""
+    v = official.bvps().get(c)
+    if v is not None: return v
+    if c in FIX and t.get("eqP"): return t["eqP"] * 1000 / FIX[c]
+    return t["eqP"] * 10 / t["cap"] if t.get("eqP") and t.get("cap") else None
 def cashA(c, e):
     """每股現金股利;非 10 元面額改用「發放總額 ÷ 目前股數」(面額變更前的每股股利會失真)"""
     if not e: return None
@@ -51,7 +57,7 @@ def qtl(xs, q):
     k = (len(xs) - 1) * q; f = int(k); c = min(f + 1, len(xs) - 1)
     return xs[f] + (xs[c] - xs[f]) * (k - f)
 
-def valuation(f, px, cash_hist, sh=None):
+def valuation(f, px, cash_hist, sh=None, b0=None, pbh=None):
     """三種方法算 便宜/合理/昂貴 價:股利法、本益比法、股價淨值比法"""
     t = f.get("ttm") or {}; ys = sorted(f["y"], key=int); out = {}
     cs = [v for v in cash_hist if v and v > 0]
@@ -63,7 +69,8 @@ def valuation(f, px, cash_hist, sh=None):
         out["pe"] = [round(eps * qtl(pes, .2), 2), round(eps * qtl(pes, .5), 2), round(eps * qtl(pes, .8), 2)]
     def bps(d): return d["eqP"] * 10 / d["cap"] if d.get("eqP") and d.get("cap") else None
     pbs = [] if sh else [f["pxY"].get(y) / bps(f["y"][y]) for y in ys if f.get("pxY", {}).get(y) and bps(f["y"][y]) and bps(f["y"][y]) > 0]
-    b = t["eqP"] * 1000 / sh if sh and t.get("eqP") else bps(t)
+    if pbh and len(pbh) >= 4: pbs = [v for v in pbh.values() if v and v > 0]      # 歷年年底的官方股價淨值比
+    b = b0 if b0 is not None else t["eqP"] * 1000 / sh if sh and t.get("eqP") else bps(t)
     if b and b > 0 and len(pbs) >= 4:
         out["pb"] = [round(b * qtl(pbs, .2), 2), round(b * qtl(pbs, .5), 2), round(b * qtl(pbs, .8), 2)]
     if not out: return None
@@ -151,7 +158,7 @@ def main():
     yrs = DV.get("years", [])[:-1][-5:]
     for c in U:
         d = (DV["stocks"].get(c) or {}).get("y", {}); cash5 = [cashA(c, d.get(y)) for y in yrs]
-        VAL[c] = valuation(F[c], F[c]["px"], cash5, FIX.get(c)); CHK[c] = checks(F[c], cash5)
+        VAL[c] = valuation(F[c], F[c]["px"], cash5, FIX.get(c), bps_of(c, F[c]["ttm"]), official.pb_hist(c)); CHK[c] = checks(F[c], cash5)
     # ---- 輸出:評分總表(篩選器用)----
     sc = {c: [F[c]["name"], F[c].get("ind"), F[c]["px"], *scores[c], R(M[c]["yld"], 2), R(M[c]["pe"], 1), R(M[c]["roe"], 1), chip[c][0], sum(1 for x in CHK[c] if not x[1]), (VAL[c] or {}).get("zone"), M[c]["streak"]] for c in U}
     fh.save(os.path.join(DATA, "scores.json"), dict(updated=dt.datetime.now().strftime("%Y-%m-%d %H:%M"), cols=["名稱", "產業", "股價", "價值", "成長", "獲利", "健康", "股利", "總評", "殖利率", "本益比", "ROE", "主力", "體質警示數", "估價", "連續配息"], stocks=sc,
@@ -193,7 +200,7 @@ def main():
         dv = [[y, R(d[y].get("cash"), 3), R(d[y].get("stk"), 3), d[y].get("pay"), R(cashA(c, d[y]) / f["px"] * 100, 2) if cashA(c, d[y]) and f["px"] else None] for y in DV.get("years", []) if y in d]
         vp = VP.get(c); hm = HM.get(c)
         doc = dict(c=c, n=f["name"], ind=f.get("ind"), mkt=f.get("mkt"), px=f["px"], chg=hm[4] if hm else None, mcap=hm[3] if hm else None, ttmL=f.get("ttmLabel"),
-                   s=scores[c], chip=chip[c], val=VAL[c], chk=CHK[c], bpsT=R(t["eqP"] * 1000 / FIX[c], 2) if c in FIX and t.get("eqP") else R(t["eqP"] * 10 / t["cap"], 2) if t.get("eqP") and t.get("cap") else None, m={k: R(m[k], 2) for k in ("pe", "pb", "yld", "roe", "gm", "om", "debt", "cur", "revG3", "epsG", "yoy3", "cfoQ", "pay")} | dict(streak=m["streak"], eps=R(t["niP"] * 1000 / FIX[c], 2) if c in FIX and t.get("niP") is not None else t.get("eps")),
+                   s=scores[c], chip=chip[c], val=VAL[c], chk=CHK[c], bpsT=R(bps_of(c, t), 2), m={k: R(m[k], 2) for k in ("pe", "pb", "yld", "roe", "gm", "om", "debt", "cur", "revG3", "epsG", "yoy3", "cfoQ", "pay")} | dict(streak=m["streak"], eps=R(t["niP"] * 1000 / FIX[c], 2) if c in FIX and t.get("niP") is not None else t.get("eps")),
                    fin=fin, rv=(m["rs"] or {}).get("ser", [])[-24:], dv=dv, ch=CH.get(c), cs=CS.get(c), rt=rtg.get(c, [])[:10], ex=EX.get(c, {}).get("hit", []),
                    vp=dict(rank=vp.get("rank"), score=vp.get("score"), zone=vp.get("zone"), band=vp.get("band"), mos=vp.get("mos"), iv=vp.get("iv"), why=vp.get("why")) if vp else None)
         fh.save(os.path.join(OUT, f"{c}.json"), doc); n += 1

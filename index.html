@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.16.2">
+<meta name="app-version" content="v2026.12.16.3">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -1770,6 +1770,7 @@ button{-webkit-tap-highlight-color:transparent}
 .cal-eff{margin:4px 0 0!important;font-size:12.5px;line-height:1.6;color:var(--ink)!important;background:var(--panel);border-radius:9px;padding:6px 9px}.cal-dir{display:inline-block;background:var(--c);color:#fff;border-radius:6px;padding:0 7px;font-weight:800;font-size:11.5px;margin-right:6px}
 .cal-e.hol b{color:#B45309}
 /* 資料健康 */
+#hpDlg .gd-box{overflow-y:auto;display:block}#hpDlg .hp-off{flex:none;max-height:none;overflow-x:auto}#hpDlg .hp-off td:last-child{white-space:normal;min-width:150px;text-align:left}
 .hp-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 12px}.hp-row .hp-btn{margin:0}
 .hp-btn.err{border-color:#F5B3B3;color:#CF3A3A}
 #ipDlg .gx-tb td{text-align:left;vertical-align:top}.ip-g{margin:12px 0 4px;font-size:14px}.ip-st{white-space:nowrap}.ip-h{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ip-h span{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--sub)}
@@ -2100,7 +2101,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.2</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.3</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2228,7 +2229,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.2</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.3</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -4661,7 +4662,7 @@ const MCQ = {  // 即時行情(Yahoo):油價等
   "DX-Y.NYB": {n: "美元指數", u: "", base: "95～105 為常見區間；105 以上屬強勢美元", say: "美元對歐元、日圓、英鎊等一籃子貨幣的強弱。", hi: "美元走強 → 資金回流美國，台幣貶值、外資賣台股，新興市場承壓。", lo: "美元走弱 → 資金流向亞洲與新興市場，台股、台幣受惠。", st: v => v >= 108 ? "hot" : v >= 104 ? "warm" : v >= 94 ? "ok" : "cold"},
   "^VIX": {n: "VIX 恐慌指數", u: "", base: "12～20 為平靜；20～30 緊張；30 以上恐慌", say: "從 S&P 500 選擇權價格算出來的「市場預期波動」。", hi: "VIX 飆高 → 恐慌賣壓，但極端高點常是短線底部。", lo: "VIX 很低 → 市場安逸，要小心突發利空。", st: v => v >= 30 ? "bad" : v >= 20 ? "warm" : v >= 12 ? "ok" : "hot"},
 };
-const FOMC = ["2026-01-28", "2026-03-18", "2026-04-29", "2026-06-17", "2026-07-29", "2026-09-16", "2026-10-28", "2026-12-09"];
+let FOMC = ["2026-01-28", "2026-03-18", "2026-04-29", "2026-06-17", "2026-07-29", "2026-09-16", "2026-10-28", "2026-12-09"];
 const mcS = id => MC && MC.s[id];
 const mcLast = id => { const s = mcS(id); return s && s.rows.length ? s.rows[s.rows.length - 1] : null; };
 const mcPrev = (id, k = 1) => { const s = mcS(id); return s && s.rows.length > k ? s.rows[s.rows.length - 1 - k] : null; };
@@ -4756,6 +4757,7 @@ async function loadMacro(){
   if (MC) return;
   $("#macro").innerHTML = `<div class="box"><div class="sk" style="height:180px"></div></div><div class="box"><div class="sk" style="height:320px"></div></div>`;
   MC = await getJ("macro");
+  { const C = await getJ("calendar"); if (C && C.fomc && C.fomc.length) FOMC = C.fomc; }   // 會議日期每天從聯準會官網更新(含隔年)
   if (!MC) { $("#macro").innerHTML = `<div class="box empty">總經資料載入失敗，請稍後重新整理</div>`; return; }
   renderMacro();
 }
@@ -4799,8 +4801,8 @@ function renderMacro(){
       <div><h3 class="mc-h3">📜 歷次利率決策</h3><div class="gx-tw" style="max-height:340px"><table class="gx-tb"><thead><tr><th>生效日</th><th>動作</th><th>調整後區間</th></tr></thead><tbody>
         ${F.slice().reverse().map(x => `<tr><td>${x.d}</td><td class="${x.bp > 0 ? "pos" : "neg"}"><b>${x.bp > 0 ? "▲ 升息" : "▼ 降息"} ${Math.abs(x.bp) / 25} 碼</b></td><td class="num">${fmt(x.lo, 2)}～${fmt(x.up, 2)}%</td></tr>`).join("")}</tbody></table></div></div>
       <div><h3 class="mc-h3">🔮 市場預期的利率（聯邦基金期貨）</h3><div id="mcZQ"><div class="sk" style="height:200px"></div></div>
-        <h3 class="mc-h3" style="margin-top:14px">📅 2026 年利率會議（FOMC）</h3><div class="mc-fomc">${FOMC.map(d => `<span class="${d < today ? "past" : d == nextF ? "next" : ""}">${d.slice(5).replace("-", "/")}${d == nextF ? "<b>下一次</b>" : ""}</span>`).join("")}</div>
-        <p class="mknote">台灣時間通常在會議結束當天的隔日凌晨 2:00／3:00 公布決議，之後主席記者會；每年 3、6、9、12 月會公布「點陣圖」（官員對未來利率的預測）。</p></div></div>
+        <h3 class="mc-h3" style="margin-top:14px">📅 利率會議（FOMC，美東決議日）</h3><div class="mc-fomc">${FOMC.filter(d => d >= today || d.slice(0, 4) == today.slice(0, 4)).map(d => `<span class="${d < today ? "past" : d == nextF ? "next" : ""}">${d.slice(0, 4) == today.slice(0, 4) ? "" : d.slice(0, 4) + "/"}${d.slice(5).replace("-", "/")}${d == nextF ? "<b>下一次</b>" : ""}</span>`).join("")}</div>
+        <p class="mknote">台灣時間通常在會議結束當天的隔日凌晨 2:00／3:00 公布決議，之後主席記者會；每季一次會公布「點陣圖」（官員對未來利率的預測）。</p></div></div>
     ${mcCard("FED") ? "" : ""}
     <div class="mc-grid">${["DGS2", "EFFR"].map(id => mcCard(id)).join("")}<div class="mc-c mc-expl"><div class="mc-ch1"><b>聯準會利率，白話怎麼看？</b></div><div class="mc-base"><b>📏 基準值</b>${MCM.FED.base}</div><p class="mc-say">${MCM.FED.say}</p><div class="mc-hl2"><span>⬆ 偏高</span>${MCM.FED.hi}</div><div class="mc-hl2 lo"><span>⬇ 偏低</span>${MCM.FED.lo}</div></div></div></div>
 
@@ -4884,7 +4886,7 @@ function mcCal(){
     ["初領失業救濟金", `每週四 ${t(now)}`, "最即時的就業溫度"],
     ["零售銷售", `每月約 15 日 ${t(now)}`, "消費力道"],
     ["GDP 初值", `1、4、7、10 月底 ${t(now)}`, "上一季經濟成長"],
-    ["聯準會利率決議", `會議最後一天，台灣時間隔日凌晨 ${dst(now) ? "2:00" : "3:00"}`, nextF ? `下一次 ${nextF.slice(5).replace("-", "/")}` : "2027 日程以官方公告為準"],
+    ["聯準會利率決議", `會議最後一天，台灣時間隔日凌晨 ${dst(now) ? "2:00" : "3:00"}`, nextF ? `下一次 ${nextF.replace(/-/g, "/")}` : "日程以官方公告為準"],
     ["密大消費者信心", "每月第二、第四個週五 23:00 左右", "初值與終值"],
   ];
 }
@@ -7165,8 +7167,9 @@ async function healthUI(){
     d.innerHTML = `<div class="gd-box"><div class="gd-hd"><h2>🩺 資料健康 <small>檢查時間 ${H.updated}・最近交易日 ${H.expected}${H.run && H.run.at ? `・這次更新 ${H.run.n} 個步驟、${H.run.fail} 個沒完成、共 ${Math.round((H.run.sec || 0) / 60)} 分鐘` : ""}</small></h2><button class="gd-x">✕</button></div>
       <p class="kid-mini">👶 <b>白話</b>：像每天幫網站做健康檢查。每份資料都檢查「有沒有抓到、筆數夠不夠、日期新不新、數字合不合理」，還會互相比對。如果新抓的資料少了一半以上，系統會判定抓壞了、自動換回上一版，所以網站不會出現抓到一半的資料。</p>
       ${(H.cross || []).length ? `<div class="hp-x">${H.cross.map(c => `<p>${ic[c.status]} ${esc(c.msg)}</p>`).join("")}</div>` : `<p class="hp-ok">✅ 交叉比對一致（總表、三大法人、大盤歷史的數字互相吻合）</p>`}
+      ${(H.off || []).length ? `<h3 class="in-t" style="margin:12px 0 6px">🏛️ 和官方公布的數字逐筆核對</h3><div class="gx-tw hp-off"><table class="gx-tb"><thead><tr><th>項目</th><th>結果</th><th>比對</th><th>不符</th><th>說明</th></tr></thead><tbody>${H.off.map(o => `<tr><td><b>${esc(o.name)}</b></td><td>${ic[o.status] || "➖"}</td><td class="num">${fmt(o.n, 0)}</td><td class="num">${fmt(o.bad, 0)}</td><td>${esc(o.msg || "")}</td></tr>`).join("")}</tbody></table></div>` : ""}
       ${(H.restored || []).length ? `<p class="hp-r">♻️ 這次自動還原：${H.restored.join("、")}</p>` : ""}
-      <div class="gx-tw" style="max-height:60vh"><table class="gx-tb"><thead><tr><th>資料</th><th>狀態</th><th>資料日期</th><th>筆數</th><th>說明</th></tr></thead><tbody>
+      <div class="gx-tw" style="flex:none"><table class="gx-tb"><thead><tr><th>資料</th><th>狀態</th><th>資料日期</th><th>筆數</th><th>說明</th></tr></thead><tbody>
       ${R.map(i => `<tr><td><b>${i.name}</b><small style="display:block;color:var(--sub)">${i.k}</small></td><td>${ic[i.status]}</td><td>${i.d || "—"}</td><td class="num">${i.n == null ? "—" : fmt(i.n, 0)}</td><td>${esc(i.msg || "正常")}</td></tr>`).join("")}</tbody></table></div>
       <p class="mknote">${esc(H.note || "")}</p></div>`;
     d.classList.add("on"); d.querySelector(".gd-x").onclick = () => d.classList.remove("on"); d.onclick = e => { if (e.target == d) d.classList.remove("on"); };
@@ -7174,7 +7177,7 @@ async function healthUI(){
   window.hpOpen = hpOpen;
 }
 setTimeout(healthUI, 2000);
-/* ================= 🛡️ 每週巡檢(scripts/inspect_site.py,每週日 10:00):網站本體/資料/雲端推播/看門狗/排程與來源,能修的自動修 ================= */
+/* ================= 🛡️ 每週巡檢(scripts/inspect_site.py,每週一 07:30):網站本體/資料/雲端推播/看門狗/排程與來源,能修的自動修 ================= */
 async function inspUI(){
   const I = await getJ("inspect"); if (!I) return;
   const ic = {ok: "✅", warn: "⚠️", err: "⛔", fixed: "🔧"}, nm = {ok: "全部正常", warn: "有項目要注意", err: "有問題待處理"};
@@ -7470,7 +7473,7 @@ function ixChart(el, V, ks, CO, NM, ixName){
 
 /* ================= 🗞️ 盤勢摘要時間軸(大盤頁最上面)＋手機推播:晨報/台股開盤/收盤/三大法人/美股開盤/美股收盤 =================
    內容由雲端 Worker etf-alert 在各時間點產生(GET /briefs),有開「關網站也通知」的手機同時收到推播 */
-function BRFL(){ return [["am", "☀️", "晨報", "tw", 510], ["pre", "⏰", "開盤前檢查表", "tw", 524], ["open", "🔔", "台股開盤", "tw", 545], ["chk", "✅", "開盤檢查表", "tw", 555], ["close", "🔔", "台股收盤", "tw", 815], ["inst", "🏦", "三大法人", "tw", 900], ["no", "🌙", "台指期夜盤開盤", "tw", 905], ["uso", "🇺🇸", "美股開盤", "ny", 575], ["nc", "🌙", "台指期夜盤收盤", "tw", 302], ["usc", "🇺🇸", "美股收盤", "ny", 965]]; }   // 用函式宣告(會提升),頁面載入時先畫雷達也不會出錯
+function BRFL(){ return [["am", "☀️", "晨報", "tw", 510], ["pre", "⏰", "開盤前檢查表", "tw", 524], ["open", "🔔", "台股開盤", "tw", 545], ["chk", "✅", "開盤檢查表", "tw", 555], ["close", "🔔", "台股收盤", "tw", 815], ["inst", "📊", "收盤總結（成交量＋法人）", "tw", 900], ["no", "🌙", "台指期夜盤開盤", "tw", 905], ["uso", "🇺🇸", "美股開盤", "ny", 575], ["nc", "🌙", "台指期夜盤收盤", "tw", 302], ["usc", "🇺🇸", "美股收盤", "ny", 965]]; }   // 用函式宣告(會提升),頁面載入時先畫雷達也不會出錯
 var BRS = {items: [], t: 0, err: ""};
 function nyDiff(){ try { const d = new Date(), f = z => new Date(d.toLocaleString("en-US", {timeZone: z})); return Math.round((f("Asia/Taipei") - f("America/New_York")) / 36e5); } catch (e) { return 13; } }
 function brfWhen(ts){            // 發布時間說成「今天下午 15:50」「昨天晚上 22:35」「前天早上 08:30」,更早的寫日期＋星期
@@ -8099,7 +8102,7 @@ function o2AumOf(v){ const a = +v || 0; const r = O2AUM.find(([, lo, hi]) => a >
 function o2Iss(full){ const s = String(full || "").replace("中國信託", "中信").replace("兆豐國際", "兆豐");
   const K = ["富蘭克林華美", "華南永昌", "第一金", "大華銀", "元大", "富邦", "國泰", "復華", "群益", "台新", "兆豐", "街口", "統一", "中信", "凱基", "永豐", "野村", "玉山", "聯邦", "安聯", "聯博", "摩根", "貝萊德", "新光", "宏利", "富達", "柏瑞", "保德信"];
   return K.find(k => s.startsWith(k)) || (s ? s.replace(/證券投資信託.*$/, "") : "其他"); }
-const O2FC = {"月配": "#DB2777", "季配": "#2563EB", "半年配": "#0D9488", "年配": "#D97706", "不配息": "#64748B"};
+const O2FC = {"月配": "#DB2777", "雙月配": "#9333EA", "季配": "#2563EB", "半年配": "#0D9488", "年配": "#D97706", "不配息": "#64748B"};
 function o2Row(e){ const n = (typeof INAV != "undefined" && INAV && INAV[e.id]) || {}, vz = typeof evZ == "function" && EV ? evZ(e.id) : null, vp = vz && typeof evP == "function" ? evP(e.id) : null, ne = typeof nextEx == "function" ? nextEx(e) : null;
   return {e, is: o2Iss(e.issuer), prem: n.nav > 0 && n.px > 0 ? n.prem : null, flow: n.du && n.prev ? n.du * n.prev : null, vz, vp: vp == 999 ? null : vp, tas: e.ta ? e.ta.score : null, soon: ne && dayDiff(ne.ex) <= 30 ? ne : null}; }
 function o2List(){
@@ -8133,7 +8136,7 @@ function o2Flt(){
   const el = $("#o2Flt"); if (!el) return; const st = o2St(), R = S.map(o2Row), cnt = f => { const o = {}; R.forEach(x => { const k = f(x); if (k) o[k] = (o[k] || 0) + 1; }); return o; };
   const ci = cnt(x => x.is), cf = cnt(x => x.e.freq), cr = cnt(x => x.e.region), cv = cnt(x => x.vz), soon = R.filter(x => x.soon).length;
   el.innerHTML = o2Dd("iss", "發行投信", [["全部", S.length], ...Object.entries(ci).sort((a, b) => (a[0] == "其他") - (b[0] == "其他") || b[1] - a[1])], pzColor)
-    + o2Dd("freq", "配息", [["全部", null], ...["月配", "季配", "半年配", "年配", "不配息"].map(k => [k, cf[k] || 0])], k => O2FC[k] || "#64748B")
+    + o2Dd("freq", "配息", [["全部", null], ...["月配", "雙月配", "季配", "半年配", "年配", "不配息"].map(k => [k, cf[k] || 0])], k => O2FC[k] || "#64748B")
     + o2Dd("reg", "市場", [["全部", null], ["台股", cr["台股"] || 0], ["海外", cr["海外"] || 0]], k => k == "台股" ? "#E0533D" : "#2563EB")
     + o2Dd("aum", "規模", [["全部", null], ...O2AUM.map(([k]) => [k, R.filter(x => o2AumOf(x.e.aum) == k).length])], k => (O2AUM.find(r => r[0] == k) || [])[3] || "#94A3B8")
     + o2Dd("val", "估價", [["全部", null], ...["便宜", "合理", "偏貴", "昂貴"].map(k => [k, EV ? cv[k] || 0 : null])], evZC)

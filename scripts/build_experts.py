@@ -4,7 +4,7 @@
 """
 import json, os, sys, statistics as st, datetime as dt, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import fetch_history as fh, shares
+import fetch_history as fh, shares, official
 DATA = fh.DATA; F = json.load(open(os.path.join(DATA, "fund", "fundamentals.json")))
 YEARS = F["years"]; Y = [str(y) for y in YEARS]
 UA = {"User-Agent": "Mozilla/5.0"}
@@ -109,7 +109,8 @@ def evaluate(c, d, t, px, dpct, DV, FIX, Y=Y):
     if c in FIX:   # 面額變更前的每股數字會失真:EPS 改用 淨利 ÷ 目前股數
         t = dict(t, eps=t["niP"] * 1000 / sh if t.get("niP") is not None else None)
         eps = [((d["y"].get(y) or {}).get("niP") or 0) * 1000 / sh if (d["y"].get(y) or {}).get("niP") is not None else None for y in Y]
-    bvps = t["eqP"] * 1000 / sh if sh and t.get("eqP") else None
+    bvps = official.bvps().get(c) if FIX else None            # 今天選股用官方每股淨值(已扣庫藏股);回測用當時財報推算
+    if bvps is None: bvps = t["eqP"] * 1000 / sh if sh and t.get("eqP") else None
     pe = px / t["eps"] if t.get("eps") and t["eps"] > 0 else None
     pb = px / bvps if bvps and bvps > 0 else None
     roe = ratio(t.get("niP"), t.get("eqP"))

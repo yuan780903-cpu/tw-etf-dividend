@@ -32,12 +32,14 @@ def issued():
         os.makedirs(os.path.dirname(CACHE), exist_ok=True); json.dump(out, open(CACHE, "w"))
     _SH = out; return out
 
-def par_fix(F):
-    """F = fundamentals.json 的 companies;回傳需要修正的 {代號: 實際股數}"""
-    sh = issued(); fix = {}
+def par_fix(F, mcap=False):
+    """F = fundamentals.json 的 companies;回傳需要修正的 {代號: 實際股數}
+    面額就是 10 元、只是季報後增減資的公司(例:東森、和運租車)不能拿來改每股數字(2026-12-16 修);只算市值時 mcap=True 才一併用實際股數"""
+    import official
+    sh = issued(); fix = {}; par = {} if mcap else official.par()
     for c, d in F.items():
         cap = (d.get("ttm") or {}).get("cap"); s = sh.get(c)
-        if cap and s and abs(cap * 100 / s - 1) > 0.2: fix[c] = s
+        if cap and s and abs(cap * 100 / s - 1) > 0.2 and par.get(c) != 10: fix[c] = s
     return fix
 
 if __name__ == "__main__":

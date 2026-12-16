@@ -56,7 +56,8 @@ def main():
     try:
         # 大盤本益比(上市櫃全部公司:總市值 ÷ 近四季稅後淨利),與自己歷年比較
         F = L("fund/fundamentals.json")["companies"]; ys = sorted({y for f in F.values() for y in f.get("y", {})}, key=int); FIX = shares.par_fix(F)
-        cap = sum((f["px"] or 0) * (FIX.get(c) or f["ttm"]["cap"] * 100) for c, f in F.items() if f.get("px") and f.get("ttm") and f["ttm"].get("cap") and f["ttm"].get("niP") is not None)
+        MC = shares.par_fix(F, mcap=True)
+        cap = sum((f["px"] or 0) * (MC.get(c) or f["ttm"]["cap"] * 100) for c, f in F.items() if f.get("px") and f.get("ttm") and f["ttm"].get("cap") and f["ttm"].get("niP") is not None)
         def capY(c, f, y):   # 歷年市值:非 10 元面額用 年底股價 ÷ 當年 EPS × 淨利(股數隨面額變動,不能用股本換算)
             d = f["y"][y]
             if c in FIX and d.get("eps"): return f["pxY"][y] / d["eps"] * d["niP"] * 1000

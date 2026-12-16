@@ -1,8 +1,6 @@
 name: 每週網站巡檢
 on:
-  schedule:
-    - cron: "0 2 * * 0"        # 每週日 台北 10:00(GitHub 的星期 0=週日,和 Cloudflare 不同)
-  workflow_dispatch:            # 也可以在 GitHub 頁面手動觸發
+  workflow_dispatch:            # 由 Cloudflare etf-update 每週一台北 07:30 準時觸發(GitHub 自己的排程會延遲或漏跑);也可手動觸發
 permissions:
   contents: write               # 寫 data/inspect.json、自動修復 commit
   actions: write                # 資料壞了自動觸發 update.yml

@@ -16,6 +16,7 @@ def freq_of(divs):
     gaps = sorted((b - a).days for a, b in zip(ds, ds[1:]))
     g = gaps[len(gaps) // 2]
     if g < 45:  return "月配", 12
+    if g < 76:  return "雙月配", 6               # 00907、00930
     if g < 130: return "季配", 4
     if g < 250: return "半年配", 2
     return "年配", 1
@@ -72,11 +73,13 @@ def main():
         fname, fn = freq_of(divs)
         hp = os.path.join(DATA, "holdings", e["id"] + ".json")
         h = load(hp) if os.path.exists(hp) else {}
-        PER = {"月配": 12, "季配": 4, "半年配": 2, "年配": 1}
+        PER = {"月配": 12, "雙月配": 6, "季配": 4, "半年配": 2, "年配": 1}
         if len(divs) <= 2 and h.get("freqYahoo") in PER:   # 配息紀錄太少 -> 以投信公告的頻率為準
             fname, fn = h["freqYahoo"], PER[h["freqYahoo"]]
         cut = (TODAY - dt.timedelta(days=365)).isoformat()
-        ttm = sum(d["cash"] for d in divs if d["ex"] >= cut)
+        W = [d for d in divs if cut < d["ex"] <= TODAY.isoformat()]                 # 近一年:不含去年同一天(否則除息當天會多算一次)、不含還沒除息的
+        if fn and len(W) == fn + 1 and (dt.date.fromisoformat(W[0]["ex"]) - dt.date.fromisoformat(cut)).days <= 12: W = W[1:]   # 除息日每年差幾天,多框到一次就拿掉最舊的
+        ttm = sum(d["cash"] for d in W)
         recent = divs[-fn:] if fn else []
         rows.append(dict(e,
             price=last[4], date=last[0], chg=round(last[4] - prev[4], 3), chgPct=round((last[4] / prev[4] - 1) * 100, 2) if prev[4] else 0,

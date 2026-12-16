@@ -1,7 +1,7 @@
 """美國總經指標 -> data/macro.json(來源:聖路易聯準銀行 FRED 公開 CSV,免金鑰)
 月資料存 2010 起;日資料近 3 年保留每日、更早取每週最後一筆
 """
-import csv, io, json, os, sys, time, datetime as dt, urllib.request
+import csv, io, json, os, re, sys, time, datetime as dt, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import fetch_history as fh
 SER = {  # id: (轉換, 頻率)  轉換: lvl 原值 / yoy 年增率 / chg 月增量
@@ -64,6 +64,16 @@ def taiwan():
             if len(r) >= 3 and r[1].isdigit() and len(r[1]) == 5: rows.append((f"{int(r[1][:3]) + 1911}{r[1][3:]}", float(r[2])))
         ser("ORDERS", rows, "yoy"); tw["ORDERS"]["amt"] = rows[-1][1] if rows else None
     except Exception as e: print("  外銷訂單失敗", e)
+    try:                                   # 出口:財政部每月 7～9 日公布(美元計價,新聞講的就是這個);國發會那份要到月底才更新,只當備援
+        y1 = dt.date.today().year - 1911
+        t = urllib.request.urlopen(urllib.request.Request(f"https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9801&ymt={y1}12&kind=21&type=1&funid=i8121&cycle=41&outmode=12&compmode=00&outkind=1&fldspc=0,1,", headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read().decode("utf-8-sig", "ignore")
+        rows = []
+        for r in csv.reader(io.StringIO(t)):
+            g = re.match(r"\s*(\d+)年\s*(\d+)月", r[0]) if len(r) >= 2 else None
+            if g and r[1].replace(",", "").replace(".", "").strip().isdigit(): rows.append((f"{int(g[1]) + 1911}{int(g[2]):02d}", float(r[1].replace(",", ""))))
+        old = ((tw.get("EXPORT") or {}).get("rows") or [["", 0]])[-1][0].replace("-", "")[:6]
+        if len(rows) > 150 and max(rows)[0] >= old: ser("EXPORT", rows, "yoy"); tw["EXPORT"]["src"] = "財政部（美元計價）"
+    except Exception as e: print("  財政部出口失敗,用國發會", e)
     for k in ("ORDERS", "LIGHT", "EXPORT", "M1B", "TWUNEMP", "ORDERIDX", "LOANRATE", "IPI"):   # 抓不到時沿用上次資料(經濟部擋雲端 IP)
         if not (tw.get(k) or {}).get("rows"):
             try:

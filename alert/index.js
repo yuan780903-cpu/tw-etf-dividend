@@ -301,7 +301,7 @@ async function genTw(T, k){
   const ox = o ? `；櫃買 ${nf(o.px, 2)}（${pc(chg(o), 2)}）` : "", sx = s ? `；台積電 ${nf(s.px)}（${pc(chg(s), 2)}）` : "";
   if (k == "open") return {title: `🔔 台股開盤 ${md(T.day)}`, body: `加權開 ${nf(t.o)}（${pc(t.o && (t.o / t.y - 1) * 100, 2)}），現 ${nf(t.px)}（${pc(chg(t), 2)}）${ox}${sx}。`, radar: 1};
   const [ext, M, B] = await Promise.all([usExt(USX, "close"), twMin(T.day), turnBase(T.day)]);   // 台股收盤(13:35)時美股正在夜盤
-  const vol = M ? `盤中成交 ${nf(M.amt)} 億${B ? `（昨天 ${nf(B.pv)} 億；基準 20 日均量 ${nf(B.avg)} 億，${(M.amt / B.avg).toFixed(2)} 倍，${volWord(M.amt / B.avg)}）` : ""}。` : "";
+  const vol = M ? `盤中成交 ${nf(M.amt)} 億${B ? `（昨天 ${nf(B.pv)} 億；基準 20 日均量 ${nf(B.avg)} 億，${(M.amt / B.avg).toFixed(2)} 倍，${volWord(M.amt / B.avg)}）` : ""}。法人買賣超約 15:05 公布後再通知。` : "";
   return {title: `🔔 台股收盤 ${md(T.day)}`, body: `加權收 ${nf(t.px, 2)}，${t.px >= t.y ? "漲" : "跌"} ${nf(Math.abs(t.px - t.y), 2)} 點（${pc(chg(t), 2)}）${ox}${sx}。${vol}${ext ? " " + ext : ""}`, radar: 1};
 }
 async function futOI(day){   // 期交所 臺股期貨 外資淨未平倉(口);CSV 是 Big5,只取數字欄,用每天第 3 列(自營商、投信、外資及陸資)
@@ -322,12 +322,19 @@ async function genInst(T){
   const fut = await futOI(T.day);
   if (!fut && T.m < 930) return null;   // 15:30 前等期交所期貨資料;櫃買中心擋雲端主機(302),上櫃抓得到才附上
   const mt = await getJ(`https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=${d}&response=json`), mr = mt && mt.data && mt.data.find(r => r[0] == roc), amt = mr ? num(mr[2]) / 1e8 : null;
-  let body = `上市：外資 ${yi(a.fi)} 億、投信 ${yi(a.it)} 億、自營商 ${yi(a.dl)} 億，合計 ${yi(a.tot)} 億${amt ? `（大盤成交 ${nf(amt)} 億）` : ""}。`;
+  /* 2026-12-16 起改成「收盤總結」:先講全天成交量(附昨天與 20 日均量基準),再講法人買賣超(附外資近 5 日與連續天數) */
+  const [TB, IJ] = await Promise.all([turnBase(T.day), getJ(BOARD.replace("board.json", "inst.json") + "?t=" + Date.now())]), w = IJ && IJ.twse, px = mr ? num(mr[4]) : null, dp = mr ? num(mr[5]) : null;
+  let body = px ? `加權收 ${nf(px, 2)}（${pc(dp / (px - dp) * 100, 2)}）。` : "";
+  if (amt) body += `📊 成交量 ${nf(amt)} 億${TB ? `：昨天 ${nf(TB.pv)} 億（${pc((amt / TB.pv - 1) * 100, 0)}）、基準 20 日均量 ${nf(TB.avg)} 億（${(amt / TB.avg).toFixed(2)} 倍，${volWord(amt / TB.avg)}）` : ""}。`;
+  body += `🏦 法人買賣超（上市）：外資 ${yi(a.fi)} 億、投信 ${yi(a.it)} 億、自營商 ${yi(a.dl)} 億，合計 ${yi(a.tot)} 億。`;
+  if (w && w.fiH) { const H = (w.d == d ? w.fiH.slice(0, -1) : w.fiH).concat(a.fi), sg = Math.sign(a.fi); let k = 0; for (let i = H.length - 1; i >= 0 && Math.sign(H[i]) == sg; i--) k++;
+    if (H.length >= 5) body += `外資近 5 日合計 ${yi(H.slice(-5).reduce((s, x) => s + x, 0))} 億${k >= 2 ? `，連續 ${k} 天${sg > 0 ? "買" : "賣"}超` : ""}。`; }
   if (b) body += `上櫃：外資 ${yi(b.fi)}、投信 ${yi(b.it)}、自營商 ${yi(b.dl)}，合計 ${yi(b.tot)} 億。`;
   if (fut) { const A = Math.abs(fut.oi), pA = fut.prev == null ? null : Math.abs(fut.prev), same = fut.prev != null && (fut.prev < 0) == (fut.oi < 0);
     body += `外資台指期${fut.oi < 0 ? "淨空單" : "淨多單"} ${nf(A)} 口${same && A != pA ? `（比前一日${A > pA ? "多" : "少"} ${nf(Math.abs(A - pA))} 口）` : ""}。`; }
-  body += `→ 法人今天${a.tot + (b ? b.tot : 0) >= 0 ? "偏買" : "偏賣"}。${b ? "" : "（上櫃法人稍晚見網站法人儀表板）"}`;
-  return {title: `🏦 三大法人 ${md(T.day)}`, body};
+  const up = dp > 0, big = amt && TB && amt / TB.avg >= 1.1, buy = a.tot + (b ? b.tot : 0) >= 0;
+  body += `→ ${mr ? `${up ? "價漲" : dp < 0 ? "價跌" : "價平"}${TB && amt ? (big ? "量增" : amt / TB.avg <= .9 ? "量縮" : "量平") : ""}、` : ""}法人今天${buy ? "偏買" : "偏賣"}${mr && TB && amt ? (up && big && buy ? "，買盤比較扎實" : !up && big && !buy ? "，賣壓偏重" : "") : ""}。${b ? "" : "（上櫃法人稍晚見網站法人儀表板）"}`;
+  return {title: `📊 收盤總結：成交量＋法人 ${md(T.day)}`, body};
 }
 async function genUs(N, k){
   const y = await spark(["^DJI", "^GSPC", "^IXIC", "^SOX", "TSM", "^VIX"]), g = x => y[x] || {}, sp = g("^GSPC");
