@@ -211,6 +211,7 @@ def main():
             step(*x)
         step("validate.py"); print("快速模式完成"); return
     # 5. 持股/規模輪流更新
+    step("fetch_holdings.py", "--daily")                  # 每檔 ETF 當日持股(台股優先)
     step("fetch_holdings.py", "--oldest", os.environ.get("HOLDINGS_PER_RUN", "70"), *(["--ids", ",".join(new_ids)] if new_ids else []))
 
     # 6. 總表

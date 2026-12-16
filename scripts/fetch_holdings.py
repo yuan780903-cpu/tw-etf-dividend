@@ -1,5 +1,6 @@
 """步驟3: 每檔ETF持股明細 -> data/holdings/{id}.json
-- MoneyDJ: 完整持股清單(名稱/千股/比例/增減)
+- MoneyDJ: 完整持股清單(名稱/千股/比例/空白/代號),每日更新頁 Basic0007B;沒有資料才退回每週頁 Basic0007a。期貨部位另存 fut
+- --daily: 只更新 MoneyDJ 持股,台股 ETF 優先;已經是最新交易日的跳過
 - Yahoo股市: 前十大(含代號)、產業/地區比重、資產配置、配息頻率、費用率、規模、追蹤指數、經理公司
 可中斷續跑(今天抓過的跳過)。用法: python3 scripts/fetch_holdings.py [--only 0050,00878]
 """
@@ -43,7 +44,61 @@ def enclosing(h, key):
 
 num = lambda s: float(s.replace(",", "")) if s and re.match(r"^-?[\d,.]+$", s.strip()) else None
 
+_Y = f"(?:{TODAY.year}|{TODAY.year + 1})"
+def is_fut(name, code):
+    """期貨部位:代號 .TF、名稱有期貨/FUT,或沒有代號但帶合約年月(2027/03、202703;債券到期日寫成 05/15/2055 不會誤判)"""
+    return code.endswith(".TF") or "期貨" in name or (not code and bool(re.search(rf"(?<![\d/]){_Y}/?(?:0[1-9]|1[0-2])(?![\d/])|\bFUT(?:MAR|JUN|SEP|DEC|\s|URES?\s+\d)", name)))
 def moneydj(sid):
+    """回傳 (持股, 日期, 期貨部位)"""
+    strip = lambda s: re.sub(r"<[^>]+>", "", s).replace("&nbsp;", " ").replace("&amp;", "&").strip()
+    h = get(f"https://www.moneydj.com/ETF/X/Basic/Basic0007B.xdjhtm?etfid={sid}.TW")
+    full, fut = [], []
+    for a, b, c in re.findall(r'<td class="col05">(.*?)</td>\s*<td class="col06">(.*?)</td>\s*<td class="col07">(.*?)</td>', h, re.S):
+        a = strip(a); m = re.search(r"\(([^()\s]+\.[A-Z]{1,4})\)$", a); code = m.group(1) if m else ""; name = a[:m.start()].strip() if m else a
+        w, sh = num(strip(b)), num(strip(c))
+        if w is None: continue
+        if is_fut(name, code): fut.append([name, w]); continue
+        full.append([name, round(sh / 1000, 3) if sh else None, w, "", re.sub(r"\.TWO?$", "", code)])
+    date = (re.findall(r"資料日期：([\d/]+)", h) or [""])[0]
+    if full or fut: return full, date, fut
+    full, date = moneydj_weekly(sid); return full, date, []
+
+def keep_old(old, full, fut=()):
+    """新抓到的是空的或少掉一大半 → 多半是來源暫時異常,保留舊資料"""
+    n = len(old.get("full") or []); return bool(n) and ((not full and not fut) or (n >= 10 and len(full) < n * .4))
+
+def load_old(path):
+    try: return json.load(open(path))
+    except Exception: return {}
+
+def is_tw(e, old):
+    R = [r for r in old.get("full") or [] if r[2]]; t = sum(r[2] for r in R)
+    if t and any(len(r) > 4 and r[4] for r in R): return sum(r[2] for r in R if len(r) > 4 and re.match(r"^\d{4}$", r[4] or "")) / t >= .5
+    return e.get("region") == "台股" and e.get("category") != "債券"
+
+def daily(master, budget=900):
+    """每日持股:台股 ETF 先抓;台股以最近交易日為準,海外晚一個交易日、一天只試一次"""
+    from concurrent.futures import ThreadPoolExecutor
+    tx = [r[0].replace("-", "/") for r in json.load(open(os.path.join(DATA, "taiex.json")))[-2:]]; J = []
+    for e in master:
+        path = os.path.join(DATA, "holdings", e["id"] + ".json"); old = load_old(path); d = old.get("fullDate") or ""
+        if not d: continue                                   # 沒有持股資料的(下市、REITs)交給輪流更新
+        tw = is_tw(e, old)
+        if d >= tx[-1 if tw else 0] or (not tw and old.get("mdj") == TODAY.isoformat()): continue
+        J.append((not tw, d, e["id"], path))
+    J.sort(); t0 = time.time(); R = dict(new=0, same=0, bad=0, skip=0); print(f"每日持股:待更新 {len(J)} 檔(台股 {sum(not j[0] for j in J)})", flush=True)
+    def one(j):
+        if time.time() - t0 > budget: R["skip"] += 1; return
+        try: full, date, fut = moneydj(j[2])
+        except Exception as ex: R["bad"] += 1; print("  失敗", j[2], ex, flush=True); return
+        old = load_old(j[3]); old["mdj"] = TODAY.isoformat(); k = "same"
+        if keep_old(old, full, fut): k = "bad"; print("  保留舊資料", j[2], len(old.get("full") or []), "→", len(full), flush=True)
+        elif date and date > (old.get("fullDate") or ""): old.update(full=full, fullDate=date, fut=fut); k = "new"
+        R[k] += 1; json.dump(old, open(j[3], "w"), ensure_ascii=False, separators=(",", ":")); time.sleep(.6)
+    with ThreadPoolExecutor(2) as P: list(P.map(one, J))
+    print(f"每日持股完成:更新 {R['new']}、沒有更新的資料 {R['same']}、保留舊資料或失敗 {R['bad']}、時間到未處理 {R['skip']},{time.time() - t0:.0f} 秒")
+
+def moneydj_weekly(sid):
     h = get(f"https://www.moneydj.com/ETF/X/Basic/Basic0007a.xdjhtm?etfid={sid}.TW")
     rows = re.findall(r'<td class="col05">(.*?)</td>\s*<td class="col06">(.*?)</td>\s*<td class="col07">(.*?)</td>\s*<td class="col08">(.*?)</td>', h, re.S)
     strip = lambda s: re.sub(r"<[^>]+>", "", s).strip()
@@ -77,6 +132,7 @@ def main():
     master = json.load(open(os.path.join(DATA, "etf_master.json")))
     if "--only" in sys.argv:
         only = sys.argv[sys.argv.index("--only") + 1].split(","); master = [e for e in master if e["id"] in only]
+    if "--daily" in sys.argv: return daily(master)
     if "--oldest" in sys.argv:      # 每日輪流:只更新最久沒更新的 N 檔(+指定的新ETF)
         n = int(sys.argv[sys.argv.index("--oldest") + 1])
         extra = sys.argv[sys.argv.index("--ids") + 1].split(",") if "--ids" in sys.argv else []
@@ -89,11 +145,14 @@ def main():
         if fetched(path) == TODAY.isoformat():
             continue
         try:
-            full, fdate = moneydj(e["id"]); time.sleep(1)
+            old = load_old(path); full, fdate, fut = old.get("full") or [], old.get("fullDate") or "", old.get("fut") or []
+            if old.get("mdj") != TODAY.isoformat():          # 今天每日持股已經抓過的就沿用
+                nf, nd, nu = moneydj(e["id"]); time.sleep(1)
+                if not keep_old(old, nf, nu) and nd >= fdate: full, fdate, fut = nf, nd, nu
             y = yahoo(e["id"], e["market"]); time.sleep(1)
         except Exception as ex:          # 單檔出錯不中斷整批,下次再補
             print(f"[{n}/{len(master)}] {e['id']} 失敗: {ex}", flush=True); continue
-        out = dict(id=e["id"], fetched=TODAY.isoformat(), full=full, fullDate=fdate, **y)
+        out = dict(id=e["id"], fetched=TODAY.isoformat(), mdj=TODAY.isoformat(), full=full, fullDate=fdate, fut=fut, **y)
         json.dump(out, open(path, "w"), ensure_ascii=False, separators=(",", ":"))
         if y.get("aum"):            # 規模歷史:之後可畫規模成長趨勢
             hst = aum_hist.setdefault(e["id"], [])

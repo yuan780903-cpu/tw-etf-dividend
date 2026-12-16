@@ -32,7 +32,7 @@ def main():
     def members(etf):
         h = load(os.path.join(DATA, "holdings", etf + ".json"), {}) or {}
         rows = h.get("full") or [[x[1], None, x[2]] for x in (h.get("top10") or [])]
-        got = [name2c.get(r[0]) for r in rows if r and r[0]]
+        got = [r[4] if len(r) > 4 and r[4] in stk else name2c.get(r[0]) for r in rows if r and r[0]]
         return {c for c in got if c}, len(rows), h.get("fullDate") or h.get("top10Date")
     t50, n50, d50 = members("0050")
     m100, n100, d100 = members("0051")

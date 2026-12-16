@@ -17,7 +17,8 @@ s2 = re.sub(r'(<span class="app-ver"[^>]*>)[^<]*(</span>)', r"\g<1>" + v + r"\g<
 if s2 != s:
     open(p, "w", encoding="utf-8").write(s2)
 PY
-git add "$F"
+printf '{"v":"%s"}\n' "$V" > "$R/version.json"      # 開著舊版的人用它判斷要不要跳更新提醒
+git add "$F" "$R/version.json"
 # 桌面工作夾的 index.html 也同步版本號(下次從桌面複製回來才不會蓋回舊版號)
 W="$HOME/Desktop/claude code/網頁工具/ETF月配息/index.html"
 [ -f "$W" ] && python3 - "$W" "$V" <<'PY'
