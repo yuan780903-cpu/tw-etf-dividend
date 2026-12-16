@@ -69,6 +69,7 @@ SPEC = [
   ("恐慌度分析", "market_analysis.json", lambda j: len(j.get("cards") or []), lambda j: j["updated"], 1, None),
   ("族群輪動", "concepts.json", lambda j: len(j["c"]), lambda j: j["d"], 1, None),
   ("綜合評分", "smart.json", lambda j: len(j["s"]), lambda j: j["updated"], 2, None),
+  ("持股健檢", "hc_alerts.json", lambda j: len(j["n"]), lambda j: j["d"], 1, None),
   ("行事曆", "calendar.json", lambda j: len(j["ev"]), lambda j: j["updated"], 3, None),
   ("PTT 熱度", "ptt.json", lambda j: j["n"], lambda j: j["updated"], 3, None),
   ("新聞", "news.json", lambda j: sum(len(v) for v in j["feeds"].values()), lambda j: j["updated"], 2, None),
@@ -78,7 +79,7 @@ SPEC = [
   ("法說會", "events.json", lambda j: len(j["conf"]), lambda j: j["updated"], 3, None),
 ]
 MIN = {"market.json": 1000, "turnover.json": 1200, "summary.json": 300, "scores.json": 1500, "experts.json": 1500, "dingcun.json": 300, "tech.json": 1500, "risk.json": 1500,
-       "options.json": 5, "heatmap.json": 1500, "chips.json": 1500, "inst_rank.json": 40, "rev_rank.json": 1500, "macro.json": 15, "concepts.json": 10, "smart.json": 1500,
+       "options.json": 5, "heatmap.json": 1500, "chips.json": 1500, "inst_rank.json": 40, "hc_alerts.json": 2000, "rev_rank.json": 1500, "macro.json": 15, "concepts.json": 10, "smart.json": 1500,
        "calendar.json": 10, "ptt.json": 50, "news.json": 20, "backtest.json": 3, "fill.json": 300, "stock_div.json": 1500, "events.json": 50, "inst.json": 10, "futures.json": 100, "macro_map.json": 15, "inst_hist.json": 200}
 
 def main():

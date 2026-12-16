@@ -702,10 +702,52 @@ async function pfRun(env, T){
   return {checked: subs.length, pushed};
 }
 
+/* ---------- 🩺 持股每日健檢推播(網站投資組合頁):台北 20:05～22:50,等當天行情與法人資料都到齊才比對,有「新警示」才發一則 ----------
+   警示檔 data/hc_alerts.json 由 GitHub Actions 產生(scripts/build_hc.js,規則和網頁同一份);訂閱只存代號,不存張數與成本。
+   hcst={代號:[已知警示項目]}:剛開啟或剛加入的持股先記下現況,不補發舊警示;警示解除後再出現會再提醒 */
+const HCE = "https://yuan780903-cpu.github.io/tw-etf-dividend/data/hc_alerts.json";
+let HCC = null;
+async function hcFile(){
+  if (HCC && Date.now() - HCC.t < 300e3) return HCC.d;
+  const r = await fetch(HCE + "?t=" + Math.floor(Date.now() / 300e3), {cf: {cacheTtl: 120}});
+  if (!r.ok) return HCC ? HCC.d : null;
+  const d = await r.json(); HCC = {t: Date.now(), d}; return d;
+}
+const hcKeys = (D, c) => ((D.s || {})[c] || []).map(x => x[0]);
+function hcDiff(D, codes, st){         // 回傳 {neu:[[代號,[說明...],嚴重]], st:新的已知項目}
+  const neu = [], ns = {};
+  for (const c of codes) {
+    if (!D.n[c]) { if (st[c]) ns[c] = st[c]; continue; }            // 今天沒有這檔的資料:保留原狀
+    const now = (D.s || {})[c] || [], old = st[c]; ns[c] = now.map(x => x[0]);
+    if (!old) continue;
+    const w = now.filter(x => !old.includes(x[0])); if (w.length) neu.push([c, w.map(x => x[2]), w.some(x => x[1]) ? 1 : 0]);
+  }
+  neu.sort((a, b) => b[2] - a[2]); return {neu, st: ns};
+}
+function hcMsg(D, neu){
+  const L = neu.map(([c, t]) => `${D.n[c]}：${t.join("、")}`), bad = neu.some(x => x[2]) ? 1 : 0;
+  if (neu.length == 1) return {title: `🩺 ${D.n[neu[0][0]]} ${neu[0][0]} 有新警示`, body: neu[0][1].join("\n"), bad};
+  return {title: `🩺 你的持股有 ${neu.length} 檔出現新警示`, body: L.slice(0, 5).join("\n") + (L.length > 5 ? `\n…還有 ${L.length - 5} 檔，點開看健檢` : ""), bad};
+}
+async function hcRun(env, T){
+  if (T.m < 1205 || T.m > 1370 || T.wd < 1 || T.wd > 5) return null;
+  const DB = env.DB, subs = (await DB.prepare("SELECT id, endpoint, hc, hcst FROM subs WHERE hc != '[]' AND (hcday IS NULL OR hcday < ?) LIMIT 15").bind(T.day).all()).results || [];
+  if (!subs.length) return null;
+  const D = await hcFile(); if (!D || !D.n || D.d != T.day || D.cd != T.day) return {wait: D ? D.d + "/" + D.cd : "沒有檔案"};      // 還沒更新或休市:等下一分鐘,整晚都沒有就不發
+  let pushed = 0;
+  for (const s of subs) {
+    const r = hcDiff(D, JSON.parse(s.hc), JSON.parse(s.hcst || "{}")), rows = [DB.prepare("UPDATE subs SET hcday=?, hcst=? WHERE id=?").bind(T.day, JSON.stringify(r.st), s.id)];
+    if (r.neu.length) { const m = hcMsg(D, r.neu); rows.push(DB.prepare("INSERT INTO alerts(sub,ts,code,title,body,bad) VALUES(?,?,?,?,?,?)").bind(s.id, Date.now(), "HC", m.title, m.body, m.bad)); }
+    await DB.batch(rows); if (r.neu.length) { await push(env, s); pushed++; }
+  }
+  return {checked: subs.length, pushed};
+}
+
 async function run(env){
   const T = tpe(), DB = env.DB, res = {};
   if (T.m == 480) { await DB.prepare("DELETE FROM alerts WHERE ts < ?").bind(Date.now() - 7 * 864e5).run(); await DB.prepare("DELETE FROM fired WHERE day < ?").bind(new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10)).run(); await DB.prepare("DELETE FROM briefs WHERE ts < ?").bind(Date.now() - 30 * 864e5).run(); await DB.prepare("DELETE FROM pffired WHERE ts < ?").bind(Date.now() - 150 * 864e5).run(); }
   try { const r = await pfRun(env, T); if (r) res.pf = r; } catch (e) { res.pfErr = e.message; }
+  try { const r = await hcRun(env, T); if (r) res.hc = r; } catch (e) { res.hcErr = e.message; }
   try { res.briefs = await briefs(env, T); } catch (e) { res.briefErr = e.message; }
   try { const n = await nightBriefs(env, T); if (n.length) res.night = n; } catch (e) { res.nightErr = e.message; }
   try { const m = await macRun(env, T); if (Object.keys(m).length) res.mac = m; } catch (e) { res.macErr = e.message; }
@@ -755,8 +797,8 @@ export default {
         return J(req, {ok: true, id, n: cleanCodes(b.codes).length});
       }
       if (p == "/unsub" && req.method == "POST") {    // 關盤中雷達;同一台還開著配息提醒就保留訂閱
-        const b = await req.json(), s = await env.DB.prepare("SELECT id, pf FROM subs WHERE endpoint=?").bind(b.endpoint || "").first();
-        if (s && s.pf && s.pf != "[]") await env.DB.prepare("UPDATE subs SET rd=0, codes='[]', refs='{}', cfg='{\"brief\":false}' WHERE id=?").bind(s.id).run();
+        const b = await req.json(), s = await env.DB.prepare("SELECT id, pf, hc FROM subs WHERE endpoint=?").bind(b.endpoint || "").first();
+        if (s && (s.pf != "[]" || s.hc != "[]")) await env.DB.prepare("UPDATE subs SET rd=0, codes='[]', refs='{}', cfg='{\"brief\":false}' WHERE id=?").bind(s.id).run();
         else await env.DB.prepare("DELETE FROM subs WHERE endpoint=?").bind(b.endpoint || "").run();
         return J(req, {ok: true});
       }
@@ -769,9 +811,28 @@ export default {
         return J(req, {ok: true, id, n: pf.length, seen});
       }
       if (p == "/pfunsub" && req.method == "POST") {  // 關配息提醒;同一台還開著盤中雷達就保留訂閱
-        const b = await req.json(), s = await env.DB.prepare("SELECT id, rd FROM subs WHERE endpoint=?").bind(b.endpoint || "").first();
-        if (s) { if (s.rd) await env.DB.prepare("UPDATE subs SET pf='[]', pfday=NULL WHERE id=?").bind(s.id).run(); else await env.DB.prepare("DELETE FROM subs WHERE id=?").bind(s.id).run(); }
+        const b = await req.json(), s = await env.DB.prepare("SELECT id, rd, hc FROM subs WHERE endpoint=?").bind(b.endpoint || "").first();
+        if (s) { if (s.rd || s.hc != "[]") await env.DB.prepare("UPDATE subs SET pf='[]', pfday=NULL WHERE id=?").bind(s.id).run(); else await env.DB.prepare("DELETE FROM subs WHERE id=?").bind(s.id).run(); }
         return J(req, {ok: true, rd: !!(s && s.rd)});
+      }
+      if (p == "/hcsub" && req.method == "POST") {    // 持股健檢:只收代號;新加入的持股先記下目前的警示,不補發
+        const b = await req.json(); if (!okEndpoint(b.endpoint)) return J(req, {error: "不支援的推播服務"}, 400);
+        const hc = cleanCodes(b.codes), now = Date.now(), ex = await env.DB.prepare("SELECT id, hcst FROM subs WHERE endpoint=?").bind(b.endpoint).first(), id = ex ? ex.id : crypto.randomUUID();
+        const st0 = JSON.parse((ex && ex.hcst) || "{}"), st = {}; let D = null; try { D = await hcFile(); } catch (e) {}
+        for (const c of hc) if (st0[c]) st[c] = st0[c]; else if (D && D.n && D.n[c]) st[c] = hcKeys(D, c);
+        await env.DB.prepare("INSERT INTO subs(id,endpoint,codes,cfg,refs,created,updated,fails,rd,hc,hcst) VALUES(?,?,'[]','{\"brief\":false}','{}',?,?,0,0,?,?) ON CONFLICT(endpoint) DO UPDATE SET hc=excluded.hc,hcst=excluded.hcst,updated=excluded.updated,fails=0")
+          .bind(id, b.endpoint, now, now, JSON.stringify(hc), JSON.stringify(st)).run();
+        return J(req, {ok: true, n: hc.length});
+      }
+      if (p == "/hcunsub" && req.method == "POST") {  // 關持股健檢:代號一併清掉;雷達或配息提醒還開著就保留訂閱
+        const b = await req.json(), s = await env.DB.prepare("SELECT id, rd, pf FROM subs WHERE endpoint=?").bind(b.endpoint || "").first();
+        if (s) { if (s.rd || s.pf != "[]") await env.DB.prepare("UPDATE subs SET hc='[]', hcst='{}', hcday=NULL WHERE id=?").bind(s.id).run(); else await env.DB.prepare("DELETE FROM subs WHERE id=?").bind(s.id).run(); }
+        return J(req, {ok: true});
+      }
+      if (p == "/hctest" && req.method == "POST") {
+        const b = await req.json(), s = await env.DB.prepare("SELECT * FROM subs WHERE endpoint=?").bind(b.endpoint || "").first(); if (!s || s.hc == "[]") return J(req, {error: "尚未訂閱"}, 404);
+        await env.DB.prepare("INSERT INTO alerts(sub,ts,code,title,body,bad) VALUES(?,?,?,?,?,0)").bind(s.id, Date.now(), "HC", "✅ 持股健檢推播測試成功", `已追蹤 ${JSON.parse(s.hc).length} 檔，交易日晚上 8 點多檢查，有新警示才通知`).run();
+        return J(req, {ok: true, status: await push(env, s)});
       }
       if (p == "/pftest" && req.method == "POST") {
         const b = await req.json(), s = await env.DB.prepare("SELECT * FROM subs WHERE endpoint=?").bind(b.endpoint || "").first(); if (!s) return J(req, {error: "尚未訂閱"}, 404);

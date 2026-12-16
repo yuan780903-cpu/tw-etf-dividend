@@ -8,10 +8,14 @@ CREATE TABLE IF NOT EXISTS subs (
   created INTEGER, updated INTEGER, fails INTEGER DEFAULT 0,
   pf TEXT NOT NULL DEFAULT '[]',        -- 配息提醒:網站「我的配息試算」持股 [{id, lots}](網站打開時同步 /pfsub)
   pfday TEXT,                           -- 配息提醒今天檢查過了沒(台北日期)
+  hc TEXT NOT NULL DEFAULT '[]',        -- 持股每日健檢:只存代號 ["2330", ...](/hcsub)
+  hcst TEXT NOT NULL DEFAULT '{}',      -- 已知的警示 {代號: [項目]},有新項目才推播
+  hcday TEXT,                           -- 今天檢查過了沒(台北日期)
   rd INTEGER NOT NULL DEFAULT 1         -- 1=有開盤中雷達雲端監控;0=只開配息提醒(不發盤勢摘要)
 );
 -- 2026-11-25 既有資料庫升級用(已在遠端執行過):
 --   ALTER TABLE subs ADD COLUMN pf TEXT NOT NULL DEFAULT '[]'; ALTER TABLE subs ADD COLUMN pfday TEXT; ALTER TABLE subs ADD COLUMN rd INTEGER NOT NULL DEFAULT 1;
+-- 2026-12-16 升級:ALTER TABLE subs ADD COLUMN hc TEXT NOT NULL DEFAULT '[]'; ALTER TABLE subs ADD COLUMN hcst TEXT NOT NULL DEFAULT '{}'; ALTER TABLE subs ADD COLUMN hcday TEXT;
 -- 配息提醒已通知過的事件(同一件事只推一次,保留 150 天)
 CREATE TABLE IF NOT EXISTS pffired (sub TEXT, k TEXT, ts INTEGER, PRIMARY KEY (sub, k));
 CREATE TABLE IF NOT EXISTS alerts (
