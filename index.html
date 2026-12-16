@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.16.11">
+<meta name="app-version" content="v2026.12.16.12">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -2127,7 +2127,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.11</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.12</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2255,7 +2255,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.11</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.12</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -2820,7 +2820,8 @@ function tweenMoney(el, to){
   el._r = requestAnimationFrame(step);
 }
 $("#tabs").onclick = ev => { const t = ev.target.closest("[data-tab]"); if (t) go(t.dataset.tab); };
-const hcHash = h => { if (h != "hc") return h; try { localStorage.setItem("bfy_xp", "pt"); XP.sub = "pt"; } catch (e) {} return "vp"; };      // 點持股健檢推播 → 直接開投資組合
+var BKIN = false;
+const hcHash = h => { if (h == "bk") BKIN = true; else if (h != "hc") return h; try { localStorage.setItem("bfy_xp", "pt"); XP.sub = "pt"; } catch (e) {} return "vp"; };      // 點持股健檢推播 → 直接開投資組合
 window.addEventListener("hashchange", () => go(hcHash(location.hash.slice(1)), false));
 go(hcHash(location.hash.slice(1)) || "mkt", false);      // 一打開就是大盤儀表板
 $("#cpY").textContent = Math.max(2026, new Date().getFullYear()) > 2026 ? "2026–" + new Date().getFullYear() : "2026";
@@ -7173,6 +7174,15 @@ function bkRows(){                           // 套用欄位設定 → {rows, sk
   return {rows: Object.values(O).map(o => ({...o, px: o.no || !o.cost ? null : o.cost / o.sh})), short, bad};
 }
 const bkHand = c => PTX.filter(t => t.c == c && !t.src && t.t != "div").reduce((s, t) => s + (t.t == "buy" ? t.sh : -t.sh), 0);
+/* 📡 本機同步工具(證券戶同步工具/sync.py)把庫存交給網站:工具開新視窗 #bk → 這裡通知 ready → 收到後一家一家顯示預覽,使用者按確認才更新 */
+const BKO = "http://127.0.0.1:8791"; let BKQ = [];
+async function bkNext(){ const d = BKQ.shift(); if (!d) return; $("#ptForm").innerHTML = ""; BKX = null; await bkOpen(); $("#bkB").value = d.broker; $("#bkT").value = "股票代號\t股數\t平均成本\n" + d.rows.map(r => r.map(x => x ?? "").join("\t")).join("\n"); $("#bkGo").click(); $("#ptForm").scrollIntoView({block: "start"}); }
+if (BKIN && window.opener) {
+  const t = setInterval(() => { if (document.querySelector("#ptForm") && NAMES) window.opener.postMessage("bfy-ready", BKO); }, 800); setTimeout(() => clearInterval(t), 600e3);
+  window.addEventListener("message", e => { if (e.origin != BKO || e.source !== window.opener || !e.data || e.data.type != "bfy-holdings" || !Array.isArray(e.data.list)) return; clearInterval(t);
+    const L = e.data.list.slice(0, 5).map(d => ({broker: String(d.broker).slice(0, 12), rows: (Array.isArray(d.rows) ? d.rows : []).slice(0, 500).filter(r => /^[0-9A-Z]{4,7}$/.test(r[0]) && r[1] > 0).map(r => [r[0], Math.round(+r[1]), r[2] > 0 ? +r[2] : null])})).filter(d => d.rows.length);
+    if (!L.length) return; BKQ = L; window.opener.postMessage("bfy-got", BKO); bkNext(); });
+}
 async function bkOpen(){
   const f = $("#ptForm"); if (BKX && f.querySelector(".bk")) { f.innerHTML = ""; BKX = null; return; }
   await loadNames(); BKX = {N: {}, R: {}, T: null, M: null, off: {}, on: {}}; NAMES.forEach(n => { BKX.N[n[0]] = n[1]; BKX.R[n[1].replace(/\s|\*/g, "")] = n[0]; });
@@ -7204,7 +7214,7 @@ function bkPaint(){
     LS.s("bfy_tx_bak", JSON.stringify(PTX)); LS.s("bfy_bk", b);
     PTX = PTX.filter(t => t.src == tag ? keep.includes(t.c) : t.src || t.t == "div" || !set.has(t.c));
     pick.forEach((r, i) => { const o = old.find(t => t.c == r.c); PTX.push({id: Date.now().toString(36) + "k" + i, d: o ? o.d : td, c: r.c, t: "buy", sh: r.sh, px: +(r.px || ptPx(r.c) || 0).toFixed(4), amt: 0, fee: 0, tax: 0, note: `由${b}庫存匯入${o ? "" : "（買進日以匯入日代替）"}`, src: tag}); });
-    BKX = null; ptSave(); renderPt(); toast(`已更新 ${pick.length} 檔`, 1800);
+    BKX = null; ptSave(); renderPt(); toast(`已更新 ${pick.length} 檔`, 1800); if (BKQ.length) bkNext();
   };
 }
 
