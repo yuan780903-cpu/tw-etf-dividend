@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.16.7">
+<meta name="app-version" content="v2026.12.16.8">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -1766,6 +1766,13 @@ button{-webkit-tap-highlight-color:transparent}
 .in-x{font-size:12.5px;color:var(--sub)}.in-sp{display:flex;align-items:flex-end;gap:1px;height:24px}.in-sp i{width:4px;border-radius:1px;display:block}
 .in-say{font-size:14px;line-height:1.7;margin:12px 0 4px;background:#FFF8E6;border-radius:12px;padding:9px 12px}:root[data-theme="dark"] .in-say{background:#2A2414}
 @media(max-width:700px){.in-r{grid-template-columns:1fr auto;padding:12px 14px;gap:4px 10px}.in-n{grid-column:1}.in-l{display:none}.in-r>b{grid-column:2;grid-row:1;font-size:20px}.in-x{grid-column:1/-1}.in-sp{grid-column:1/-1}.in-t{font-size:20px}}
+/* 持股每日健檢 */
+.hc-box{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0;background:var(--panel)}.hc-box .mm-h3{margin-top:2px;color:var(--ink)}.ir-h.mm-h3{color:var(--ink)}.hc-n{color:#CF3A3A}.hc-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 10px}.hc-k div{background:var(--bg);border-radius:12px;padding:9px 12px;font-size:12.5px;color:var(--sub)}.hc-k b{display:block;font-size:21px;line-height:1.3;color:var(--ink)}.hc-k .hc-bad b{color:#CF3A3A}.hc-k .hc-warn b{color:#B7791F}.hc-k .hc-ok b{color:#1A8F57}.hc-k b.pos{color:var(--up)}.hc-k b.neg{color:var(--down)}
+.hc-i{--k:#1A8F57;border:1px solid var(--line);border-left:5px solid var(--k);border-radius:12px;margin-top:7px;background:var(--panel)}.hc-i.hc-bad{--k:#CF3A3A}.hc-i.hc-warn{--k:#E0A100}.hc-i summary{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;cursor:pointer;list-style:none}.hc-i summary::-webkit-details-marker{display:none}.hc-i em{font-style:normal;font-size:12px;font-weight:800;text-align:center;border-radius:8px;padding:3px 0;background:color-mix(in srgb,var(--k) 16%,var(--panel));color:color-mix(in srgb,var(--k) 75%,var(--ink))}
+.hc-i summary b{font-size:15px;color:var(--ink)}.hc-i summary b small{font-size:12px;font-weight:500;color:var(--sub)}.hc-i summary i{display:block;font-style:normal;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hc-i .r{text-align:right}.hc-i .r>b.pos{color:var(--up)}.hc-i .r>b.neg{color:var(--down)}.hc-i .r>small{display:block;font-size:11.5px;color:var(--sub)}
+.hc-i ul{list-style:none;margin:0;padding:8px 14px 4px;border-top:1px dashed var(--line);font-size:14px;line-height:1.9;color:var(--ink)}.hc-i li.hc-bad{font-weight:700;color:#CF3A3A}.hc-i button{border:0;background:none;color:#2F5BEA;font-weight:700;font-size:13px;padding:4px 14px 10px;cursor:pointer}
+.hc-h{margin:14px 0 4px;font-size:15px;color:var(--ink)}.hc-ev{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.6;color:var(--ink)}.hc-ev li{display:flex;gap:12px;padding:6px 2px;border-bottom:1px dashed var(--line)}.hc-ev time{font-weight:800;min-width:44px;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.hc-k{grid-template-columns:repeat(3,minmax(0,1fr))}.hc-k div:nth-child(4){grid-column:1/-1}.hc-i summary{grid-template-columns:50px minmax(0,1fr) auto;gap:8px;padding:9px 8px}.hc-i summary i{white-space:normal}}
 /* 法人買賣超前 20 名 */
 .ir-h{margin-top:20px}.ir-h small{font-weight:500;color:var(--sub);font-size:12.5px;margin-left:6px}.ir-f{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.ir-f select{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:600}
 .ir-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ir-c{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);--k:#CF3A3A}.ir-c.s{--k:#1A8F57}.ir-c h4{margin:0;padding:10px 14px;background:var(--k);color:#fff;font-size:16px}
@@ -2118,7 +2125,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.7</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.16.8</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2246,7 +2253,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.7</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.16.8</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -6929,6 +6936,92 @@ function ptDonut(items){
   return `<div class="pt-dn"><svg viewBox="0 0 200 200">${top.map((x, i) => { const a1 = a0, a2 = a0 + x[1] / tot * Math.PI * 2 - .001; a0 = a2 + .001; return `<path d="${arc(a1, a2)}" fill="${C[i % C.length]}"/>`; }).join("")}</svg>
     <ul>${top.map((x, i) => `<li><i style="background:${C[i % C.length]}"></i>${esc(x[0])}<b>${fmt(x[1] / tot * 100, 1)}%</b></li>`).join("")}</ul></div>`;
 }
+/* ================= 🩺 持股每日健檢(投資組合頁):每天用最新資料檢查「你的持股」今天的狀況;持股只在瀏覽器比對,不上傳 =================
+   持股來源:交易紀錄 → 自選股填的張數 → 配息試算;和「體質追蹤」(跟加入那天比)不同,這裡看當天狀況,🆕＝上一個資料日還沒有的項目 */
+let HCD = null;
+async function hcData(){
+  if (HCD) return HCD;
+  const [ch, rk, rv, ev, tc, sc, hm, ev2, pe, sm] = await Promise.all(["chips", "risk", "rev_rank", "events", "tech", "scores", "heatmap", "etf_val", "pf_events", "summary"].map(getJ));
+  const o = x => x || {};
+  return HCD = {ch: o(o(ch).stocks), rk: {disp: {}, att: {}, flags: {}, s: {}, ...o(rk)}, rv: o(o(rv).stocks), ym: o(rv).ym || "", conf: o(ev).conf || [], ins: o(ev).insider || [], tc: o(o(tc).s), sc: o(o(sc).stocks),
+    hm: Object.fromEntries((o(hm).items || []).map(x => [x[0], x])), d: o(hm).date || "", val: o(o(ev2).etfs), pe: o(o(pe).e), sx: o(o(pe).sx), etf: Object.fromEntries((o(sm).etfs || []).map(x => [x.id, x]))};
+}
+function hcHold(R){
+  const H = {}, add = (c, sh, avg) => { if (c && sh > 0 && !H[c]) H[c] = {c, sh, avg: avg || null}; };
+  R.H.forEach(h => add(h.c, h.sh, h.avg)); const tx = new Set(PTX.map(t => t.c));
+  Object.entries(HOLD).forEach(([c, h]) => { if (!tx.has(c) && WATCH.includes(c)) add(c, +h.lots * 1000, +h.cost); });
+  try { const P = JSON.parse(localStorage.getItem("etf_pf") || "[]"); if (P.map(x => x.id + x.lots).join() != "0087810,005610,0094020") P.forEach(x => { if (!tx.has(x.id)) add(x.id, +x.lots * 1000); }); } catch (e) {}   // 排除網站預設的示範持股
+  return Object.values(H);
+}
+function hcCheck(h, D, td){
+  const L = [], c = h.c, p = (k, lv, t) => L.push({k, lv, t}), ago = n => new Date(Date.parse(td) - n * 864e5).toISOString().slice(0, 10), md = d => +d.slice(5, 7) + "/" + +d.slice(8, 10);
+  const e = D.etf[c];
+  if (e) {
+    const nv = typeof INAV != "undefined" ? INAV[c] : null, v = D.val[c] || {}, a = e.ta || {}, pe = D.pe[c] || {};
+    if (nv && nv.prem >= 1) p("prem", "warn", `溢價 ${fmt(nv.prem, 2)}%，市價比淨值貴`);
+    if (/[LR]$/.test(c)) p("lev", "warn", "槓桿／反向型 ETF，長期持有會有耗損，適合短期操作");
+    if (e.aum && e.aum < 5e8) p("aum", "warn", `規模只有 ${fmt(e.aum / 1e8, 1)} 億元，規模過小可能被清算下市`);
+    if (a.ret1m != null && a.ret1m <= -10) p("m1", "warn", `近 1 個月跌 ${fmt(-a.ret1m, 1)}%`);
+    if (pe.fill && pe.fill[3] == null && pe.fill[4] >= 20) p("fill", "info", `${md(pe.fill[0])} 除息後 ${pe.fill[4]} 個交易日還沒填息`);
+    if (v.z == "昂貴") p("val", "info", "價位在自己的歷史昂貴區"); if (v.z == "便宜") p("val", "good", "價位在自己的歷史便宜區");
+    if (a.ret3m != null && a.ret3m >= 10) p("m3", "good", `近 3 個月漲 ${fmt(a.ret3m, 1)}%`);
+  } else {
+    const K = D.ch[c], R = D.rv[c], T = D.tc[c], s = D.sc[c], ds = D.rk.disp[c], at = D.rk.att[c], fl = D.rk.flags[c] || [], x = D.hm[c];
+    if (!K && !s && !x) return null;
+    if (ds) p("disp", "bad", `處置股（${ds.per}）：改成分盤撮合，買賣比較不容易成交`); else if (at) p("att", "warn", "被列為注意股，再連續異常可能變處置股");
+    if (K) {
+      if (K.fS <= -2 && K.tS <= -2) p("both", "bad", `外資連賣 ${-K.fS} 天、投信連賣 ${-K.tS} 天，兩大法人同時賣`);
+      else { if (K.fS <= -5) p("fS", "warn", `外資連賣 ${-K.fS} 天（5 日共 ${fmt(Math.abs(K.f5), 0)} 張）`); if (K.tS <= -3) p("tS", "warn", `投信連賣 ${-K.tS} 天`); }
+      if (K.fS >= 3) p("fB", "good", `外資連買 ${K.fS} 天`); if (K.tS >= 3) p("tB", "good", `投信連買 ${K.tS} 天`);
+      if (K.mg20p >= 20 && K.mg > 1000 && T && T[6] < 0) p("mg", "warn", `融資 20 日增 ${fmt(K.mg20p, 0)}% 但股價下跌，散戶在接`);
+    }
+    fl.filter(f => /^(外資持股|借券)/.test(f)).forEach(f => p(f.slice(0, 2), "warn", f));
+    if (R && R[4] != null) { const m = D.ym ? +D.ym.slice(4) + " 月" : "最新"; if (R[4] <= -20) p("rev" + D.ym, "bad", `${m}營收年減 ${fmt(-R[4], 1)}%`); else if (R[4] >= 20) p("revU" + D.ym, "good", `${m}營收年增 ${fmt(R[4], 1)}%${R[7] ? "，創近 2 年新高" : ""}`); }
+    if (T && T[1] == "down" && T[6] <= -15) p("down", "warn", `20 日跌 ${fmt(-T[6], 1)}%，還在下跌趨勢`); else if (T && T[1] == "turn") p("turn", "good", "日線轉強");
+    if (x && x[4] <= -5) p("day" + D.d, "warn", `${md(D.d)} 單日跌 ${fmt(-x[4], 1)}%`);
+    const iz = D.ins.filter(i => i.c == c && i.d >= ago(30) && /一般交易|鉅額/.test(i.how)); if (iz.length) p("ins" + iz[0].d, "warn", `內部人申報在市場賣股：${iz[0].who} ${fmt(iz.reduce((a, i) => a + i.sh, 0) / 1000, 0)} 張（${md(iz[0].d)}）`);
+    if (s) { if (s[13] >= 6) p("wr", "warn", `財務體質有 ${s[13]} 項警示`); if (s[14] == "昂貴") p("val", "info", "估價在昂貴區"); if (s[14] == "便宜") p("val", "good", "估價在便宜區"); }
+  }
+  if (h.avg && h.px && h.px / h.avg <= .8) p("cost", "warn", `比你的成本低 ${fmt((1 - h.px / h.avg) * 100, 0)}%`);
+  const n = lv => L.filter(x => x.lv == lv).length, O = {bad: 0, warn: 1, info: 2, good: 3}; L.sort((a, b) => O[a.lv] - O[b.lv]);
+  return {L, st: n("bad") || n("warn") >= 3 ? "bad" : n("warn") ? "warn" : "ok"};
+}
+function hcNext(H, D, td){
+  const to = new Date(Date.parse(td) + 14 * 864e5).toISOString().slice(0, 10), O = [], ok = d => d && d >= td && d <= to, seen = new Set();
+  H.forEach(h => { const pe = D.pe[h.c] || {}, sx = D.sx[h.c];
+    (pe.ex || []).filter(x => ok(x[0])).forEach(x => O.push([x[0], h.c, "💰", x[1] ? `除息 ${x[1]} 元，約 ${fmt(x[1] * h.sh, 0)} 元（最後買進日 ${x[2].slice(5).replace("-", "/")}）` : "除息（金額還沒公布）"]));
+    (pe.pay || []).filter(x => ok(x[0])).forEach(x => O.push([x[0], h.c, "🏧", `股息入帳${x[1] ? `，${x[2] >= td ? "除息前持有才有，" : ""}約 ${fmt(x[1] * h.sh, 0)} 元` : ""}`]));
+    if (sx && ok(sx[0])) O.push([sx[0], h.c, "💰", `除${sx[1]}${sx[2] ? ` ${sx[2]} 元，約 ${fmt(sx[2] * h.sh, 0)} 元` : ""}`]);
+    D.conf.filter(x => x.c == h.c && ok(x.d)).forEach(x => { const k = x.c + x.d; if (!seen.has(k)) { seen.add(k); O.push([x.d, h.c, "🎤", `法說會${x.t ? " " + x.t : ""}`]); } }); });
+  return O.sort((a, b) => a[0].localeCompare(b[0]));
+}
+async function hcUI(R){
+  const host = $("#ptHc"); if (!host) return; let H = hcHold(R);
+  if (!H.length) { host.innerHTML = `<div class="hc-box"><h3 class="mm-h3">🩺 持股每日健檢</h3><p class="mknote">新增交易、或在自選股填上張數後，這裡每天會自動檢查你的持股：法人有沒有連賣、是不是處置股、營收有沒有轉弱、什麼時候除息或開法說會。</p></div>`; return; }
+  if (!HCD) host.innerHTML = `<div class="sk" style="height:180px"></div>`;
+  const D = await hcData(), td = pnToday(), md = d => d.slice(5).replace("-", "/"); let day = 0, dayN = 0;
+  H.forEach(h => { h.px = ptPx(h.c); h.v = (h.px || h.avg || 0) * h.sh; const e = D.etf[h.c], x = D.hm[h.c], cl = e ? e.price : x ? x[5] : null; h.ch = e ? e.chgPct : x ? x[4] : null; if (cl && h.ch != null) { day += cl * h.sh * h.ch / (100 + h.ch); dayN++; } h.r = hcCheck(h, D, td); });
+  const tot = H.reduce((a, h) => a + h.v, 0) || 1, A = H.filter(h => h.r), none = H.filter(h => !h.r), O = {bad: 0, warn: 1, ok: 2};
+  let sv = {}; try { sv = JSON.parse(localStorage.getItem("bfy_hc") || "{}"); } catch (e) {}                             // 記住上一個資料日有哪些項目,標出今天新出現的
+  const keys = A.flatMap(h => h.r.L.filter(x => x.lv == "bad" || x.lv == "warn").map(x => h.c + ":" + x.k));
+  if (sv.d != D.d) sv = {d: D.d, p: sv.k || null, pc: sv.c || [], k: keys, c: A.map(h => h.c)}; else { sv.k = keys; sv.c = A.map(h => h.c); } try { localStorage.setItem("bfy_hc", JSON.stringify(sv)); } catch (e) {}
+  const isNew = (c, x) => sv.p && sv.pc.includes(c) && (x.lv == "bad" || x.lv == "warn") && !sv.p.includes(c + ":" + x.k);
+  A.sort((a, b) => O[a.r.st] - O[b.r.st] || b.v - a.v); const cnt = s => A.filter(h => h.r.st == s).length, N = hcNext(H, D, td), nn = A.reduce((a, h) => a + h.r.L.filter(x => isNew(h.c, x)).length, 0);
+  const ind = {}; H.forEach(h => { const k = ptInd(h.c); if (k != "ETF" && k != "其他") ind[k] = (ind[k] || 0) + h.v; }); const ti = Object.entries(ind).sort((a, b) => b[1] - a[1])[0], big = [...H].sort((a, b) => b.v - a.v)[0];
+  const tip = []; if (H.length > 1 && big.v / tot > .4) tip.push(`${big.c} ${ptName(big.c)} 占了 ${fmt(big.v / tot * 100, 0)}%`); if (ti && H.length > 2 && ti[1] / tot > .5) tip.push(`${ti[0]}占了 ${fmt(ti[1] / tot * 100, 0)}%`);
+  const ST = {bad: ["要留意", "hc-bad"], warn: ["觀察", "hc-warn"], ok: ["正常", "hc-ok"]}, IC = {bad: "❗", warn: "⚠️", info: "💡", good: "👍"}, op = new Set([...host.querySelectorAll("details.hc-i[open]")].map(x => x.dataset.c)), first = !host.querySelector(".hc-i");
+  host.innerHTML = `<div class="hc-box"><h3 class="mm-h3">🩺 持股每日健檢 <small>${D.d ? md(D.d) + " 收盤資料・" : ""}共 ${H.length} 檔${nn ? `・<b class="hc-n">🆕 新增 ${nn} 項</b>` : ""}</small></h3>
+    <div class="hc-k"><div class="hc-bad"><b>${cnt("bad")}</b>要留意</div><div class="hc-warn"><b>${cnt("warn")}</b>觀察</div><div class="hc-ok"><b>${cnt("ok")}</b>正常</div>${dayN ? `<div><b class="num ${pc(day)}">${day >= 0 ? "+" : "−"}$${fmt(Math.abs(day), 0)}</b>${D.d ? md(D.d) : "當天"} 漲跌</div>` : ""}</div>
+    ${tip.length ? `<p class="pt-warn">⚠️ 太集中：${tip.map(esc).join("；")}。這部分大跌時，整體會跟著跌很多。</p>` : ""}
+    ${A.map(h => { const w = h.r.L.filter(x => x.lv == "bad" || x.lv == "warn"), hd = (w.length ? w : h.r.L).slice(0, 1)[0];
+      return `<details class="hc-i ${ST[h.r.st][1]}" data-c="${h.c}" ${first ? h.r.st == "bad" ? "open" : "" : op.has(h.c) ? "open" : ""}><summary><em>${ST[h.r.st][0]}</em><span><b>${esc(ptName(h.c))} <small>${h.c}</small></b><i>${hd ? esc(hd.t) + (w.length > 1 ? `，另有 ${w.length - 1} 項` : "") : "沒有異常"}</i></span><span class="num r"><b class="${pc(h.ch)}">${h.ch == null ? "—" : sgn(h.ch, 2) + "%"}</b><small>占 ${fmt(h.v / tot * 100, 0)}%</small></span></summary>
+        <ul>${h.r.L.map(x => `<li class="hc-${x.lv}">${IC[x.lv]} ${esc(x.t)}${isNew(h.c, x) ? ' <b class="hc-n">🆕</b>' : ""}</li>`).join("") || "<li>今天沒有需要注意的項目</li>"}</ul><button data-go="${h.c}">看完整資料 ›</button></details>`; }).join("")}
+    ${none.length ? `<p class="mknote">這些持股目前沒有資料可以檢查：${none.map(h => esc(h.c + " " + ptName(h.c))).join("、")}。</p>` : ""}
+    <h4 class="hc-h">📅 未來 14 天</h4>${N.length ? `<ul class="hc-ev">${N.map(x => `<li><time>${md(x[0])}</time><span>${x[2]} <b>${esc(ptName(x[1]))}</b> ${esc(x[3])}</span></li>`).join("")}</ul>` : `<p class="mknote">你的持股沒有已公告的除息、入帳或法說會。</p>`}
+    <p class="mknote">「要留意」＝處置股、外資投信同時連賣、營收年減 20% 以上，或同時有 3 項以上警示。這是依公開資料自動檢查，提醒你去看，不代表應該買或賣。持股只在你的裝置上比對。</p></div>`;
+  host.onclick = e => { const b = e.target.closest("[data-go]"); if (b) openStock(b.dataset.go); };
+}
+
 function renderPt(){
   const host = $("#xpPt"); if (!host) return;
   const R = ptCalc(), B = ptBench(R), M = v => (v < 0 ? "−" : "") + "$" + fmt(Math.abs(v), 0), cls = v => v > 0 ? "pos" : v < 0 ? "neg" : "";
@@ -6945,16 +7038,17 @@ function renderPt(){
       <div><small>年化報酬率（XIRR）</small><b class="num ${cls(R.x)}">${R.x == null ? "—" : sgn(R.x * 100, 2) + "%"}</b><i>${short ? "持有未滿 3 個月，年化數字參考性低" : "考慮每筆錢投入的時間"}</i></div>
     </div>
     ${B ? `<div class="pt-vs ${R.total >= B.total ? "win" : "lose"}"><b>${R.total >= B.total ? "🏆 你贏過大盤" : "📉 暫時輸給大盤"}</b>：如果同樣的錢、同樣的時間都拿去買 0050（含配息），現在總損益是 <b class="${cls(B.total)}">${B.total >= 0 ? "+" : ""}${M(B.total)}</b>${B.x != null && !short ? `、年化 ${sgn(B.x * 100, 2)}%` : ""}；你是 <b class="${cls(R.total)}">${R.total >= 0 ? "+" : ""}${M(R.total)}</b>，差 ${M(Math.abs(R.total - B.total))}。</div>` : ""}
+    <div id="ptHc"></div>
     <div class="pt-act"><button id="ptAdd" class="ok">＋ 新增交易</button><button id="ptCsv">⬇️ 匯出 CSV</button><label class="pt-up">⬆️ 匯入 CSV<input type="file" id="ptFile" accept=".csv,text/csv" hidden></label>
       <label class="pt-fee">手續費折扣 <select id="ptDisc">${[1, .8, .65, .6, .5, .38, .28, .2].map(v => `<option value="${v}" ${PTFEE.disc == v ? "selected" : ""}>${v == 1 ? "不打折" : (v * 10).toFixed(v * 10 % 1 ? 1 : 0) + " 折"}</option>`).join("")}</select></label></div>
     <div id="ptForm"></div>
     ${R.H.length ? `<div class="pt-2"><div><h3 class="mm-h3">📦 目前持股</h3><div class="gx-tw" style="max-height:none"><table class="gx-tb pt-tb"><thead><tr><th>股票</th><th>股數</th><th>平均成本</th><th>現價</th><th>市值</th><th>未實現損益</th><th>已實現</th><th>股利</th></tr></thead><tbody>
       ${R.H.map(h => `<tr data-c="${h.c}"><td><b>${h.c} ${ptName(h.c)}</b>${riskTag(h.c)}</td><td class="num">${fmt(h.sh, 0)}</td><td class="num">${fmt(h.avg, 2)}</td><td class="num">${h.px ? fmt(h.px, 2) : "—"}</td><td class="num">${M(h.v)}</td><td class="num ${cls(h.un)}">${h.un >= 0 ? "+" : ""}${M(h.un)}<small>（${sgn(h.unp, 1)}%）</small></td><td class="num ${cls(h.real)}">${h.real ? M(h.real) : "—"}</td><td class="num">${h.div ? M(h.div) : "—"}</td></tr>`).join("")}</tbody></table></div></div>
-      <div><h3 class="mm-h3">🥧 資產配置 <small>依個股</small></h3>${ptDonut(R.H.map(h => [h.c + " " + ptName(h.c), h.v]))}<h3 class="mm-h3">🏭 依產業</h3>${ptDonut(Object.entries(byInd).sort((a, b) => b[1] - a[1]))}
-        ${R.H.length && R.H[0].v / R.value > .4 ? `<p class="pt-warn">⚠️ ${R.H[0].c} 占了 ${fmt(R.H[0].v / R.value * 100, 0)}%，雞蛋放太集中，跌起來會很痛。</p>` : ""}</div></div>` : `<div class="empty" style="padding:24px;text-align:center;color:var(--sub)">還沒有交易紀錄。按「＋ 新增交易」開始記帳。</div>`}
+      <div><h3 class="mm-h3">🥧 資產配置 <small>依個股</small></h3>${ptDonut(R.H.map(h => [h.c + " " + ptName(h.c), h.v]))}<h3 class="mm-h3">🏭 依產業</h3>${ptDonut(Object.entries(byInd).sort((a, b) => b[1] - a[1]))}</div></div>` : `<div class="empty" style="padding:24px;text-align:center;color:var(--sub)">還沒有交易紀錄。按「＋ 新增交易」開始記帳。</div>`}
     ${R.T.length ? `<details class="pt-log"><summary>📒 交易紀錄（${R.T.length} 筆）</summary><div class="gx-tw" style="max-height:420px"><table class="gx-tb"><thead><tr><th>日期</th><th>股票</th><th>類型</th><th>股數</th><th>價格／金額</th><th>手續費</th><th>證交稅</th><th>備註</th><th></th></tr></thead><tbody>
       ${[...R.T].reverse().map(t => `<tr><td>${t.d}</td><td>${t.c} ${ptName(t.c)}</td><td>${{buy: "🟥 買進", sell: "🟩 賣出", div: "💰 股利"}[t.t]}</td><td class="num">${t.t == "div" ? "—" : fmt(t.sh, 0)}</td><td class="num">${t.t == "div" ? M(t.amt) : fmt(t.px, 2)}</td><td class="num">${t.fee ? fmt(t.fee, 0) : "—"}</td><td class="num">${t.tax ? fmt(t.tax, 0) : "—"}</td><td>${esc(t.note || "")}</td><td><button class="wl-del" data-del="${t.id}">✕</button></td></tr>`).join("")}</tbody></table></div></details>` : ""}
     <p class="mknote">👶 白話：未實現＝東西還在手上、漲跌只是帳面；已實現＝賣掉真的入袋；年化報酬率＝把不同時間投入的錢換算成「平均一年賺幾 %」。手續費依成交金額 0.1425% × 折扣（整股最低 ${PTFEE.min} 元），證交稅股票 0.3%、ETF 0.1%（只有賣出收）。平均成本法與券商 App 相同。</p></div>`;
+  hcUI(R).catch(e => console.error("健檢", e));
   const b = (id, f) => { const e = $("#" + id); if (e) e.onclick = f; };
   b("ptAdd", () => ptForm()); b("ptImp", () => { const td = new Date().toISOString().slice(0, 10);
     hold.forEach(c => PTX.push({id: Date.now().toString(36) + c, d: td, c, t: "buy", sh: Math.round(+HOLD[c].lots * 1000), px: +HOLD[c].cost, fee: 0, tax: 0, note: "由自選股持股匯入（買進日以今天代替，可修改）"})); ptSave(); renderPt(); toast(`已匯入 ${hold.length} 檔`, 1400); });

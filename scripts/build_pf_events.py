@@ -72,7 +72,10 @@ def main():
         if ev:
             ev["n"] = e.get("name") or sid
             out[sid] = ev
-    res = dict(updated=(dt.datetime.utcnow() + dt.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M"), day=tds, e=out)
+    sx = {}                                                                 # 個股除權息預告(持股每日健檢用):{代號: [日期, 權/息, 現金]}
+    for x in (load(os.path.join(DATA, "stock_div.json"), {}) or {}).get("up", []):
+        if not x["c"].startswith("0") and tds <= x["d"] <= end and x["c"] not in sx: sx[x["c"]] = [x["d"], x.get("k") or "息", x.get("cash")]
+    res = dict(updated=(dt.datetime.utcnow() + dt.timedelta(hours=8)).strftime("%Y-%m-%d %H:%M"), day=tds, e=out, sx=sx)
     with open(os.path.join(DATA, "pf_events.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, separators=(",", ":"))
     print(f"pf_events.json: {len(out)} 檔有事件(除息 {sum('ex' in v for v in out.values())}、入帳 {sum('pay' in v for v in out.values())}、填息追蹤 {sum('fill' in v for v in out.values())})")
