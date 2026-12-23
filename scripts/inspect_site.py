@@ -186,16 +186,20 @@ def check_data():
     add(g, "總經資料", "ok" if md and (TODAY - md).days <= 4 else "warn", f"更新 {M.get('updated') or '不明'}")
 
 # ---------------- 3. 雲端推播 Worker ----------------
-START = {"am": "2026-11-30", "open": "2026-11-30", "close": "2026-11-30", "inst": "2026-11-25", "no": "2026-11-30", "nc": "2026-11-27", "uso": "2026-11-25", "usc": "2026-11-25"}
-NAME = {"am": "晨報", "open": "台股開盤", "close": "台股收盤", "inst": "三大法人", "no": "夜盤開盤", "nc": "夜盤收盤", "uso": "美股開盤", "usc": "美股收盤"}
+START = {"pre": "2026-12-17", "chk": "2026-12-17", "am": "2026-11-30", "open": "2026-11-30", "close": "2026-11-30", "inst": "2026-11-25", "no": "2026-11-30", "nc": "2026-11-27", "uso": "2026-11-25", "usc": "2026-11-25"}
+NAME = {"pre": "開盤前檢查表", "chk": "開盤檢查表", "am": "晨報", "open": "台股開盤", "close": "台股收盤", "inst": "三大法人", "no": "夜盤開盤", "nc": "夜盤收盤", "uso": "美股開盤", "usc": "美股收盤"}
 def check_alert():
     g = "雲端推播"
     C = getj(ALERT + "/coverage?days=8")
     if not C: add(g, "推播 Worker", "err", "連不上 etf-alert（/coverage）", "需要人工：到 Cloudflare 看 Worker 是否正常"); return
-    lr = C.get("lastRun"); lt = dt.datetime.fromisoformat(lr.replace("Z", "+00:00")) if lr else None
-    age = (dt.datetime.now(dt.timezone.utc) - lt).total_seconds() / 3600 if lt else 999
-    add(g, "排程有在跑", "ok" if age < 60 else "err", f"最後執行 {((lt + dt.timedelta(hours=8)).strftime('%m/%d %H:%M') if lt else '不明')}（{age:.0f} 小時前）",
-        "" if age < 60 else "需要人工：檢查 Cloudflare Cron（星期要寫 MON-FRI）")
+    ts = [dt.datetime.fromisoformat(C["lastRun"].replace("Z", "+00:00"))] if C.get("lastRun") else []
+    ts += [dt.datetime.fromtimestamp(x["ts"] / 1000, dt.timezone.utc) for x in C.get("items", []) if x.get("ts")]      # lastRun 只在台股盤中更新;摘要推播(到週六清晨美股收盤)也算有在跑
+    lt = max(ts) if ts else None
+    age = (dt.datetime.now(dt.timezone.utc) - lt).total_seconds() / 3600 if lt else 9999
+    HOL = {e["d"] for e in (getj(RAW + "data/calendar.json") or {}).get("ev", []) if e.get("key") == "TWHOL"}
+    off = sum(1 for i in range(1, 12) if (TODAY - dt.timedelta(days=i)).isoformat() in HOL and (TODAY - dt.timedelta(days=i)).weekday() < 5)      # 連假每休一天多容許一天
+    add(g, "排程有在跑", "ok" if age < 24 * (3 + off) else "err", f"最後執行 {((lt + dt.timedelta(hours=8)).strftime('%m/%d %H:%M') if lt else '不明')}（{age:.0f} 小時前）",
+        "" if age < 24 * (3 + off) else "需要人工：檢查 Cloudflare Cron（星期要寫 MON-FRI）")
     have = {(x["day"], x["k"]) for x in C.get("items", [])}
     cal = (getj(RAW + "data/calendar.json") or {}).get("ev", [])
     twh = {e["d"] for e in cal if e.get("key") == "TWHOL"}; ush = {e["d"] for e in cal if e.get("key") == "USHOL"}
@@ -204,7 +208,7 @@ def check_alert():
         d = TODAY - dt.timedelta(days=i); ds = d.isoformat()
         if d.weekday() >= 5: continue
         exp = []
-        if ds not in twh: exp += ["am", "open", "close", "inst", "no", "nc"]
+        if ds not in twh: exp += ["am", "pre", "open", "chk", "close", "inst", "no", "nc"]
         if ds not in ush: exp += ["uso", "usc"]
         exp = [k for k in exp if ds >= START[k]]
         lost = [k for k in exp if (ds, k) not in have]
@@ -225,7 +229,7 @@ def check_updater():
     if not U: add(g, "一鍵更新／自動補跑", "err", "連不上 etf-update Worker", "需要人工"); return
     if U.get("status") != "ok": add(g, "一鍵更新／自動補跑", "err", U.get("msg") or str(U)[:120], "需要人工：GH_TOKEN 可能過期，要在 Cloudflare 重設"); return
     run = U.get("run") or {}
-    add(g, "一鍵更新／自動補跑", "ok" if run.get("conclusion") in ("success", None) else "warn", f"最近一次雲端更新：{run.get('created', '')[:16].replace('T', ' ')} UTC，{run.get('conclusion') or run.get('status')}")
+    add(g, "一鍵更新／自動補跑", "ok" if run.get("conclusion") in ("success", None) else "warn", (f"最近一次雲端更新：{run['created'][:16].replace('T', ' ')} UTC，{run.get('conclusion') or run.get('status')}" if run.get("created") else "連線正常（這次沒有回傳最近一次更新的時間）"))
 
 # ---------------- 5. 排程設定、外部資料來源 ----------------
 def check_config_sources():
@@ -246,8 +250,14 @@ def check_config_sources():
         try:
             ua = {} if "stlouisfed" in u else None        # FRED 遇到瀏覽器 UA 會卡住
             req = urllib.request.Request(u, headers=ua if ua is not None else UA)
-            with urllib.request.urlopen(req, timeout=40) as r:
-                if r.status != 200: bad.append(f"{nm}（{r.status}）")
+            for k in range(3):                             # 對方偶爾會擋一次,重試 3 次都不行才算
+                try:
+                    with urllib.request.urlopen(req, timeout=40) as r:
+                        if r.status != 200: raise RuntimeError(f"HTTP {r.status}")
+                    break
+                except Exception:
+                    if k == 2: raise
+                    time.sleep(6 * (k + 1))
         except Exception as e: bad.append(f"{nm}（{str(e)[:40]}）")
     add(g, "外部資料來源", "warn" if bad else "ok", ("抓不到：" + "、".join(bad)) if bad else "證交所、FRED、Yahoo 報價、Yahoo 台指期都正常")
 
