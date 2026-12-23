@@ -204,7 +204,7 @@ def main():
         for x in (("build_summary.py",), ("build_etf_val.py",), ("fetch_inst.py",), ("fetch_market.py",), ("fetch_turnover.py",), ("build_futures.py",), ("build_macro_map.py",), ("fetch_breadth.py", "--keep", "300", "--max", "300"), ("build_tech.py",), ("build_sigscore.py",),
                   ("build_market_analysis.py",), ("fetch_news.py",), ("fetch_chips.py",), ("build_inst_rank.py",),
                   # 個股股價/估價也要當天:更新財報檔裡的現價(已抓過的季報會跳過,約 2～3 分鐘)→ 重算個股頁、評分、估價篩選
-                  ("fetch_fundamentals.py",), ("build_value_picks.py",), ("build_experts.py",), ("build_stock_pages.py",), ("build_stock_screen.py",),
+                  ("fetch_fundamentals.py",), ("build_value_picks.py",), ("build_experts.py",), ("build_stock_pages.py",), ("build_stock_screen.py",), ("build_val_hist.py",),
                   ("fetch_div_mix.py",),          # ETF 配息來源組成(集保 ETF 觀測站約 10 次請求,很快)
                   ("build_board.py",), ("fetch_risk.py",), ("fetch_options.py",),
                   ("build_concepts.py",), ("build_smart.py",), ("fetch_calendar.py",), ("build_pf_events.py",), ("fetch_ptt.py",), ("build_hc.py",)):
@@ -248,6 +248,7 @@ def main():
     step("fetch_events.py")             # 法說會、內部人持股轉讓
     step("build_stock_pages.py")        # 量化評分、個股分析頁、月營收排行、搜尋名單
     step("build_stock_screen.py")       # 估價選股篩選器(台灣50/中型100/全上市櫃、便宜/合理價以下、景氣循環股)
+    step("build_val_hist.py")           # 每天保存每檔估價位置(以後驗證「便宜＋轉強」用)
     step("build_board.py")              # 大盤總表(含台指期夜盤)
     step("fetch_risk.py")              # 風險雷達:處置/注意股、借券、外資持股、當沖比
     step("fetch_options.py")           # 期權籌碼:P/C、最大未平倉、外資選擇權、ADR 溢價

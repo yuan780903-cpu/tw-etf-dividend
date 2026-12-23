@@ -52,6 +52,7 @@ SPEC = [
   ("ETF 總表", "summary.json", lambda j: len(j["etfs"]), lambda j: max(e.get("date") or "" for e in j["etfs"]), 1, lambda j: [f"{e['id']} 價格異常" for e in j["etfs"] if not e.get("price") or e["price"] <= 0][:5]),
   ("ETF 估價", "etf_val.json", lambda j: sum(1 for v in j["etfs"].values() if v.get("z")), lambda j: j["updated"], 2, lambda j: [f"能估價的只有 {sum(1 for v in j['etfs'].values() if v.get('z'))} 檔"] if sum(1 for v in j["etfs"].values() if v.get("z")) < 100 else []),
   ("估價篩選", "stk_screen.json", lambda j: sum(1 for r in j["stocks"] if r[6]), lambda j: j["updated"], 2, lambda j: [f"台灣50 只對到 {j['src']['t50'][0]} 檔"] if j["src"]["t50"][0] < 45 else []),
+  ("估價位置紀錄", "val_hist.json", lambda j: len(j["d"]), lambda j: max(j["d"]), 1, None),
   ("配息組成", "div_mix.json", lambda j: len(j["etfs"]), lambda j: j["updated"], 3, lambda j: [f"有組成資料的只有 {len(j['etfs'])} 檔"] if len(j["etfs"]) < 80 else []),
   ("量化評分", "scores.json", lambda j: len(j["stocks"]), lambda j: j["updated"], 2, None),
   ("大師選股", "experts.json", lambda j: len(j["stocks"]), lambda j: j["updated"], 2, None),
@@ -80,7 +81,7 @@ SPEC = [
   ("股利", "stock_div.json", lambda j: len(j["stocks"]), lambda j: j["updated"], 3, None),
   ("法說會", "events.json", lambda j: len(j["conf"]), lambda j: j["updated"], 3, None),
 ]
-MIN = {"market.json": 1000, "turnover.json": 1200, "summary.json": 300, "scores.json": 1500, "experts.json": 1500, "dingcun.json": 300, "tech.json": 1500, "sig_score.json": 1000, "risk.json": 1500,
+MIN = {"market.json": 1000, "turnover.json": 1200, "summary.json": 300, "scores.json": 1500, "experts.json": 1500, "dingcun.json": 300, "tech.json": 1500, "sig_score.json": 1000, "val_hist.json": 20, "risk.json": 1500,
        "options.json": 5, "heatmap.json": 1500, "chips.json": 1500, "inst_rank.json": 40, "hc_alerts.json": 2000, "rev_rank.json": 1500, "macro.json": 15, "concepts.json": 10, "smart.json": 1500,
        "calendar.json": 10, "ptt.json": 50, "news.json": 20, "backtest.json": 3, "fill.json": 300, "stock_div.json": 1500, "events.json": 50, "inst.json": 10, "futures.json": 100, "macro_map.json": 15, "inst_hist.json": 200}
 
