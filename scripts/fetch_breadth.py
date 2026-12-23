@@ -70,15 +70,22 @@ def trading_days():
     days += [r[0] for r in tx if r[0] > (days[-1] if days else "")]
     return sorted(d for d in set(days) if d <= UNTIL)
 
+def full(x): return x.get("nO", 0) >= 500 and len(x["c"]) - x.get("nO", 0) >= 700      # 上市、上櫃都有
+
 def backfill(days):
-    have = {f[:10] for f in os.listdir(RAW)}
-    todo = [d for d in days if d not in have]
+    have = {}                                          # 日期 -> 檔數;缺上市或上櫃的不算抓過,下次更新自動重抓
+    for f in os.listdir(RAW):                          # (2026-12-23:13:55 櫃買還沒公布,只存到上市 1084 檔,之後一直沒補)
+        if not f.endswith(".json"): continue
+        x = json.load(open(os.path.join(RAW, f)))
+        have[f[:10]] = len(x["c"]) if full(x) else -len(x["c"])
+    todo = [d for d in days if have.get(d, 0) <= 0]
     if MAXN: todo = todo[-MAXN:]                       # 先補最近的
     print(f"交易日 {len(days)} 天,需下載 {len(todo)} 天", flush=True)
     for k, d in enumerate(todo, 1):
         try: r = fetch_day(dt.date.fromisoformat(d))
         except Exception as e: print(f"  {d} 失敗:{e}", flush=True); continue
-        if r: fh.save(os.path.join(RAW, d + ".json"), r)
+        if r and len(r["c"]) >= abs(have.get(d, 0)): fh.save(os.path.join(RAW, d + ".json"), r)
+        if r and not full(r): print(f"  {d} 只有 {len(r['c'])} 檔(上市或上櫃還沒公布),下次更新再補", flush=True)
         if k % 25 == 0 or k == len(todo): print(f"  {k}/{len(todo)} {d} {len(r['c']) if r else 0} 檔", flush=True)
         time.sleep(1.5)
 
