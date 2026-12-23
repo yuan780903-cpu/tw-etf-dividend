@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.23.3">
+<meta name="app-version" content="v2026.12.23.4">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -2135,7 +2135,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.23.3</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.23.4</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2264,7 +2264,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.23.3</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.23.4</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -5888,7 +5888,7 @@ function emOv(){
     <div class="em-c" style="--c:${d.chip ? (d.chip[0] >= 60 ? "#CF3A3A" : d.chip[0] < 40 ? "#1A8F57" : "#64748B") : "#94A3B8"}"><small>🏦 主力動向</small><b>${d.chip ? d.chip[1] : "—"}</b><i>法人＋大戶＋融資綜合 ${d.chip ? d.chip[0] : "—"} 分</i></div>
     <div class="em-c" style="--c:${fit != null ? fitCol(fit) : "#94A3B8"}"><small>🎯 速配度 ${styleSel("emSt")}</small><b>${fit ?? "—"}<span>%</span></b><i>${fitTxt(fit)}・${STYLES[MYSTYLE][1]}</i></div></div>
     <div class="box"><h3 class="mm-h3">💎 便宜價・合理價・昂貴價 <span class="zp" style="background:${z ? ZONEC[z] : "#94A3B8"}">${z || "—"}</span></h3>${valBar(d.val, d.px)}${valMethods(d.val, d.px)}
-      <p class="mknote">參考「定存股」常用的三種估價法。股價低於便宜價＝可以考慮分批買進；高於昂貴價＝偏貴，存股族通常會等回檔。</p></div>`);
+      <p class="mknote">參考「定存股」常用的三種估價法。股價低於便宜價＝值得留意，可以開始研究；高於昂貴價＝偏貴，存股族通常會等回檔。</p></div>`);
   $("#emSt").onchange = e => { setStyle(e.target.value); skRender(); };
 }
 /* 體質分頁 */
@@ -5951,7 +5951,7 @@ async function loadDc(){
 function renderDc(){
   const A = DCD.stocks, cnt = z => A.filter(x => x[7] == z).length, inds = [...new Set(A.map(x => x[2]).filter(Boolean))].sort();
   $("#xpDc").innerHTML = `<div class="box"><h2 class="sec">💎 定存股名單 <small>幫你找到體質良好、價格合理的長期存股標的</small></h2>
-    <p class="dv-say"><b>白話</b>${DCD.note}「便宜」代表現價低於便宜價，可以考慮分批買進；「合理」可以小量布局；「偏貴、昂貴」先放觀察名單等回檔。</p>
+    <p class="dv-say"><b>白話</b>${DCD.note}「便宜」代表現價低於估算的便宜價，值得留意，可以開始研究；「合理」代表價格在正常範圍，可以持續觀察；「偏貴、昂貴」先放觀察名單等回檔。便宜價是估算值，不代表應該買或賣。</p>
     <div class="rt-k">${[["便宜", cnt("便宜")], ["合理", cnt("合理")], ["偏貴", cnt("偏貴")], ["昂貴", cnt("昂貴")]].map(([z, n]) => `<div style="border-left:4px solid ${ZONEC[z]}"><small>目前${z}</small><b class="num">${n} 檔</b><i>共 ${A.length} 檔體質良好</i></div>`).join("")}</div>
     <div class="dv-ctl"><label>目前位置<select id="dcZ"><option value="便宜合理">便宜＋合理</option><option value="便宜">只看便宜</option><option value="全部">全部</option></select></label>
       <label>殖利率至少<select id="dcY"><option value="0">不限</option><option value="4">4%</option><option value="5">5%</option><option value="6">6%</option></select></label>
@@ -6284,8 +6284,8 @@ function hlDiff(b, k){
   if (k.ry != null && k.ry <= -20 && !(b.ry != null && b.ry <= -20)) out.push({lv: "bad", t: `最新月營收年減 ${fmt(-k.ry, 1)}%`});
   k.hit.filter(x => !b.hit.includes(x)).forEach(x => out.push({lv: "good", t: `新符合「${N(x)}」的選股條件`}));
   if (k.dc && !b.dc) out.push({lv: "good", t: "新列入💎定存股名單"});
-  if (k.zone != b.zone && k.zone == "昂貴") out.push({lv: "info", t: "股價已進入昂貴區，可考慮分批停利"});
-  if (k.zone != b.zone && k.zone == "便宜") out.push({lv: "good", t: "股價進入便宜區，體質不變的話可考慮加碼"});
+  if (k.zone != b.zone && k.zone == "昂貴") out.push({lv: "info", t: "股價已進入昂貴區，可以重新檢查持股"});
+  if (k.zone != b.zone && k.zone == "便宜") out.push({lv: "good", t: "股價進入便宜區，值得留意，先確認體質有沒有變"});
   return out;
 }
 async function hlCheck(){
@@ -6601,9 +6601,9 @@ const GL2 = {
 "自由現金流": ["基礎", "賺到的現金扣掉買機器、蓋工廠後，真正能自由運用的錢。", "雞排店收到 20 萬，花 5 萬換新炸鍋，剩 15 萬可以發給老闆或存起來。", "長期為正代表公司是真賺錢，不是一直燒錢。"],
 "負債比": ["基礎", "公司的資產裡有幾成是借來的。", "你買 100 萬的店，其中 60 萬是借的，負債比 60%。", "一般產業最好低於 50～60%；銀行本來就高。"],
 "流動比率": ["基礎", "短期內能變現的錢 ÷ 短期要還的債。", "下個月要還 10 萬，手上能動用的錢有 20 萬，流動比率 200%。", "大於 150% 比較安全，不會被短期債務壓垮。"],
-"便宜價": ["估價", "這個價錢以下買，算是撿便宜。", "平常一顆蘋果 30 元，今天特價 20 元以下就是便宜價。", "用股利、本益比、淨值比三種方法估出來的平均。"],
-"合理價": ["估價", "公司正常該值的價錢。", "蘋果平常就是 30 元左右。", "股價在便宜價和合理價之間可以慢慢買。"],
-"昂貴價": ["估價", "超過這個價錢就算買貴了。", "蘋果賣到 50 元，除非很急，不然先別買。", "股價高於昂貴價時，有持股可以考慮分批賣。"],
+"便宜價": ["估價", "股價低於這個價錢，算是相對便宜。", "平常一顆蘋果 30 元，今天特價 20 元以下就是便宜價。", "用股利、本益比、淨值比三種方法估出來的平均。"],
+"合理價": ["估價", "公司正常該值的價錢。", "蘋果平常就是 30 元左右。", "股價在便宜價和合理價之間，代表價格在正常範圍。"],
+"昂貴價": ["估價", "超過這個價錢就算買貴了。", "蘋果賣到 50 元，除非很急，不然先別買。", "股價高於昂貴價時，有持股的人可以重新檢查一次。"],
 "安全邊際": ["估價", "買價比真正價值便宜多少，留給自己的保護空間。", "你估一台腳踏車值 1 萬，8 千元才買，多出的 2 千元就是安全邊際，就算估錯也不怕。", "越大越安全，價值投資的核心。"],
 "內在價值": ["估價", "公司未來能賺的錢，換算成今天值多少。", "一棵果樹未來 10 年每年結 1 千元的果，今天這棵樹值多少錢。", "股價低於內在價值才算便宜。"],
 "定存股": ["估價", "每年穩穩賺錢、穩穩發股利，可以長期放著領息的股票。", "像一隻每天都會下蛋的母雞，不求跑得快，只求天天有蛋。", "看連續配息年數、殖利率、體質警示。"],
@@ -6774,7 +6774,7 @@ const PAGEHELP = {
   "vp:bt": ["📈 大師回測", "如果過去幾年每年都照大師的方法選股，績效會怎樣？有沒有贏過買 0050？", "像看食譜的評價：照這個食譜煮了 4 年，每年好不好吃、有沒有比便利商店便當（0050）好吃。好食譜也有失手的年份。", ["看「年化報酬」和「贏 0050 年數」", "每年都只用當時已公布的財報，沒有偷看答案", "過去績效不代表未來，而且只算還活著的公司，數字會偏樂觀"]],
   "vp:rk": ["⚠️ 風險股", "把最近被交易所警告、被大戶放空、外資在撤退的股票列出來，提醒你小心。", "像學校的警示名單：誰被罰站（處置股）、誰被口頭警告（注意股）、誰被很多人說壞話（借券賣出）。名單上的不一定是壞學生，但要多注意。", ["先看自己的自選股有沒有在名單上（勾「只看我的自選股」）", "處置股買賣比較難成交", "借券暴增代表有大戶在空"]],
   "vp:ex": ["🧠 大師選股", "把 17 位投資大師挑股票的方法，套用到全台灣的公司，看哪些公司被大師看上。", "像請 17 位不同口味的美食評審試吃全台灣的餐廳：有人愛便宜大碗、有人愛食材高級、有人愛新口味。被越多評審推薦的餐廳越值得去。", ["點大師看他的挑選標準", "可以複選多位大師找共同推薦", "一定要看「買點」欄：便宜但還在跌就先等"]],
-  "vp:dc": ["💎 定存股", "每年穩定賺錢、穩定發股利的股票，適合長期放著領息。", "像挑一隻會天天下蛋的母雞：不用跑得快，只要健康、天天有蛋。再挑雞價便宜的時候買。", ["「目前位置」看價格便宜還是貴", "看「買點」：便宜又轉強，值得留意", "連續配息年數越多越穩"]],
+  "vp:dc": ["💎 定存股", "每年穩定賺錢、穩定發股利的股票，適合長期放著領息。", "像挑一隻會天天下蛋的母雞：不用跑得快，只要健康、天天有蛋。再看看現在的雞價是便宜還是貴。", ["「目前位置」看價格便宜還是貴", "看「買點」：便宜又轉強，值得留意", "連續配息年數越多越穩"]],
   "vp:qs": ["❄️ 量化評分", "用電腦把每家公司的價值、成長、獲利、健康、股利各打一個分數。", "像學生的五科成績單：國文（價值）、數學（成長）、英文（獲利）、體育（健康）、美術（股利），一眼看出強項和弱項。", ["A 以上是全市場前 20%", "可依自己的投資風格看「速配度」", "點公司看雪花圖"]],
   "vp:vp": ["🏆 綜合 Top150", "用巴菲特和近代選股方法綜合打分，排出最值得研究的 150 家公司。", "像學校的模範生排行榜，綜合品德、成績、體育、才藝。", ["看排名和「正常股價區間」", "安全邊際越大越便宜", "再搭配買點判斷進場時機"]],
   "vp:ck": ["🏦 籌碼排行", "看大戶（外資、投信、千張大戶）最近在買什麼、賣什麼。", "像看菜市場的大批發商最近都在搬哪種菜，他們搬的菜通常會漲價。", ["連買天數越多代表越看好", "大戶比例上升代表籌碼集中", "融資大增要小心散戶過熱"]],
