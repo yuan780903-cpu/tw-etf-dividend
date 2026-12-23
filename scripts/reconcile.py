@@ -75,10 +75,11 @@ def etf_div():
         elif abs(x["cash"] - v) > .006: bad.append(f"{c} {x['cash']}／{v}")
     rep("ETF 配息金額", n, bad, .01, "筆")
     n = 0; bad = []
-    for e in (L("summary.json") or {}).get("etfs", []):
+    S = L("summary.json") or {}; u = str(S.get("updated") or "")[:10].replace("/", "-"); t = dt.date.fromisoformat(u) if u else t   # 以「總表計算那天」為準:除息當天,總表重算前後的答案不同
+    for e in S.get("etfs", []):
         k = e.get("perYear") or 0
         if not k: continue
-        end = e.get("date") or t.isoformat()                          # 網站算到「最後收盤日」,當天才除息的那筆要等收盤後才算進來,不能拿今天比
+        end = t.isoformat()
         p = f"dividends/{e['id']}"; a = lambda c0: sum(x["cash"] for x in L(p + ".adj.json") or L(p + ".json") or [] if c0.isoformat() < x["ex"] <= end); n += 1
         if not any(abs(a(t - dt.timedelta(days=q)) - (e.get("ttmCash") or 0)) < .006 for q in (365, 366, 364, 361, 358, 355, 353)): bad.append(f"{e['id']} 網站 {e.get('ttmCash')}")
     rep("ETF 近一年配息（重算）", n, bad)
