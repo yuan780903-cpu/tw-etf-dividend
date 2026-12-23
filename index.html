@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.23.4">
+<meta name="app-version" content="v2026.12.23.5">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -2135,7 +2135,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.23.4</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.23.5</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2264,7 +2264,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.23.4</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.23.5</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -2528,11 +2528,11 @@ function taBox(e){
   const below = [["20","月線"],["60","季線"],["240","年線"]].filter(([n]) => M[n] && px <= M[n]).map(x => x[1]);
   if (up) talk.push(["📈", `<b>趨勢：上升中</b>，股價站在${above.join("、")}之上，短中長均線由上而下排好（多頭排列）。`, "白話：過去一個月、一季買進的人，現在大多是賺錢的，氣氛偏樂觀。"]);
   else if (down) talk.push(["📉", `<b>趨勢：偏弱</b>，股價跌破${below.join("、")}，月線也在季線之下。`, "白話：最近買的人多數套牢，短線上方有賣壓；不要一次重押。"]);
-  else talk.push(["↔️", `<b>趨勢：盤整中</b>，${above.length ? "站在" + above.join("、") + "之上" : ""}${above.length && below.length ? "，但" : ""}${below.length ? "跌破" + below.join("、") : ""}。`, "白話：多空在拉鋸，還沒走出明確方向，適合分批、不追高。"]);
+  else talk.push(["↔️", `<b>趨勢：盤整中</b>，${above.length ? "站在" + above.join("、") + "之上" : ""}${above.length && below.length ? "，但" : ""}${below.length ? "跌破" + below.join("、") : ""}。`, "白話：多空在拉鋸，還沒走出明確方向，先觀察、不追高。"]);
   // 動能
   if (t.rsi != null) {
-    if (t.rsi >= 80) talk.push(["🔥", `<b>短線過熱</b>（RSI ${t.rsi}）`, "白話：最近漲太快，像跑太快會喘，很容易回檔；想買可以等拉回再進場。"]);
-    else if (t.rsi <= 30) talk.push(["🧊", `<b>短線超跌</b>（RSI ${t.rsi}，KD ${t.k}）`, "白話：最近跌比較兇，賣壓可能快宣洩完；短線容易反彈，但不代表已經止跌，可以分批撿。"]);
+    if (t.rsi >= 80) talk.push(["🔥", `<b>短線過熱</b>（RSI ${t.rsi}）`, "白話：最近漲太快，像跑太快會喘，很容易回檔，不用急著追。"]);
+    else if (t.rsi <= 30) talk.push(["🧊", `<b>短線超跌</b>（RSI ${t.rsi}，KD ${t.k}）`, "白話：最近跌比較兇，賣壓可能快宣洩完；短線容易反彈，但不代表已經止跌，先觀察。"]);
     else talk.push([t.macd > 0 ? "🚀" : "🐢", `<b>動能：${t.macd > 0 ? "往上" : "往下"}</b>（RSI ${t.rsi}、KD ${t.k}/${t.d}${t.k > t.d ? " 黃金交叉" : " 死亡交叉"}）`, t.macd > 0 ? "白話：買盤力道還在，推著價格往上走。" : "白話：最近賣的人比買的人急，短線力道偏弱。"]);
   }
   // 位置
@@ -2555,10 +2555,10 @@ function taBox(e){
   const ay = avgYld(e);
   if (e.ttmYield && ay) talk.push(["💰", `<b>殖利率：現在 ${e.ttmYield}%，過去平均 ${ay.toFixed(1)}%</b>`,
     e.ttmYield > ay * 1.1 ? "白話：現在的殖利率比過去高，對存股族來說價格相對划算（但要確認不是配本金）。" : e.ttmYield < ay * .9 ? "白話：現在殖利率比過去低，表示股價漲多了、買進的配息報酬變薄。" : "白話：殖利率跟過去差不多，價格合理。"]);
-  const sumUp = t.score >= 70 ? "整體偏強：趨勢和動能都站在多方，適合續抱；新買的人留意別追在過熱的位置。"
-    : t.score >= 50 ? "整體中性偏多：大方向沒壞，可以用定期定額或分批買進。"
-    : t.score >= 35 ? "整體在整理：短線方向不明，存股族照紀律分批，短線操作的人先觀望。"
-    : "整體偏弱：短線還在找底，不急著一次買滿，可以等站回月線再加碼。";
+  const sumUp = t.score >= 70 ? "整體偏強：趨勢和動能都站在多方；要留意有沒有短線過熱。"
+    : t.score >= 50 ? "整體中性偏多：大方向沒壞，值得留意，可以持續觀察。"
+    : t.score >= 35 ? "整體在整理：短線方向不明，先觀察，等方向明確再看。"
+    : "整體偏弱：短線還在找底，不用急，等站回月線再看。";
   const lev = e.category == "槓桿反向";
   const sumUp2 = lev ? "⚠️ 這是槓桿／反向型 ETF，會每天重新平衡、長期持有會有耗損，只適合短線操作，不適合存股或退休規劃。技術面：" + sumUp.replace(/：.*/, "") : sumUp;
   const [r1, n1] = rankIn({...e, _:0}, "ttmYield"), rs = S.filter(x => x.category == e.category && x.ta).sort((a,b) => b.ta.score - a.ta.score);
@@ -3512,7 +3512,7 @@ function renderVP(){
   <div class="bar"><div class="flt"><b class="fl">目前價位</b><div class="chips" id="vpZ">${["全部", "便宜", "合理偏低", "合理偏高", "偏貴"].map(z => `<span class="chip ${vpZone == z ? "on" : ""}" data-z="${z}">${z}</span>`).join("")}</div></div><span class="count" id="vpCount"></span></div>
   <div class="mos-info"><b>💡 「安全邊際」是什麼？為什麼排名很前面的公司也可能是紅色？</b>
     <p><b>安全邊際＝（估算內在價值 − 股價）÷ 內在價值</b>。內在價值是用公司未來能賺的現金折算回今天的「合理身價」。<span class="g">綠色正數</span>＝股價低於內在價值，等於打折買，就算估錯也有緩衝（巴菲特偏好 25% 以上）；<span class="r">紅色負數</span>＝股價已經高於估算的內在價值，等於溢價買。</p>
-    <p>排名主要看<b>公司好不好</b>（巴菲特品質 45%＋F 分數 15%＋神奇公式 15%＋動能 10%），<b>價格只占 15%</b>。所以體質非常好的公司即使股價偏貴、安全邊際是紅的，仍可能排在前面——這類公司適合先放觀察名單，等股價回到「便宜」或「合理偏低」區、安全邊際轉為正數再分批買進。想直接找便宜的，可以把排序改成「安全邊際大→小」或上方價位選「便宜」。</p></div>
+    <p>排名主要看<b>公司好不好</b>（巴菲特品質 45%＋F 分數 15%＋神奇公式 15%＋動能 10%），<b>價格只占 15%</b>。所以體質非常好的公司即使股價偏貴、安全邊際是紅的，仍可能排在前面——這類公司適合先放觀察名單，等股價回到「便宜」或「合理偏低」區、安全邊際轉為正數，再開始研究。想直接找便宜的，可以把排序改成「安全邊際大→小」或上方價位選「便宜」。</p></div>
   <div class="vp-list" id="vpList"></div>
 
   <div class="vp-sec2" id="vpSec2"><h2 class="sec">📋 第 51～150 名 <small>也通過門檻、但綜合分數較低的公司；一樣有完整評分、正常股價區間與選股理由</small></h2>
