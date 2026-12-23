@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.23.2">
+<meta name="app-version" content="v2026.12.23.3">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -1324,7 +1324,7 @@ body.need-login .wrap,body.need-login header,body.need-login footer,body.need-lo
   .gtk{height:42px;margin-top:12px}.gt-lb{font-size:12px;padding:0 10px}.gt-i{font-size:14.5px;padding:0 15px}.gt-i i{font-size:13px}
 }
 /* ===== 總經好壞判定 ===== */
-.jd{display:inline-block;background:var(--c);color:#fff!important;font-weight:800;font-size:12.5px;border-radius:7px;padding:2px 8px;white-space:nowrap}.jd-w{display:block;font-size:12px;color:var(--sub);margin-top:3px;line-height:1.45}
+.jd{display:inline-block;background:var(--c);color:#fff!important;font-weight:800;font-size:12.5px;border-radius:7px;padding:2px 8px;white-space:nowrap}.sg-tb td small{display:block;font-size:12px;color:var(--sub);font-weight:400}.sg-x{min-width:150px;white-space:nowrap}.sg-bar{display:inline-block;position:relative;width:80px;height:12px;border-radius:4px;background:linear-gradient(90deg,transparent 49.4%,var(--sub) 49.4%,var(--sub) 50.6%,transparent 50.6%),var(--track);vertical-align:middle;margin-right:7px}.sg-bar i{position:absolute;top:1px;bottom:1px;border-radius:2px}@media(max-width:700px){.sg-bar{display:none}.sg-x{min-width:0}.sg-tb td,.sg-tb th{padding-left:6px!important;padding-right:6px!important}}.jd-w{display:block;font-size:12px;color:var(--sub);margin-top:3px;line-height:1.45}
 .imp-tb td.jd-c{min-width:120px}
 .jd-sum{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px;font-size:13px}.jd-sum span{color:var(--sub);font-size:12.5px}
 .imp-f>div{border-left:4px solid var(--c)!important}.jf-h{display:flex!important;flex-direction:row!important;justify-content:space-between;align-items:center;gap:6px;padding:0!important;border:0!important;background:none!important}
@@ -2135,7 +2135,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.23.2</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.23.3</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2264,7 +2264,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.23.2</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.23.3</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -6333,9 +6333,9 @@ function buyPoint(c, zone){
   if (!t) return null;
   const sg = t[1], cheap = zone == "便宜" || zone == "合理", rich = zone == "偏貴" || zone == "昂貴";
   let k, l, col, why;
-  if (cheap && sg == "turn") [k, l, col, why] = ["best", "★ 最佳買點", "#C2410C", "價格便宜／合理，線型剛轉強，可分批進場"];
-  else if (cheap && sg == "up") [k, l, col, why] = ["good", "👍 可布局", "#CF3A3A", "價格不貴、趨勢向上"];
-  else if (cheap && sg == "base") [k, l, col, why] = ["wait1", "⏳ 小量試單", "#B7791F", "價格便宜但還在打底，先小量、等站回月線再加碼"];
+  if (cheap && sg == "turn") [k, l, col, why] = ["best", "★ 值得留意", "#C2410C", "價格便宜／合理，線型剛轉強，可以開始觀察"];
+  else if (cheap && sg == "up") [k, l, col, why] = ["good", "👍 條件不錯", "#CF3A3A", "價格不貴、趨勢向上"];
+  else if (cheap && sg == "base") [k, l, col, why] = ["wait1", "⏳ 等止跌", "#B7791F", "價格便宜但還在打底，等站回月線再看"];
   else if (cheap && sg == "down") [k, l, col, why] = ["wait", "🛑 便宜但還在跌", "#1A8F57", "股價仍在破底，現在買容易套在半山腰，等止跌訊號"];
   else if (cheap && sg == "hot") [k, l, col, why] = ["pull", "⏸ 等拉回", "#EA580C", "價格合理但短線漲太快，等回測月線"];
   else if (rich && (sg == "up" || sg == "turn" || sg == "hot")) [k, l, col, why] = ["rich", "💰 趨勢好但偏貴", "#7C3AED", "線型強但價格已偏貴，追高風險大"];
@@ -6356,7 +6356,7 @@ function bpBox(d){
     <div class="bp-hd"><span class="bp big" style="--c:${b.col}">${b.l}</span><p>${b.why}。</p></div>
     <div class="bp-row"><span>估價位置 <b>${b.zone || "—"}</b></span><span>線型訊號 <b style="color:${b.sig[1]}">${b.sig[0]}</b></span><span>均線 <b>${t[2]}</b></span><span>技術分數 <b>${t[0]}</b>/100</span><span>RSI <b>${t[3] ?? "—"}</b></span><span>5 日 <b class="${pc(t[5])}">${sgn(t[5], 1)}%</b></span><span>20 日 <b class="${pc(t[6])}">${sgn(t[6], 1)}%</b></span>${t[11] ? `<span>MACD <b>${t[11] == "gold" ? "黃金交叉" : "死亡交叉"}</b></span>` : ""}</div>
     <div class="bp-lv">${lv("20日支撐", t[9], d.px ? sgn((t[9] / d.px - 1) * 100, 1) + "%" : "")}${lv("月線 MA20", t[7], t[4] != null ? `離月線 ${sgn(t[4], 1)}%` : "")}${lv("季線 MA60", t[8])}${lv("半年線", t[12])}${lv("20日壓力", t[10], d.px ? sgn((t[10] / d.px - 1) * 100, 1) + "%" : "")}</div>
-    <button class="lgo bp-px" onclick="pxEdit('${d.c}')">🎯 設定價位提醒（跌破／漲過時通知我）</button><p class="mknote">怎麼用：價格便宜＋線型轉強＝最佳買點；便宜但還在跌，先等站回月線或 MACD 黃金交叉再進場；跌破 20 日支撐要設停損。線型以收盤價計算，盤中變化請看「⚡ 盤中雷達」。</p></div>`;
+    <button class="lgo bp-px" onclick="pxEdit('${d.c}')">🎯 設定價位提醒（跌破／漲過時通知我）</button><p class="mknote">怎麼用：價格便宜＋線型轉強＝值得留意，可以開始研究這家公司；但「轉強」過去的表現和全部股票平均差不多，不能只靠它決定（看「大師回測」頁的 🧾 訊號成績單）。便宜但還在跌，先等站回月線或 MACD 黃金交叉；跌破 20 日支撐要設停損。線型以收盤價計算，盤中變化請看「⚡ 盤中雷達」。</p></div>`;
 }
 
 /* ================= ⚡ 盤中雷達:當沖參考 + 即時警示(自己人評估用) ================= */
@@ -6640,7 +6640,7 @@ const GL2 = {
 "支撐": ["技術", "股價跌到這附近，常有人願意買，比較跌不下去。", "像地板，球掉下來會在這裡彈一下。", "跌破支撐，地板就變成天花板。"],
 "壓力": ["技術", "股價漲到這附近，常有人想賣，比較漲不上去。", "像天花板，球往上丟會碰到。", "突破壓力，天花板就變地板。"],
 "打底": ["技術", "股價跌了一段後在低檔盤整、不再破底。", "球掉到地上滾一滾，慢慢停下來。", "打底完成（站回月線）才比較安全進場。"],
-"轉強": ["技術", "股價由弱變強，例如站回月線或 MACD 黃金交叉。", "生病的人退燒、開始有精神了。", "便宜又轉強＝最佳買點。"],
+"轉強": ["技術", "股價由弱變強，例如站回月線或 MACD 黃金交叉。", "生病的人退燒、開始有精神了。", "便宜又轉強＝值得留意，但不能只靠它決定。"],
 "樞紐點": ["當沖", "用昨天的最高、最低、收盤算出今天的中心價 P。", "像昨天大家吵架的平均位置，今天的戰場中心。", "股價在 P 上面偏強、下面偏弱。"],
 "S1": ["當沖", "今天的第一道支撐（地板）。", "第一層防護網。", "跌破 S1 往下看 S2。"],
 "R1": ["當沖", "今天的第一道壓力（天花板）。", "第一層天花板。", "站上 R1 往上看 R2。"],
@@ -6697,7 +6697,7 @@ const GL2 = {
 "複利": ["組合", "利息再生利息，像滾雪球。", "雪球從山上滾下來，越滾越大。", "時間越長效果越驚人，越早開始越好。"],
 "72法則": ["組合", "72 ÷ 年報酬率 ≒ 錢翻倍要幾年。", "年報酬 6%，72÷6＝12 年錢翻一倍。", "快速心算用。"],
 "實質購買力": ["組合", "扣掉通膨後，錢真正能買多少東西。", "20 年後的 100 萬，可能只買得到今天 67 萬的東西。", "退休規劃一定要看實質。"],
-"買點": ["估價", "價格便宜加上線型轉強，最適合買進的時機。", "特價的蘋果要挑剛好熟了、不會再爛下去的時候買。", "便宜但還在跌＝等；便宜又轉強＝好買點。"],
+"買點": ["估價", "把價格位置和線型合在一起看，幫你判斷現在值不值得留意。", "特價的蘋果要挑剛好熟了、不會再爛下去的時候買。", "便宜但還在跌＝等；便宜又轉強＝值得留意。"],
 "技術分數": ["技術", "把均線、MACD、RSI 等線型指標綜合成 0～100 分。", "身體檢查的總分。", "越高趨勢越健康。"],
 "綜合評分": ["估價", "把價值、成長、獲利、健康、股利、籌碼、線型、法人看法綜合成 1～10 分。", "學生的綜合成績單，不只看一科。", "8 分以上表現優秀，3 分以下要小心。"],
 "風險雷達": ["籌碼", "把處置股、注意股、借券暴增、外資撤出、當沖過熱等警訊集中顯示。", "學校的警示名單：誰被罰站、誰被提醒、誰被很多人盯上。", "出現在名單上不代表一定會跌，但要提高警覺。"],
@@ -6774,7 +6774,7 @@ const PAGEHELP = {
   "vp:bt": ["📈 大師回測", "如果過去幾年每年都照大師的方法選股，績效會怎樣？有沒有贏過買 0050？", "像看食譜的評價：照這個食譜煮了 4 年，每年好不好吃、有沒有比便利商店便當（0050）好吃。好食譜也有失手的年份。", ["看「年化報酬」和「贏 0050 年數」", "每年都只用當時已公布的財報，沒有偷看答案", "過去績效不代表未來，而且只算還活著的公司，數字會偏樂觀"]],
   "vp:rk": ["⚠️ 風險股", "把最近被交易所警告、被大戶放空、外資在撤退的股票列出來，提醒你小心。", "像學校的警示名單：誰被罰站（處置股）、誰被口頭警告（注意股）、誰被很多人說壞話（借券賣出）。名單上的不一定是壞學生，但要多注意。", ["先看自己的自選股有沒有在名單上（勾「只看我的自選股」）", "處置股買賣比較難成交", "借券暴增代表有大戶在空"]],
   "vp:ex": ["🧠 大師選股", "把 17 位投資大師挑股票的方法，套用到全台灣的公司，看哪些公司被大師看上。", "像請 17 位不同口味的美食評審試吃全台灣的餐廳：有人愛便宜大碗、有人愛食材高級、有人愛新口味。被越多評審推薦的餐廳越值得去。", ["點大師看他的挑選標準", "可以複選多位大師找共同推薦", "一定要看「買點」欄：便宜但還在跌就先等"]],
-  "vp:dc": ["💎 定存股", "每年穩定賺錢、穩定發股利的股票，適合長期放著領息。", "像挑一隻會天天下蛋的母雞：不用跑得快，只要健康、天天有蛋。再挑雞價便宜的時候買。", ["「目前位置」看價格便宜還是貴", "看「買點」：便宜又轉強才是好時機", "連續配息年數越多越穩"]],
+  "vp:dc": ["💎 定存股", "每年穩定賺錢、穩定發股利的股票，適合長期放著領息。", "像挑一隻會天天下蛋的母雞：不用跑得快，只要健康、天天有蛋。再挑雞價便宜的時候買。", ["「目前位置」看價格便宜還是貴", "看「買點」：便宜又轉強，值得留意", "連續配息年數越多越穩"]],
   "vp:qs": ["❄️ 量化評分", "用電腦把每家公司的價值、成長、獲利、健康、股利各打一個分數。", "像學生的五科成績單：國文（價值）、數學（成長）、英文（獲利）、體育（健康）、美術（股利），一眼看出強項和弱項。", ["A 以上是全市場前 20%", "可依自己的投資風格看「速配度」", "點公司看雪花圖"]],
   "vp:vp": ["🏆 綜合 Top150", "用巴菲特和近代選股方法綜合打分，排出最值得研究的 150 家公司。", "像學校的模範生排行榜，綜合品德、成績、體育、才藝。", ["看排名和「正常股價區間」", "安全邊際越大越便宜", "再搭配買點判斷進場時機"]],
   "vp:ck": ["🏦 籌碼排行", "看大戶（外資、投信、千張大戶）最近在買什麼、賣什麼。", "像看菜市場的大批發商最近都在搬哪種菜，他們搬的菜通常會漲價。", ["連買天數越多代表越看好", "大戶比例上升代表籌碼集中", "融資大增要小心散戶過熱"]],
@@ -7726,19 +7726,43 @@ async function loadWh(){
     <p class="mknote">📏 怎麼看：大戶吸籌＝①外資＋投信 5 日買超占成交量比例 ②千張以上大股東比例的週變化 ③借券賣出減少 ④融資（散戶）減少，四項在全市場排第幾（百分位）的平均。券商分點資料有圖形驗證碼，本站不抓，改用這些公開資料合成。借券、融資是「減少」才加分，所以綠色代表好事。</p></div>`;
   host.querySelectorAll("tr[data-c]").forEach(tr => tr.onclick = () => openStock(tr.dataset.c));
 }
+/* ---- 🧾 訊號成績單:網站的線型訊號過去準不準(併在「大師回測」頁最上面)---- */
+let SGS = null, SGH = "20";
+const SGN = {turn: ["剛轉強，可以開始觀察"], up: ["趨勢向上"], hot: ["漲太快，等拉回"], side: ["沒有方向"], base: ["等止跌確認"], down: ["還在跌，先別接"]};
+function sgVerdict(k){      // 用 20 日「和全市場平均的差距」判斷;每一年方向都一樣才算穩定
+  const v = SGS.s[k], x = v["20"].ex, Y = Object.values(v.y).map(r => r[3]), same = Y.every(e => e > 0) || Y.every(e => e < 0);
+  if (Math.abs(x) < .3) return ["和平均差不多", "#64748B"];
+  if (!same) return [x > 0 ? "略好，但不穩定" : "略差，但不穩定", "#B45309"];
+  return x > 0 ? [x >= 1 ? "比平均好" : "略好於平均", "#CF3A3A"] : [x <= -1 ? "比平均差" : "略差於平均", "#1A8F57"];
+}
+async function sgCard(){
+  if (!SGS) SGS = await getJ("sig_score"); if (!SGS) return "";
+  const A = SGS.all, h = SGH, K = ["turn", "up", "hot", "side", "base", "down"], mx = Math.max(...K.map(k => Math.abs(SGS.s[k][h].ex)), .5), yrs = Object.keys(A.y), t = SGS.s.turn["20"], ht = SGS.s.hot["20"], dn = SGS.s.down["20"], a = A["20"], hb = yrs.filter(y => SGS.s.hot.y[y] && SGS.s.hot.y[y][3] < 0);
+  return `<div class="box" id="sgBox"><h2 class="sec">🧾 訊號成績單 <small>網站的線型訊號，過去到底準不準</small></h2>
+    <p class="in-say"><b>白話判讀：</b>「✅ 轉強」出現後 20 個交易日，上漲的比率是 <b>${fmt(t.win, 1)}%</b>，全部股票平均是 ${fmt(a.win, 1)}%，<b>${Math.abs(t.ex) < .3 ? "幾乎沒有差別，不能只靠它進場" : t.ex > 0 ? "比平均好一些" : "比平均還差"}</b>。「🔥 偏熱」比平均${ht.ex >= 0 ? "多漲" : "少漲"} ${fmt(Math.abs(ht.ex), 1)}%，但超過一半會跌，是少數大漲的股票拉高平均${hb.length ? `，而且 ${hb.join("、")} 年反而比平均差` : ""}。「📉 下跌中」比平均${dn.ex < 0 ? "少漲" : "多漲"} ${fmt(Math.abs(dn.ex), 1)}%，先不要接的提醒${dn.ex < 0 ? "有一點道理" : "沒有得到驗證"}。</p>
+    <div class="ix-ctl"><div class="cal-f" id="sgH">${[["5", "5 天後"], ["20", "20 天後"], ["60", "60 天後"]].map(([k, n]) => `<button data-h="${k}" class="${k == h ? "on" : ""}">${n}</button>`).join("")}</div></div>
+    <div class="gx-tw" style="max-height:none"><table class="gx-tb sg-tb"><thead><tr><th>訊號</th><th>成績（20 天）</th><th>和平均比</th><th>上漲比率</th><th>平均漲跌</th><th>中間值</th><th>次數</th></tr></thead><tbody>
+      ${K.map(k => { const v = SGS.s[k][h], z = sgVerdict(k), w = Math.abs(v.ex) / mx * 50; return `<tr><td><b>${TSIG[k][0]}</b><small>${SGN[k][0]}</small></td><td><span class="jd" style="--c:${z[1]}">${z[0]}</span></td>
+        <td class="sg-x"><span class="sg-bar"><i style="${v.ex >= 0 ? "left:50%" : `left:${50 - w}%`};width:${w}%;background:${v.ex >= 0 ? "#CF3A3A" : "#1A8F57"}"></i></span><b class="num ${pc(v.ex)}">${sgn(v.ex, 2)}%</b></td>
+        <td class="num">${fmt(v.win, 1)}%</td><td class="num ${pc(v.avg)}">${sgn(v.avg, 2)}%</td><td class="num ${pc(v.med)}">${sgn(v.med, 2)}%</td><td class="num">${v.n.toLocaleString()}</td></tr>`; }).join("")}
+      <tr class="bt-b"><td><b>📦 全部股票</b><small>不管訊號，每天都買</small></td><td>—</td><td>基準</td><td class="num">${fmt(A[h].win, 1)}%</td><td class="num ${pc(A[h].avg)}">${sgn(A[h].avg, 2)}%</td><td class="num ${pc(A[h].med)}">${sgn(A[h].med, 2)}%</td><td>—</td></tr></tbody></table></div>
+    <details class="hc-box"><summary><b>📅 每一年的成績</b><small>20 天後，和當時全部股票的平均比</small></summary><div class="gx-tw" style="max-height:none"><table class="gx-tb"><thead><tr><th>訊號</th>${yrs.map(y => `<th>${y}</th>`).join("")}</tr></thead><tbody>${K.map(k => `<tr><td><b>${TSIG[k][0]}</b></td>${yrs.map(y => { const r = SGS.s[k].y[y]; return r ? `<td class="num ${pc(r[3])}"><b>${sgn(r[3], 2)}%</b></td>` : `<td>—</td>`; }).join("")}</tr>`).join("")}</tbody></table></div></details>
+    <p class="mknote">📏 怎麼算：${SGS.from_.replaceAll("-", "/")}～${SGS.to.replaceAll("-", "/")}，${SGS.stocks.toLocaleString()} 檔上市櫃股票（含已下市）。訊號「剛出現」的隔天用收盤價買進，持有 5、20、60 個交易日。成績每天自動更新，剛滿天數的訊號會加進來。每天只用當天以前的股價判斷，沒有偷看未來。只看股價，沒加配息，也沒扣手續費和證交稅；期間有分割、減資或除權大跳動的不算。過去成績不代表未來，訊號是提醒你去看，不代表應該買或賣。</p></div>`;
+}
+async function sgPaint(){ const x = $("#sgHost"); if (!x) return; x.innerHTML = await sgCard(); const b = $("#sgH"); if (b) b.onclick = e => { const q = e.target.closest("[data-h]"); if (q) { SGH = q.dataset.h; sgPaint(); } }; }
 /* ---- 📈 大師回測 ---- */
 async function loadBt(){
   const host = $("#xpBt"), B = await getJ("backtest");
   if (!B) { host.innerHTML = `<div class="box empty">回測資料尚未產生</div>`; return; }
   const Y = B.years, rows = Object.entries(B.s).filter(([, v]) => v.n).sort((a, b) => (b[1].cagr ?? -99) - (a[1].cagr ?? -99));
   const cell = (v, b) => v == null ? `<td class="num">—</td>` : `<td class="num ${v > (b ?? 1e9) ? "bt-win" : ""}"><b class="${pc(v)}">${sgn(v, 1)}%</b></td>`;
-  host.innerHTML = `<div class="box"><h2 class="sec">📈 大師選股回測 <small>每年年底照大師條件選股、持有一年，和買 0050 比</small></h2>
+  host.innerHTML = `<div id="sgHost"></div><div class="box"><h2 class="sec">📈 大師選股回測 <small>每年年底照大師條件選股、持有一年，和買 0050 比</small></h2>
     <div class="gx-tw" style="max-height:none"><table class="gx-tb bt-tb"><thead><tr><th>策略</th>${Y.map(y => `<th>${y}</th>`).join("")}<th>年化報酬</th><th>累積</th><th>贏 0050</th><th>平均檔數</th></tr></thead><tbody>
       <tr class="bt-b"><td><b>📦 0050（大盤基準）</b></td>${Y.map(y => cell(B.bench[y])).join("")}<td class="num"><b>${sgn(B.benchCagr, 1)}%</b></td><td class="num">${sgn(B.benchCum, 1)}%</td><td>—</td><td>—</td></tr>
       ${rows.map(([k, v]) => `<tr><td><b>${B.names[k] || k}</b></td>${Y.map(y => cell(v.y[y] ? v.y[y][0] : null, B.bench[y])).join("")}<td class="num"><b class="${pc(v.cagr)}">${v.cagr == null ? "—" : sgn(v.cagr, 1) + "%"}</b></td><td class="num">${v.cum == null ? "—" : sgn(v.cum, 1) + "%"}</td><td class="num">${v.win}/${v.n} 年</td><td class="num">${fmt(v.avgN, 0)}</td></tr>`).join("")}
       ${Object.entries(B.nodata || {}).map(([k, why]) => `<tr class="bt-nd"><td>${B.names[k] || k}</td><td colspan="${Y.length + 4}">${why}</td></tr>`).join("")}
     </tbody></table></div>
-    <p class="mknote">🟨 底色＝當年贏過 0050。${esc(B.note || "")} 更新 ${B.updated}</p></div>`;
+    <p class="mknote">🟨 底色＝當年贏過 0050。${esc(B.note || "")} 更新 ${B.updated}</p></div>`; sgPaint();
 }
 /* ---- ⭐ 綜合評分 ---- */
 function smBadge(c){ const v = SMART && SMART.s[c]; if (!v) return `<span class="bp-n">—</span>`; const x = v[0], col = x >= 8 ? "#CF3A3A" : x >= 6 ? "#EA580C" : x >= 4 ? "#64748B" : "#1A8F57";
@@ -7772,7 +7796,7 @@ function dpBox(d){
   const pt = PTT && PTT.top.find(x => x[0] == d.c); if (pt) L.push(`💬 PTT 最近 ${pt[2]} 篇標題提到它${pt[2] >= 5 ? "，討論很熱，小心過熱" : ""}。`);
   const fs = FILL && FILL.stat[d.c]; if (fs && fs[0] != null) L.push(`💧 過去平均 ${fs[0]} 個交易日填息，填息率 ${fs[1]}%。`);
   if (f.length) L.push(`⚠️ 風險：${f.join("、")}。`);
-  const k = b ? b.k : null, one = !b ? "資料不足，先觀察" : f.some(x => x.startsWith("處置")) ? "目前是處置股，交易受限，先別碰" : {best: "價格便宜又剛轉強，可以開始分批布局", good: "價格不貴、趨勢向上，可以布局", wait1: "便宜但還在打底，只能小量試單", wait: "便宜但還在跌，先等止跌訊號再說", pull: "趨勢好但短線漲多，等拉回", rich: "公司不錯但價格偏貴，等回檔", avoid: "又貴又在跌，先避開", watch: "沒有明確訊號，先觀望"}[k];
+  const k = b ? b.k : null, one = !b ? "資料不足，先觀察" : f.some(x => x.startsWith("處置")) ? "目前是處置股，交易受限，先別碰" : {best: "價格便宜又剛轉強，值得留意", good: "價格不貴、趨勢向上，條件不錯", wait1: "便宜但還在打底，先等止跌", wait: "便宜但還在跌，先等止跌訊號再說", pull: "趨勢好但短線漲多，等拉回", rich: "公司不錯但價格偏貴，等回檔", avoid: "又貴又在跌，先避開", watch: "沒有明確訊號，先觀望"}[k];
   if (!L.length) return "";
   return `<div class="box dp-box"><h3 class="mm-h3">🗣️ 巴菲遠點評 <small>依公開資料自動產生的白話摘要</small></h3><p class="dp-one">👉 一句話：<b>${one}</b></p><ul>${L.map(x => `<li>${x}</li>`).join("")}</ul>
     <p class="mknote">這是程式依數據自動整理的重點，不是投資建議；投資前請自己判斷風險。</p></div>`;

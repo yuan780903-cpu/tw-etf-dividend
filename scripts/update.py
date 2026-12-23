@@ -201,7 +201,7 @@ def main():
     if QUICK:                          # 一鍵快速更新(約 10～15 分鐘):只重算當天會變的大盤、法人、籌碼、風險、期權
         print("== 快速模式 ==")
         heal_prices(); merge_etf_divs()
-        for x in (("build_summary.py",), ("build_etf_val.py",), ("fetch_inst.py",), ("fetch_market.py",), ("fetch_turnover.py",), ("build_futures.py",), ("build_macro_map.py",), ("fetch_breadth.py", "--keep", "300", "--max", "300"), ("build_tech.py",),
+        for x in (("build_summary.py",), ("build_etf_val.py",), ("fetch_inst.py",), ("fetch_market.py",), ("fetch_turnover.py",), ("build_futures.py",), ("build_macro_map.py",), ("fetch_breadth.py", "--keep", "300", "--max", "300"), ("build_tech.py",), ("build_sigscore.py",),
                   ("build_market_analysis.py",), ("fetch_news.py",), ("fetch_chips.py",), ("build_inst_rank.py",),
                   # 個股股價/估價也要當天:更新財報檔裡的現價(已抓過的季報會跳過,約 2～3 分鐘)→ 重算個股頁、評分、估價篩選
                   ("fetch_fundamentals.py",), ("build_value_picks.py",), ("build_experts.py",), ("build_stock_pages.py",), ("build_stock_screen.py",),
@@ -227,6 +227,7 @@ def main():
     step("fetch_breadth.py", "--keep", "300", "--max", "300")   # 市場廣度(恐慌度用)
     step("scan_patterns.py")   # 線型選股(全市場掃描)
     step("build_tech.py")      # 日線技術面買點訊號(大師選股/定存股搭配用)
+    step("build_sigscore.py")  # 訊號成績單:補算剛滿 5/20/60 天的訊號
     step("build_fill.py")      # 個股填息分析(用近 300 日收盤)
     step("build_market_analysis.py")
     step("fetch_news.py")        # 盤勢快訊(標題)

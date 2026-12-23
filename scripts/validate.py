@@ -57,6 +57,7 @@ SPEC = [
   ("大師選股", "experts.json", lambda j: len(j["stocks"]), lambda j: j["updated"], 2, None),
   ("定存股", "dingcun.json", lambda j: len(j["stocks"]), lambda j: j["updated"], 2, None),
   ("日線技術", "tech.json", lambda j: len(j["s"]), lambda j: j["d"], 1, None),
+  ("訊號成績單", "sig_score.json", lambda j: j["days"], lambda j: j["to"], 1, None),
   ("風險股", "risk.json", lambda j: len(j["s"]), lambda j: j["d"], 1, lambda j: ["風險旗標過多，可能資料異常"] if len(j["flags"]) > 600 else []),
   ("外資期貨空單", "futures.json", lambda j: len(j["H"]), lambda j: j["d"], 1, lambda j: [f"外資淨未平倉 {j['now']['fi']} 口異常"] if abs(j["now"]["fi"]) > 300000 else []),
   ("總經對應指數", "macro_map.json", lambda j: len(j["rows"]), lambda j: j["updated"], 3, None),
@@ -79,7 +80,7 @@ SPEC = [
   ("股利", "stock_div.json", lambda j: len(j["stocks"]), lambda j: j["updated"], 3, None),
   ("法說會", "events.json", lambda j: len(j["conf"]), lambda j: j["updated"], 3, None),
 ]
-MIN = {"market.json": 1000, "turnover.json": 1200, "summary.json": 300, "scores.json": 1500, "experts.json": 1500, "dingcun.json": 300, "tech.json": 1500, "risk.json": 1500,
+MIN = {"market.json": 1000, "turnover.json": 1200, "summary.json": 300, "scores.json": 1500, "experts.json": 1500, "dingcun.json": 300, "tech.json": 1500, "sig_score.json": 1000, "risk.json": 1500,
        "options.json": 5, "heatmap.json": 1500, "chips.json": 1500, "inst_rank.json": 40, "hc_alerts.json": 2000, "rev_rank.json": 1500, "macro.json": 15, "concepts.json": 10, "smart.json": 1500,
        "calendar.json": 10, "ptt.json": 50, "news.json": 20, "backtest.json": 3, "fill.json": 300, "stock_div.json": 1500, "events.json": 50, "inst.json": 10, "futures.json": 100, "macro_map.json": 15, "inst_hist.json": 200}
 
