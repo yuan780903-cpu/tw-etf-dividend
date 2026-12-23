@@ -30,6 +30,27 @@ def rsi(c, n=14):
     for i in range(n + 1, len(c)): d = c[i] - c[i - 1]; g = (g * (n - 1) + max(d, 0)) / n; l = (l * (n - 1) + max(-d, 0)) / n
     return 100.0 if l == 0 else 100 - 100 / (1 + g / l)
 
+def squeeze(c):
+    """波動收斂(只用收盤價)-> 0 沒有、1 布林收口、2 布林收口後突破、4 波動收斂(VCP)、8 波動收斂後突破;可相加
+    布林收口:20 日布林通道寬度(4 倍標準差÷月線)落在自己近 120 天最窄的 10%;突破=近 5 天內收口過,今天收盤第一次站上上緣
+    波動收斂:股價>季線>半年線、離近一年最高收盤 15% 內,近 60 天切三段,每段波動(最高÷最低)都縮到前一段的 8 成以下,最近 20 天不超過 10%;
+              突破=近 5 天內收斂過,今天收盤第一次高過前 20 天最高收盤"""
+    if len(c) < 145: return 0
+    n = len(c); lo = n - 125; W = {}; U = {}
+    for e in range(lo, n + 1):                                       # e=算到第幾天(不含);W=通道寬度、U=上緣
+        w = c[e - 20:e]; m = sum(w) / 20; sd = (sum((v - m) ** 2 for v in w) / 20) ** .5; W[e] = 4 * sd / m; U[e] = m + 2 * sd
+    def sq(e): b = [W[k] for k in range(max(lo, e - 119), e + 1)]; return sum(v < W[e] for v in b) < len(b) * .1
+    def vcp(e):
+        if e < 120: return False
+        rg = [max(c[e - k:e - k + 20]) / min(c[e - k:e - k + 20]) - 1 for k in (60, 40, 20)]
+        return rg[2] <= .10 and rg[1] <= rg[0] * .8 and rg[2] <= rg[1] * .8 and c[e - 1] >= max(c[max(0, e - 250):e]) * .85 and c[e - 1] > sum(c[e - 60:e]) / 60 > sum(c[e - 120:e]) / 120
+    f = 0
+    if sq(n): f |= 1
+    if c[-1] > U[n] and c[-2] <= U[n - 1] and any(sq(e) for e in range(n - 5, n)): f |= 2
+    if vcp(n): f |= 4
+    if c[-1] > max(c[-21:-1]) and c[-2] <= max(c[-22:-2]) and any(vcp(e) for e in range(n - 5, n)): f |= 8
+    return f
+
 def analyze(c):
     if len(c) < 70: return None
     px = c[-1]; m5, m10, m20, m60 = sma(c, 5), sma(c, 10), sma(c, 20), sma(c, 60); m120 = sma(c, 120)
@@ -53,7 +74,7 @@ def analyze(c):
     trend = "多頭排列" if bull else "空頭排列" if bear else "均線糾結" if max(m5, m10, m20) / min(m5, m10, m20) < 1.015 else "整理"
     R = lambda x, n=2: None if x is None else round(x, n)
     return [sc, s, trend, R(r, 0), R(dist, 1), R((px / c[-6] - 1) * 100, 1), R((px / c[-21] - 1) * 100, 1), R(m20), R(m60), R(lo20), R(hi20),
-            "gold" if gold else "dead" if dead else "", R(m120), R(m5), R(max(c[-10:])), R(min(c[-10:]))]   # 週線、10日最高/最低收盤(盤中多空訊號用)
+            "gold" if gold else "dead" if dead else "", R(m120), R(m5), R(max(c[-10:])), R(min(c[-10:])), squeeze(c)]   # 週線、10日最高/最低收盤(盤中多空訊號用)
 
 def main():
     if not os.path.isdir(RAW): print("沒有 breadth raw,略過 tech.json"); return
@@ -70,7 +91,7 @@ def main():
         if a: out[code] = a
     cnt = {k: sum(1 for v in out.values() if v[1] == k) for k in SIG}
     fh.save(os.path.join(DATA, "tech.json"), dict(updated=dt.datetime.now().strftime("%Y-%m-%d %H:%M"), d=files[-1][:10], sig=SIG,
-            cols=["技術分數", "訊號", "均線", "RSI", "離月線%", "5日%", "20日%", "月線", "季線", "20日支撐", "20日壓力", "MACD交叉", "半年線", "週線", "10日高", "10日低"], s=out, cnt=cnt,
+            cols=["技術分數", "訊號", "均線", "RSI", "離月線%", "5日%", "20日%", "月線", "季線", "20日支撐", "20日壓力", "MACD交叉", "半年線", "週線", "10日高", "10日低", "波動(1布林收口 2收口後突破 4波動收斂 8收斂後突破)"], s=out, cnt=cnt,
             note="以每日收盤價計算;月線=20日均線、季線=60日均線、半年線=120日均線;支撐/壓力=近20日最低/最高收盤"))
     print("tech.json:", len(out), "檔", "、".join(f"{SIG[k]} {v}" for k, v in cnt.items()))
 
