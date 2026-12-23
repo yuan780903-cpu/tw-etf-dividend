@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.17.3">
+<meta name="app-version" content="v2026.12.23.1">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<script>try{var _t=localStorage.getItem("etf_theme")||"auto";document.documentElement.setAttribute("data-theme",_t=="dark"||_t=="light"?_t:matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script>
 <style>
 :root{
   --bg:#f3f5fa; --panel:#ffffff; --ink:#141a2e; --sub:#5b6478; --line:#e4e8f1;
@@ -481,7 +482,7 @@ td.r,th.r{text-align:right}
 .comp .tr:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--line)}
 .lvls{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .lvls span{font-size:12px;border-radius:999px;padding:5px 10px;background:var(--bg)}
-.lvls .s{color:#15803d;background:rgba(34,197,94,.13)}.lvls .r{color:#b91c1c;background:rgba(239,68,68,.12)}
+.lvls .s{color:#15803d;background:rgba(34,197,94,.13)}.lvls .r{color:#b91c1c;background:rgba(239,68,68,.12)}:root[data-theme="dark"] .lvls .r{color:#F87171}:root[data-theme="dark"] .lvls .s{color:#4ADE80}
 .icards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .icd{background:var(--panel);border-radius:18px;box-shadow:var(--shadow);padding:16px;border-top:5px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .icd.red{border-top-color:#ef4444}.icd.amber{border-top-color:#f59e0b}.icd.green{border-top-color:#22c55e}
@@ -1323,7 +1324,7 @@ body.need-login .wrap,body.need-login header,body.need-login footer,body.need-lo
   .gtk{height:42px;margin-top:12px}.gt-lb{font-size:12px;padding:0 10px}.gt-i{font-size:14.5px;padding:0 15px}.gt-i i{font-size:13px}
 }
 /* ===== 總經好壞判定 ===== */
-.jd{display:inline-block;background:var(--c);color:#fff;font-weight:800;font-size:12.5px;border-radius:7px;padding:2px 8px;white-space:nowrap}.jd-w{display:block;font-size:12px;color:var(--sub);margin-top:3px;line-height:1.45}
+.jd{display:inline-block;background:var(--c);color:#fff!important;font-weight:800;font-size:12.5px;border-radius:7px;padding:2px 8px;white-space:nowrap}.jd-w{display:block;font-size:12px;color:var(--sub);margin-top:3px;line-height:1.45}
 .imp-tb td.jd-c{min-width:120px}
 .jd-sum{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px;font-size:13px}.jd-sum span{color:var(--sub);font-size:12.5px}
 .imp-f>div{border-left:4px solid var(--c)!important}.jf-h{display:flex!important;flex-direction:row!important;justify-content:space-between;align-items:center;gap:6px;padding:0!important;border:0!important;background:none!important}
@@ -2134,7 +2135,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.17.3</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.23.1</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2263,7 +2264,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.17.3</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.23.1</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -2826,12 +2827,14 @@ $("#toTop").onclick = () => window.scrollTo({top: 0, behavior: "smooth"});
 addEventListener("scroll", () => $("#toTop").classList.toggle("show", scrollY > 900), {passive: true});
 /* 深淺色:自動(跟系統) → 深色 → 淺色 */
 const TH = ["auto","dark","light"], TH_ICON = {auto:"🌓", dark:"🌙", light:"☀️"};
+const SYSD = matchMedia("(prefers-color-scheme:dark)");
 function setTheme(t){
-  if (t == "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
+  document.documentElement.setAttribute("data-theme", t == "auto" ? (SYSD.matches ? "dark" : "light") : t);      // 「跟隨系統」也寫明深或淺,深色專用樣式才會生效
   $("#btnTh").textContent = TH_ICON[t]; $("#btnTh").title = {auto:"跟隨系統", dark:"深色模式", light:"淺色模式"}[t] + "（點擊切換）";
   try{ localStorage.setItem("etf_theme", t) }catch(e){}
 }
 setTheme((() => { try{ return localStorage.getItem("etf_theme") }catch(e){} })() || "auto");
+SYSD.addEventListener?.("change", () => { try { if ((localStorage.getItem("etf_theme") || "auto") == "auto") setTheme("auto"); } catch (e) {} });
 $("#btnTh").onclick = () => { const cur = (() => { try{ return localStorage.getItem("etf_theme") }catch(e){} })() || "auto"; const nx = TH[(TH.indexOf(cur)+1)%3]; setTheme(nx);
   toast({auto:"🌓 跟隨系統深淺色", dark:"🌙 已切換深色模式", light:"☀️ 已切換淺色模式"}[nx], 1600); };
 /* 數字滾動動畫 */
@@ -3101,8 +3104,10 @@ let MK = null, mkOver = "mAmt", mkRange = 250, gSel = ["TAIEX", "^SOX", "^N225",
 const LV = {red: "#ef4444", amber: "#f59e0b", green: "#22c55e", na: "#94a3b8"};
 const sgn = (x, d = 2) => x == null ? "—" : (x > 0 ? "+" : "") + fmt(x, d);
 const pc = x => x == null ? "" : x > 0 ? "pos" : x < 0 ? "neg" : "";
+let MKBUSY = false;
 async function loadMkt(){
-  if (MK) return;
+  if (MK || MKBUSY) return;                    // 還在載入時又點一次「大盤」:不要重畫第二次(兩次會互相蓋掉,按鈕失效)
+  MKBUSY = true;
   $("#mkt").innerHTML = `<div class="box"><div class="sk" style="height:140px"></div></div><div class="box"><div class="sk" style="height:320px"></div></div>`;
   try {
     const [[m, a, g], tv] = await Promise.all([Promise.all(["market", "market_analysis", "global"].map(f => dfetch(`data/${f}.json`).then(r => r.json()))), dfetch("data/turnover.json").then(r => r.json()).catch(() => null)]);
@@ -3122,7 +3127,7 @@ async function loadMkt(){
     });
     MK = {m, a, g, ix, R};
     renderMkt();
-  } catch (e) { $("#mkt").innerHTML = `<div class="box empty">大盤資料載入失敗，請稍後重新整理（${e.message}）</div>`; }
+  } catch (e) { $("#mkt").innerHTML = `<div class="box empty">大盤資料載入失敗，請稍後重新整理（${e.message}）</div>`; } finally { MKBUSY = false; }
 }
 function renderMkt(){
   const {a} = MK, t = a.tech, f = a.forecast;
@@ -4803,11 +4808,12 @@ async function mcZQ(){
   await Promise.all(out.map(o => yc(o.sym, "range=5d&interval=1d").then(j => { const p = j.chart.result[0].meta.regularMarketPrice; if (p) o.r = 100 - p; }).catch(() => {})));
   return out.filter(o => o.r != null);
 }
+let MCBUSY = false;
 async function loadMacro(){
   macFlashLoad(true);
-  if (MC) return;
+  if (MC || MCBUSY) return; MCBUSY = true;
   $("#macro").innerHTML = `<div class="box"><div class="sk" style="height:180px"></div></div><div class="box"><div class="sk" style="height:320px"></div></div>`;
-  MC = await getJ("macro");
+  try { MC = await getJ("macro"); } finally { MCBUSY = false; }
   { const C = await getJ("calendar"); if (C && C.fomc && C.fomc.length) FOMC = C.fomc; }   // 會議日期每天從聯準會官網更新(含隔年)
   if (!MC) { $("#macro").innerHTML = `<div class="box empty">總經資料載入失敗，請稍後重新整理</div>`; return; }
   renderMacro();
