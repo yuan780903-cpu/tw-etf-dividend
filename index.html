@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.23.5">
+<meta name="app-version" content="v2026.12.23.6">
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -2135,7 +2135,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.23.5</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.23.6</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2264,7 +2264,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.23.5</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.23.6</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -8356,7 +8356,12 @@ async function vsTile(){
 /* 更多條件(營收、法人、獲利、技術、風險):VSS.x 存選取值;資料沿用 rev_rank/chips/scores/tech/risk。組合存 bfy_vsq */
 const VX = [["rev", "營收年增", [[0.01, "比去年成長"], [10, "10% 以上"], [20, "20% 以上"], [30, "30% 以上"]]], ["rm", "營收連續成長", [[3, "3 個月以上"], [6, "6 個月以上"], [12, "12 個月以上"]]],
   ["it", "投信近 5 日", [[1, "買超"]]], ["fi", "外資近 5 日", [[1, "買超"]]], ["big", "千張大戶比例", [[1, "本週增加"]]], ["roe", "ROE", [[10, "10% 以上"], [15, "15% 以上"], [20, "20% 以上"]]], ["pe", "本益比", [[12, "12 倍以下"], [15, "15 倍以下"], [20, "20 倍以下"]]],
-  ["dy", "連續配息", [[3, "3 年以上"], [5, "5 年以上"]]], ["tec", "股價位置", [[1, "站上月線和季線"], [2, "技術轉強或多頭"]]], ["cap", "市值", [[100, "100 億以上"], [500, "500 億以上"], [1000, "1,000 億以上"]]], ["safe", "風險股", [[1, "排除處置股、注意股"]]]];
+  ["dy", "連續配息", [[3, "3 年以上"], [5, "5 年以上"]]], ["tec", "股價位置", [[1, "站上月線和季線"], [2, "技術轉強或多頭"]]], ["sq", "波動收斂", [[1, "布林收口"], [2, "布林收口後突破"], [4, "波動收斂（VCP）"], [8, "波動收斂後突破"]]], ["cap", "市值", [[100, "100 億以上"], [500, "500 億以上"], [1000, "1,000 億以上"]]], ["safe", "風險股", [[1, "排除處置股、注意股"]]]];
+const VXQ = {   // 波動收斂的白話說明;成績=2021-03～2026-12 全部上市櫃,條件剛出現的隔天收盤買進、20 個交易日後,和同期全部股票平均比(不含股利、手續費、稅)
+  1: ["股價波動縮到近 120 天最窄的一成，常是變盤前兆，但不代表會往上。", "平均比全部股票少 0.2%，單獨用沒有優勢。"],
+  2: ["近 5 天內收口過，今天收盤站上布林上緣。", "平均和全部股票差不多，單獨用沒有優勢。"],
+  4: ["多頭、離近一年高點 15% 內，近 60 天的波動一段比一段小。", "平均比全部股票多 1.0%，但同樣多頭近高點、沒有收斂的也多 0.6%，優勢主要來自趨勢。"],
+  8: ["波動收斂後，今天收盤高過前 20 天最高收盤。", "平均比全部股票多 1.6%，和沒收斂過的同類突破（多 1.7%）差不多，優勢主要來自趨勢。"]};
 let VXD = null;
 async function vxLoad(){ if (VXD) return VXD; const [rv, ch, sc, tc, rk] = await Promise.all(["rev_rank", "chips", "scores", "tech", "risk"].map(getJ)); if (!rv || !ch || !sc || !tc || !rk) return null; return VXD = {rv: rv.stocks, ym: rv.ym, ch: ch.stocks, sc: sc.stocks, tc: tc.s, rk}; }
 const vxN = () => Object.values(VSS.x || {}).filter(Boolean).length;
@@ -8366,12 +8371,13 @@ function vxVal(k, r){                        // 這檔股票在這個條件的 [
     case "rev": return a && a[4] != null ? [a[4], `營收 ${sgn(a[4], 1)}%`] : null; case "rm": return a && a[8] != null ? [a[8], `連 ${a[8]} 月成長`] : null;
     case "it": return h && h.t5 != null ? [h.t5, `投信 ${h.t5 > 0 ? "+" : ""}${fmt(h.t5, 0)} 張`] : null; case "fi": return h && h.f5 != null ? [h.f5, `外資 ${h.f5 > 0 ? "+" : ""}${fmt(h.f5, 0)} 張`] : null; case "big": return h && h.bigW != null ? [h.bigW, `大戶 ${sgn(h.bigW, 2)}%`] : null;
     case "roe": return s && s[11] != null ? [s[11], `ROE ${fmt(s[11], 1)}%`] : null; case "pe": return s && s[10] > 0 ? [s[10], `本益比 ${fmt(s[10], 1)}`] : null; case "dy": return r[15] != null ? [r[15], `配息 ${r[15]} 年${r[15] >= 5 ? "以上" : ""}`] : null;
-    case "tec": return t ? [0, {up: "多頭", turn: "轉強", hot: "偏熱", side: "盤整", base: "打底中", down: "下跌中"}[t[1]] || ""] : null; case "cap": return r[16] != null ? [r[16], `${fmt(r[16], 0)} 億`] : null; case "safe": return [0, ""]; }
+    case "tec": return t ? [0, {up: "多頭", turn: "轉強", hot: "偏熱", side: "盤整", base: "打底中", down: "下跌中"}[t[1]] || ""] : null; case "sq": return t && t[16] ? [t[16], VX.find(x => x[0] == "sq")[2].filter(([b]) => t[16] & b).map(x => x[1]).join("・")] : null; case "cap": return r[16] != null ? [r[16], `${fmt(r[16], 0)} 億`] : null; case "safe": return [0, ""]; }
 }
 function vxOk(r){ const X = VSS.x || {}; return Object.entries(X).every(([k, w]) => { if (!w) return true; const c = r[0], v = vxVal(k, r); if (!v) return false;
-  if (k == "pe") return v[0] <= w; if (k == "it" || k == "fi" || k == "big") return v[0] > 0; if (k == "safe") return !(VXD.rk.disp[c] || VXD.rk.att[c]); if (k == "tec") { const t = VXD.tc[c]; return w == 2 ? t[1] == "up" || t[1] == "turn" : t[7] && t[8] && r[4] > t[7] && r[4] > t[8]; } return v[0] >= w; }); }
+  if (k == "pe") return v[0] <= w; if (k == "sq") return (v[0] & w) > 0; if (k == "it" || k == "fi" || k == "big") return v[0] > 0; if (k == "safe") return !(VXD.rk.disp[c] || VXD.rk.att[c]); if (k == "tec") { const t = VXD.tc[c]; return w == 2 ? t[1] == "up" || t[1] == "turn" : t[7] && t[8] && r[4] > t[7] && r[4] > t[8]; } return v[0] >= w; }); }
 const vxSets = () => { try { return JSON.parse(LS.g("bfy_vsq") || "[]"); } catch (e) { return []; } };
 function vxBox(){ const X = VSS.x || {}, Q = vxSets(); return `<details class="vx" ${VSS.xo || vxN() ? "open" : ""}><summary>➕ 自訂條件<small>${vxN() ? `已選 ${vxN()} 項，要全部符合` : "營收、法人、獲利、技術、風險"}</small></summary><div class="wr-r">${VX.map(([k, n, O]) => `<label>${n}<select data-x="${k}"><option value="0">不限</option>${O.map(([v, t]) => `<option value="${v}" ${X[k] == v ? "selected" : ""}>${t}</option>`).join("")}</select></label>`).join("")}</div>
+    ${VXQ[X.sq] ? `<p class="mknote"><b>${VX.find(x => x[0] == "sq")[2].find(x => x[0] == X.sq)[1]}</b>：${VXQ[X.sq][0]}過去五年出現後 20 個交易日，${VXQ[X.sq][1]}符合的股票每天不同，有時一檔都沒有。只看收盤價，提醒去看，不代表應該買或賣。</p>` : ""}
     <div class="oh-c">${Q.map((q, i) => `<span><button data-q="${i}">${esc(q.n)}</button><button data-qd="${i}" aria-label="刪除 ${esc(q.n)}">✕</button></span>`).join("")}${Q.length < 5 ? `<span><input id="vxNm" maxlength="12" placeholder="幫這組條件取名" aria-label="條件組名稱"><button data-qs>儲存這組條件</button></span>` : ""}${vxN() ? `<button data-qc>清除自訂條件</button>` : ""}</div></details>`; }
 function vxBind(){ const d = $("#xpVs .vx"); d.ontoggle = () => VSS.xo = d.open; d.onchange = e => { const k = e.target.dataset.x; if (!k) return; VSS.x = {...VSS.x, [k]: +e.target.value}; VSS.xo = true; VSS.page = 50; vsSave(); vsUI(); };
   d.onclick = e => { const b = e.target.closest("button"); if (!b) return; const Q = vxSets(), K = ["u", "val", "cheap", "fair", "cyc", "y", "ind", "sort", "x"]; if (b.dataset.q != null) Object.assign(VSS, JSON.parse(JSON.stringify(Q[+b.dataset.q].v)), {zf: "", page: 50}); else if (b.dataset.qd != null) { Q.splice(+b.dataset.qd, 1); LS.s("bfy_vsq", JSON.stringify(Q)); } else if ("qc" in b.dataset) VSS.x = {}; else if ("qs" in b.dataset) { const n = $("#vxNm").value.trim(); if (!n) return toast("請先取一個名稱", 1400); LS.s("bfy_vsq", JSON.stringify([...Q, {n, v: Object.fromEntries(K.map(k => [k, VSS[k]]))}])); toast("已儲存，下次點名稱就能套用", 1600); } vsSave(); vsUI(); }; }
