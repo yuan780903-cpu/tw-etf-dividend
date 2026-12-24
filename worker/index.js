@@ -7,6 +7,7 @@ const cors = o => ({ "Access-Control-Allow-Origin": ALLOW.includes(o) ? o : ALLO
 const gh = (env, path, init = {}) => fetch(`https://api.github.com/repos/${REPO}${path}`, { ...init,
   headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: "application/vnd.github+json", "User-Agent": "etf-update-worker", "X-GitHub-Api-Version": "2022-11-28" } });
 
+const over = async (rl, req) => { try { return !!rl && !(await rl.limit({key: req.headers.get("CF-Connecting-IP") || "?"})).success; } catch (e) { return false; } };   // 防盜用:超過每分鐘次數;計數器故障時放行
 async function latest(env) {
   const r = await gh(env, `/actions/workflows/${WF}/runs?per_page=8`);
   if (!r.ok) throw new Error(`GitHub ${r.status}`);
@@ -111,13 +112,15 @@ export default {
     const o = req.headers.get("Origin") || "", H = cors(o), url = new URL(req.url);
     if (req.method == "OPTIONS") return new Response(null, { headers: H });
     const J = (obj, s = 200) => new Response(JSON.stringify(obj), { status: s, headers: H });
+    if (o && !ALLOW.includes(o)) return J({ status: "forbidden", msg: "此服務僅供本站使用" }, 403);      // 防盜用:別的網站不能用
+    if (url.pathname != "/" && !url.pathname.startsWith("/ptt/") && await over(env.RL, req)) return J({ status: "busy", msg: "請求太頻繁" }, 429);   // PTT 上傳有金鑰,不計次
     if (!env.GH_TOKEN) return J({ status: "no-token", msg: "Worker 尚未設定 GH_TOKEN" }, 503);
     try {
       if (url.pathname == "/status") return J({ status: "ok", run: await latest(env) });
       if (url.pathname == "/watchdog") return J(await watchdog(env));
       if (url.pathname.startsWith("/ptt/")) return await pttRoute(req, env, url, H);
       if (url.pathname == "/dispatch" && req.method == "POST") {
-        if (o && !ALLOW.includes(o)) return J({ status: "forbidden" }, 403);
+        if (!ALLOW.includes(o)) return J({ status: "forbidden" }, 403);
         const run = await latest(env);
         if (run && run.status != "completed") return J({ status: "running", run });
         if (run && Date.now() - Date.parse(run.created) < 10 * 60e3) return J({ status: "recent", run });

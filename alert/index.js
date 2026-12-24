@@ -14,6 +14,7 @@ const DEF = {drop: 2, win: 15, pct: -5, lim: -8, sell: 3, up: true, brief: true,
 
 const cors = req => { const o = req.headers.get("Origin") || ""; return {"Access-Control-Allow-Origin": ORIGINS.includes(o) ? o : ORIGINS[0], "Access-Control-Allow-Methods": "GET,POST,OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Vary": "Origin"}; };
 const J = (req, d, s = 200) => new Response(JSON.stringify(d), {status: s, headers: {"Content-Type": "application/json; charset=utf-8", ...cors(req)}});
+const over = async (rl, req) => { try { return !!rl && !(await rl.limit({key: req.headers.get("CF-Connecting-IP") || "?"})).success; } catch (e) { return false; } };   // 防盜用:超過每分鐘次數;計數器故障時放行
 const tpe = () => { const d = new Date(Date.now() + 8 * 3600e3); return {day: d.toISOString().slice(0, 10), m: d.getUTCHours() * 60 + d.getUTCMinutes(), wd: d.getUTCDay(), hm: d.toISOString().slice(11, 19)}; };
 const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const b64uStr = s => b64u(new TextEncoder().encode(s));
@@ -784,6 +785,11 @@ export default {
   async fetch(req, env){
     const u = new URL(req.url), p = u.pathname;
     if (req.method == "OPTIONS") return new Response(null, {headers: cors(req)});
+    if (p != "/" && p != "/pending") {              // 防盜用(/pending 是手機收推播用,不設限):別的網站不能用;寫入一定要從本站;沒帶來源的 GET 留給每週巡檢
+      const o = req.headers.get("Origin") || "";
+      if (o ? !ORIGINS.includes(o) : req.method != "GET") return J(req, {error: "此服務僅供本站使用"}, 403);
+      if (await over(env.RL, req)) return J(req, {error: "請求太頻繁，請稍後再試"}, 429);
+    }
     try {
       if (p == "/vapid") return J(req, {key: env.VAPID_PUBLIC});
       if (p == "/sub" && req.method == "POST") {

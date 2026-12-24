@@ -12,3 +12,9 @@ crons = ["40 7,10,13,14,15 * * MON-FRI", "30 23 * * SUN-THU"]
 [[kv_namespaces]]
 binding = "PTTKV"
 id = "25ea48002ce84ea98d00e4083c6ba8bd"
+
+# 防盜用:同一個 IP 每分鐘次數上限(每個 Cloudflare 機房各自計算,為概略值)
+[[ratelimits]]
+name = "RL"
+namespace_id = "7803"
+simple = { limit = 60, period = 60 }

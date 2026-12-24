@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.23.6">
+<meta name="app-version" content="v2026.12.24.1">
+<meta name="copyright" content="© 莊政遠 版權所有，未經授權請勿轉載、重製或作商業使用">
+<script>/* 防盜用:① 網站被整份複製到別的網址 ② 被別人的網頁用框架嵌入 → 不顯示內容,只給官方網址(本機開檔與 localhost 測試不受影響) */
+(function(){
+  var H = location.hostname, U = "https://yuan780903-cpu.github.io/tw-etf-dividend/", fr = false;
+  try { fr = window.top !== window.self && window.top.location.host !== location.host; } catch (e) { fr = true; }
+  if (/^(yuan780903-cpu\.github\.io|localhost|127\.0\.0\.1|)$/.test(H) && !fr) return;
+  window.BFY_BLOCK = 1;
+  document.documentElement.innerHTML = '<body style="margin:0;font:18px/1.8 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;background:#f3f5fa;color:#141a2e;text-align:center"><div style="padding:24px"><h1 style="font-size:24px">這不是官方網站</h1><p>巴菲遠不負責任財富系統僅在官方網址提供服務。</p><p><a target="_top" rel="noopener" href="' + U + '" style="color:#1A3596;font-weight:700">前往官方網站</a></p></div></body>';
+  window.stop && window.stop();
+  throw new Error("非官方網址");
+})();</script>
 <meta name="theme-color" content="#F1F5FF">
 <title>巴菲遠不負責任財富系統｜ETF 配息・專家選股・大盤儀表板</title>
 <meta name="description" content="全台 ETF 配息日曆與每月領息試算、巴菲特選股 Top 50 與正常股價區間、大盤恐慌度與籌碼儀表板、退休規劃，每天收盤後自動更新。">
@@ -530,7 +541,7 @@ td.r,th.r{text-align:right}
 .dtab tr.ab td{background:rgba(239,68,68,.06)}
 .dtab tr.ab td.d{background:color-mix(in srgb,#ef4444 12%,var(--panel))}
 .dtab tr.sep td{border-top:3px solid #ef4444}
-.dtab td.red{color:#dc2626;font-weight:800}.dtab td.amb{color:#d97706;font-weight:800}
+.dtab td.red{color:#dc2626;font-weight:800}.dtab td.amb{color:#b45309;font-weight:800}:root[data-theme="dark"] .dtab td.amb{color:#f59e0b}
 .dtab td.pos{color:var(--up)}.dtab td.neg{color:var(--down)}
 .dctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .dctl input[type=date]{border:1px solid var(--line);background:var(--field);border-radius:10px;padding:8px;font-family:inherit}
@@ -1849,7 +1860,7 @@ button{-webkit-tap-highlight-color:transparent}
 .clk .mkc-k{font-size:11px;opacity:.75;margin-top:2px}.clk .mkc-d{font-weight:800;font-size:13px}
 .clk .mkc-t{font:800 22px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em}.clk .mkc-c{font-size:10.5px;opacity:.75}
 .clk .mkc.on{border-color:#22c55e;box-shadow:0 0 0 1px #22c55e inset}
-.clk .mkc.ext{border-color:#F59E0B}.clk .mkc.ext .mkc-h i{background:#F59E0B;box-shadow:0 0 8px #F59E0B}.clk .mkc.ext .mkc-s{background:#F59E0B;color:#fff}
+.clk .mkc.ext{border-color:#F59E0B}.clk .mkc.ext .mkc-h i{background:#F59E0B;box-shadow:0 0 8px #F59E0B}.clk .mkc.ext .mkc-s{background:#F59E0B;color:#2a1800}
 :root:not([data-theme="dark"]) .clk .mkc{background:#fff;border-color:#E3E8F2;color:#14213D;box-shadow:0 8px 20px -14px rgba(20,33,61,.35)}
 :root:not([data-theme="dark"]) .clk .mkc.on{border-color:#22c55e}:root:not([data-theme="dark"]) .clk .mkc.ext{border-color:#F59E0B}
 .hacts .btn-th{width:40px!important;height:40px!important;align-self:center;padding:0;font-size:16px;border-radius:12px}
@@ -2135,7 +2146,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.23.6</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.24.1</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2264,7 +2275,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.23.6</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.24.1</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -4953,7 +4964,7 @@ const MEMAPI = "https://etf-member.yuan780903.workers.dev";
 const LS = {g: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, s: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }};
 const DEV = LS.g("bfy_dev") || (() => { const d = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); LS.s("bfy_dev", d); return d; })();
 let MEM = (() => { try { return JSON.parse(LS.g("bfy_mem") || "null"); } catch (e) { return null; } })(), MCFG = null, MDISC = null;
-const isPaid = () => !!(MEM && MEM.until > Date.now());
+const isPaid = () => !!(MEM && MEM.code && MEM.until > Date.now());
 const mdate = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
 function memBadge(){
   if (typeof SYNC != "undefined" && !SYNC.on && !SYNC.busy && typeof isPaid == "function" && isPaid()) setTimeout(syncPull, 800);

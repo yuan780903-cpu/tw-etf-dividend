@@ -18,3 +18,9 @@ VAPID_PUBLIC = "BBHDQ5nJ47ju8R7qaXR2s3umhhuDiaC3XjywFim3XLESAL-V7dopeit9QLqICDQK
 binding = "DB"
 database_name = "etf-alert"
 database_id = "fa9ae0c0-16c2-4b55-847d-ee343ca20ad8"
+
+# 防盜用:同一個 IP 每分鐘次數上限(每個 Cloudflare 機房各自計算,為概略值)
+[[ratelimits]]
+name = "RL"
+namespace_id = "7802"
+simple = { limit = 120, period = 60 }

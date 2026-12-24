@@ -7,3 +7,14 @@ workers_dev = true
 binding = "DB"
 database_name = "etf-member"
 database_id = "e55792b4-c208-4aa2-ab05-37d7691a15e4"
+
+# 防盜用:同一個 IP 每分鐘次數上限(每個 Cloudflare 機房各自計算,為概略值)
+[[ratelimits]]
+name = "RL"
+namespace_id = "7804"
+simple = { limit = 120, period = 60 }
+
+[[ratelimits]]
+name = "RLKEY"
+namespace_id = "7805"
+simple = { limit = 12, period = 60 }

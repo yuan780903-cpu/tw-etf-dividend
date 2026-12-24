@@ -261,6 +261,27 @@ def check_config_sources():
         except Exception as e: bad.append(f"{nm}（{str(e)[:40]}）")
     add(g, "外部資料來源", "warn" if bad else "ok", ("抓不到：" + "、".join(bad)) if bad else "證交所、FRED、Yahoo 報價、Yahoo 台指期都正常")
 
+# ---------------- 6. 防盜用限制 ----------------
+def check_guard():
+    """自己的網站要能用、別人的網站要被擋(403);任一項不對就提醒"""
+    me, other = "https://yuan780903-cpu.github.io", "https://example.org"
+    T = [("https://crm-proxy.yuan780903.workers.dev/?url=https%3A%2F%2Fmis.twse.com.tw%2Fstock%2Fdata%2Fall_etf.txt", "資料代理"), (ALERT + "/briefs", "推播"), (UPD + "/status", "一鍵更新"), ("https://etf-member.yuan780903.workers.dev/cfg", "會員")]
+    def code(u, o):
+        c = 0
+        for k in range(3):                                 # 偶發連線失敗重試,不誤報
+            try: c = get(u, 30, headers={"Origin": o}, raw=True)[0]
+            except urllib.error.HTTPError as e: c = e.code
+            except Exception: c = 0
+            if c in (200, 403): break
+            time.sleep(4)
+        return c
+    bad = []
+    for u, n in T:
+        a, b = code(u, me), code(u, other)
+        if a != 200: bad.append(f"{n}：本站使用回 {a}")
+        if b != 403: bad.append(f"{n}：別的網站沒被擋（{b}）")
+    add("防盜用", "雲端程式使用限制", "warn" if bad else "ok", "；".join(bad) if bad else "資料代理、推播、一鍵更新、會員都只有本站能用", "需要人工：重新部署 proxy／alert／worker／member" if bad else "")
+
 # ---------------- 輸出 ----------------
 def commit(paths, msg):
     if DRY: return
@@ -274,7 +295,7 @@ def commit(paths, msg):
 
 def main():
     ver = None
-    for f in (check_site, check_data, check_alert, check_updater, check_config_sources):
+    for f in (check_site, check_data, check_alert, check_updater, check_config_sources, check_guard):
         try:
             r = f()
             if f is check_site: ver = r

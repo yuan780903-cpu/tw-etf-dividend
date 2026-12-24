@@ -2,3 +2,10 @@ name = "crm-proxy"
 main = "index.js"
 compatibility_date = "2024-11-01"
 workers_dev = true
+preview_urls = false      # 不開預覽網址,避免有人繞過限制用到舊版本
+
+# 防盜用:同一個 IP 每分鐘次數上限(每個 Cloudflare 機房各自計算,為概略值)
+[[ratelimits]]
+name = "RL"
+namespace_id = "7801"
+simple = { limit = 300, period = 60 }

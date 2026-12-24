@@ -10,6 +10,7 @@ const tpe = t => new Date(t + 8 * 36e5).toISOString().slice(0, 10);   // 台北�
 
 function cors(req){ const o = req.headers.get("Origin") || ""; return {"Access-Control-Allow-Origin": ORIGINS.includes(o) ? o : ORIGINS[0], "Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Vary": "Origin"}; }
 const J = (req, o, s = 200) => new Response(JSON.stringify(o), {status: s, headers: {"Content-Type": "application/json; charset=utf-8", ...cors(req)}});
+const over = async (rl, req) => { try { return !!rl && !(await rl.limit({key: req.headers.get("CF-Connecting-IP") || "?"})).success; } catch (e) { return false; } };   // 防盜用:超過每分鐘次數;計數器故障時放行
 const rnd = n => { const r = crypto.getRandomValues(new Uint32Array(n)); let c = ""; for (let i = 0; i < n; i++) c += AB[r[i] % AB.length]; return c; };
 const norm = c => String(c || "").trim().toUpperCase().replace(/\s+/g, "");
 async function getCfg(env){
@@ -32,6 +33,10 @@ export default {
   async fetch(req, env){
     if (req.method == "OPTIONS") return new Response(null, {headers: cors(req)});
     const url = new URL(req.url), p = url.pathname, now = Date.now();
+    if (p != "/") {                                           // 防盜用:只收自己網站的請求;登入、輸入代碼、後台另外限制次數(防猜密碼)
+      if (!ORIGINS.includes(req.headers.get("Origin") || "")) return J(req, {ok: false, reason: "此服務僅供本站使用"}, 403);
+      if (await over(env.RL, req) || ((p == "/login" || p == "/redeem") && await over(env.RLKEY, req))) return J(req, {ok: false, reason: "操作太頻繁，請 1 分鐘後再試"}, 429);
+    }
     const body = req.method == "POST" ? await req.json().catch(() => ({})) : {};
     try {
       /* ---------- 公開 ---------- */
