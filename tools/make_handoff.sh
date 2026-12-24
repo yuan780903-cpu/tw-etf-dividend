@@ -61,7 +61,7 @@ for f in index.html sw.js manifest.webmanifest logo.svg og.jpg favicon-32.png ap
 # ---- 04 雲端 Workers ----
 W="$S/04_雲端Workers程式"; mkdir -p "$W"
 cp -R worker "$W/1_etf-update_一鍵更新觸發"; cp -R alert "$W/2_etf-alert_盤中推播"
-cp -R member "$W/3_etf-member_會員登入後台"; cp -R proxy "$W/4_crm-proxy_報價代理"
+cp -R member "$W/3_etf-member_會員登入後台"; cp -R proxy "$W/4_crm-proxy_報價代理"; cp -R dataserver "$W/5_etf-data_會員資料服務"; rm -rf "$W/5_etf-data_會員資料服務/.wrangler"
 find "$W" -name .wrangler -prune -exec rm -rf {} + 2>/dev/null
 
 # ---- 05 資料更新腳本 ----
