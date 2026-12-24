@@ -1,0 +1,8 @@
+raw
+*_raw.json
+raw_*.json
+div_stamps.json
+fund/fundamentals.json
+*.tmp
+*_log.txt
+.assetsignore

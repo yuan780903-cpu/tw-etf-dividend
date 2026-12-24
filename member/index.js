@@ -20,6 +20,13 @@ async function getCfg(env){
 }
 const normU = u => String(u || "").trim().toLowerCase().replace(/\s+/g, "");
 const B64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+/* 資料通行證:登入有效才發,12 小時(或會員到期)失效;etf-data 用同一把 DATA_KEY 驗簽章 */
+async function pass(env, code, until, now){
+  if (!env.DATA_KEY || !until || until <= now) return {};
+  const u8 = s => new TextEncoder().encode(s), b = x => B64(x).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const x = Math.floor(Math.min(until, now + 12 * 36e5) / 1000), m = x + "." + b(u8(code)), k = await crypto.subtle.importKey("raw", u8(env.DATA_KEY), {name: "HMAC", hash: "SHA-256"}, false, ["sign"]);
+  return {tk: m + "." + b(await crypto.subtle.sign("HMAC", k, u8(m))), tkx: x * 1000};
+}
 async function hashPw(pw, salt){                              // PBKDF2-SHA256(輕量迭代,避免超過免費版 CPU 限制)
   salt = salt || B64(crypto.getRandomValues(new Uint8Array(16)));
   const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
@@ -64,7 +71,7 @@ export default {
         }
         let until = r.until;
         if (!r.activated) { until = now + r.days * DAYMS; await env.DB.prepare("UPDATE codes SET activated=?, until=? WHERE code=?").bind(now, until, code).run(); }
-        return J(req, {ok: true, kind: "pass", code, plan: r.plan, until});
+        return J(req, {ok: true, kind: "pass", code, plan: r.plan, until, ...await pass(env, code, until, now)});
       }
 
       if (p == "/login" && req.method == "POST") {            // 會員帳號密碼登入
@@ -87,7 +94,7 @@ export default {
         let until = r.until;
         if (!r.activated) { until = now + r.days * DAYMS; await env.DB.prepare("UPDATE codes SET activated=?, until=? WHERE code=?").bind(now, until, user).run(); }
         await env.DB.prepare("UPDATE codes SET fails=0 WHERE code=?").bind(user).run();
-        return J(req, {ok: true, kind: "acct", code: user, plan: r.plan, until, note: r.note || ""});
+        return J(req, {ok: true, kind: "acct", code: user, plan: r.plan, until, note: r.note || "", ...await pass(env, user, until, now)});
       }
 
       if (p == "/check") {                                    // 已開通裝置定期驗證
@@ -98,7 +105,7 @@ export default {
         const d = await env.DB.prepare("SELECT dev FROM devices WHERE code=? AND dev=?").bind(code, dev).first();
         if (!d) return J(req, {ok: true, paid: false, reason: "device"});
         await env.DB.prepare("UPDATE devices SET last=? WHERE code=? AND dev=?").bind(now, code, dev).run();
-        return J(req, {ok: true, paid: !!r.until && now < r.until, plan: r.plan, until: r.until});
+        return J(req, {ok: true, paid: !!r.until && now < r.until, plan: r.plan, until: r.until, ...await pass(env, code, r.until, now)});
       }
 
       if ((p == "/sync/get" || p == "/sync/put") && req.method == "POST") {   // 多裝置同步:自選股、持股、雷達、交易紀錄(只有已登入的裝置能讀寫自己的資料)

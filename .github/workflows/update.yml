@@ -62,3 +62,31 @@ jobs:
             sleep 10
           done
           exit 1
+      # ---- 會員資料私有化第一階段(2026-12-24):公開資料照常更新,同時送一份到會員資料服務與私有庫;沒設金鑰就跳過,失敗也不影響原本的更新 ----
+      - name: 部署會員資料服務（etf-data）
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "尚未設定 CLOUDFLARE_API_TOKEN，略過"; exit 0; }
+          cd dataserver && npx -y wrangler@4 deploy
+      - name: 同步到私有庫（tw-etf-private）
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          PRIV_TOKEN: ${{ secrets.PRIV_REPO_TOKEN }}
+        run: |
+          [ -n "$PRIV_TOKEN" ] || { echo "尚未設定 PRIV_REPO_TOKEN，略過"; exit 0; }
+          git clone -q --depth 1 "https://x-access-token:${PRIV_TOKEN}@github.com/yuan780903-cpu/tw-etf-private.git" /tmp/priv
+          rsync -a --delete --exclude 'breadth/raw' --exclude 'fundamentals.json' --exclude '*_log.txt' data/ /tmp/priv/data/
+          rsync -a --delete --exclude '__pycache__' scripts/ /tmp/priv/scripts/
+          rsync -a --exclude '.wrangler' dataserver/ /tmp/priv/dataserver/
+          cd /tmp/priv
+          git config user.name "etf-bot"; git config user.email "etf-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "私有庫沒有變動"; exit 0; }
+          git commit -q -m "資料同步 $(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')" && git push -q

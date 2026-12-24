@@ -1,0 +1,13 @@
+name = "etf-data"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false      # 不開預覽網址,避免繞過
+
+# 會員資料:每次雲端更新後部署一次,只會上傳有變動的檔案;秘密 DATA_KEY 要和 etf-member 相同
+[assets]
+directory = "../data"
+binding = "ASSETS"
+run_worker_first = true
+html_handling = "none"
+not_found_handling = "none"

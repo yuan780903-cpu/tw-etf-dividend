@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.24.1">
+<meta name="app-version" content="v2026.12.24.2">
 <meta name="copyright" content="© 莊政遠 版權所有，未經授權請勿轉載、重製或作商業使用">
 <script>/* 防盜用:① 網站被整份複製到別的網址 ② 被別人的網頁用框架嵌入 → 不顯示內容,只給官方網址(本機開檔與 localhost 測試不受影響) */
 (function(){
@@ -2146,7 +2146,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.24.1</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.24.2</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2275,7 +2275,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.24.1</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.24.2</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -2331,9 +2331,29 @@ function load(){ try{ return JSON.parse(localStorage.getItem("etf_pf")) || [{id:
 function save(){ try{ localStorage.setItem("etf_pf", JSON.stringify(PF)) }catch(e){} }
 
 /* 讀網站資料:①沒更新就不重新下載(no-cache＝每次都向伺服器確認,沒變只回 304) ②網路斷線或伺服器忙時自動重試 3 次;404 不重試 */
+/* 會員資料服務(私有化第一階段):DSRV.on=true 時改向 etf-data 帶「通行證」讀資料;通行證登入/驗證時由 etf-member 發,12 小時有效,快到期自動換新
+   DSRV.pub=true(並行期):資料服務連不上時退回公開資料;公開資料移除後改成 false。測試用:localStorage bfy_dsrv="1" 只在這台裝置啟用 */
+const DSRV = {url: "https://etf-data.yuan780903.workers.dev/", on: false, pub: true, p: null};
+const dsOn = () => { try { return DSRV.on || localStorage.getItem("bfy_dsrv") == "1"; } catch (e) { return DSRV.on; } };
+const dsSave = r => { try { r && r.tk ? localStorage.setItem("bfy_tk", JSON.stringify({t: r.tk, x: r.tkx})) : localStorage.removeItem("bfy_tk"); } catch (e) {} };
+function dsMem(){ try { const m = JSON.parse(localStorage.getItem("bfy_mem") || "null"); return m && m.code && m.until > Date.now() ? m : null; } catch (e) { return null; } }
+async function dsTok(force){                // 拿通行證;同時很多檔要讀時只換一次
+  if (!force) { try { const k = JSON.parse(localStorage.getItem("bfy_tk") || "null"); if (k && k.x - Date.now() > 10 * 60e3) return k.t; } catch (e) {} }
+  if (!DSRV.p) DSRV.p = (async () => { const m = dsMem(); if (!m) return null;
+    const r = await fetch(`https://etf-member.yuan780903.workers.dev/check?code=${encodeURIComponent(m.code)}&dev=${encodeURIComponent(localStorage.getItem("bfy_dev") || "")}`).then(r => r.json()); if (!r.ok) throw new Error("member"); dsSave(r); return r.tk || null; })().finally(() => setTimeout(() => { DSRV.p = null; }, 3000));
+  return DSRV.p;
+}
+async function dsGet(url){                  // 回傳 Response;null=改讀公開資料
+  if (!dsMem()) return new Promise(() => {});          // 沒登入:畫面是登入頁,不讀資料(登入後會重新載入)
+  const get = t => fetch(DSRV.url + url.slice(5), {cache: "no-cache", headers: {Authorization: "Bearer " + t}, signal: AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined});
+  try { let t = await dsTok(), r = t && await get(t);
+    if (r && r.status == 401) { t = await dsTok(true); r = t && await get(t); }
+    if (r && (r.ok || r.status == 404)) return r; throw new Error("資料服務 " + (r ? r.status : "沒有通行證"));
+  } catch (e) { if (DSRV.pub) { console.warn("改讀公開資料", url, e.message); return null; } throw e; }
+}
 async function dfetch(url){
   for (let i = 0; ; i++) {
-    try { const r = await fetch(url, {cache: "no-cache", signal: AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined});
+    try { const r = (dsOn() && url.startsWith("data/") && await dsGet(url)) || await fetch(url, {cache: "no-cache", signal: AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined});
       if (r.ok) { const v = JSON.parse(await r.text()); return {ok: true, status: 200, json: async () => v}; }
       if (r.status == 404) return {ok: false, status: 404, json: async () => { throw Object.assign(new Error("404"), {status: 404}); }};
       throw new Error("HTTP " + r.status);
@@ -4978,7 +4998,7 @@ async function memCheck(){
   try {
     const r = await fetch(`${MEMAPI}/check?code=${encodeURIComponent(MEM.code)}&dev=${DEV}`).then(r => r.json());
     const was = isPaid();
-    if (r.ok) { MEM.until = r.paid ? r.until : 0; MEM.plan = r.plan || MEM.plan; if (!r.paid && r.reason) MEM.reason = r.reason; LS.s("bfy_mem", JSON.stringify(MEM)); }
+    if (r.ok) { dsSave(r); MEM.until = r.paid ? r.until : 0; MEM.plan = r.plan || MEM.plan; if (!r.paid && r.reason) MEM.reason = r.reason; LS.s("bfy_mem", JSON.stringify(MEM)); }
     if (was != isPaid()) location.reload();
   } catch (e) {}                                                 // 離線就沿用上次結果
   memBadge();
@@ -5053,7 +5073,7 @@ async function lgShow(){
     try {
       const r = await fetch(MEMAPI + "/login", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({user, pw, dev: DEV})}).then(r => r.json());
       if (!r.ok) { $("#lgMsg").innerHTML = `<span class="er">❌ ${esc(r.reason)}</span>`; $("#lgGo").disabled = false; return; }
-      MEM = {code: r.code, plan: r.plan, until: r.until}; LS.s("bfy_mem", JSON.stringify(MEM));
+      MEM = {code: r.code, plan: r.plan, until: r.until}; LS.s("bfy_mem", JSON.stringify(MEM)); dsSave(r);
       $("#lgMsg").innerHTML = `<span class="ok">✅ 歡迎回來！會員到 ${mdate(r.until)}</span>`; setTimeout(() => location.reload(), 900);
     } catch (e) { $("#lgMsg").textContent = "連線失敗，請稍後再試"; $("#lgGo").disabled = false; }
   };
@@ -5071,7 +5091,7 @@ async function memRedeem(){
     if (!r.ok) { $("#memMsg").innerHTML = `<span style="color:var(--up)">❌ ${r.reason}</span>`; return; }
     if (r.kind == "disc") { MDISC = {code: r.code, amount: r.amount}; toast(`🎉 折扣碼已套用，每個方案折 ${r.amount} 元`, 2500);
       if ($("#lgOv").classList.contains("on")) { $("#lgPlan").innerHTML = planHTML(); bindPlan(); } else memOpen(); return; }
-    MEM = {code: r.code, plan: r.plan, until: r.until}; LS.s("bfy_mem", JSON.stringify(MEM));
+    MEM = {code: r.code, plan: r.plan, until: r.until}; LS.s("bfy_mem", JSON.stringify(MEM)); dsSave(r);
     $("#memMsg").innerHTML = `<span style="color:var(--down)">✅ 開通成功！${r.plan}會員到 ${mdate(r.until)}，畫面即將重新整理…</span>`;
     setTimeout(() => location.reload(), 1400);
   } catch (e) { $("#memMsg").textContent = "連線失敗，請稍後再試"; }
@@ -5080,7 +5100,7 @@ function memCopy(n, v){
   const t = `${(MCFG.contact || {}).name || "巴菲遠"}你好，我想開通【${n}】${v} 元${MDISC ? `（折扣碼 ${MDISC.code}）` : ""}，付款後請給我通關碼，謝謝！`;
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("📋 已複製開通訊息，貼給巴菲遠就可以了", 2500), () => prompt("請複製以下訊息：", t));
 }
-function memLogout(){ if (!confirm("確定這台裝置登出會員？通關碼仍可重新輸入（裝置數會沿用）。")) return; LS.s("bfy_mem", null); location.reload(); }
+function memLogout(){ if (!confirm("確定這台裝置登出會員？通關碼仍可重新輸入（裝置數會沿用）。")) return; LS.s("bfy_mem", null); dsSave(null); location.reload(); }
 document.addEventListener("click", e => { if (e.target.id == "memOv") memClose(); });
 
 /* ---------- 🛠️ 隱藏後台(連點 logo 7 下):價格、折扣碼、發通關碼、會員、統計 ---------- */
