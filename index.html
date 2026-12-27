@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="v2026.12.24.2">
+<meta name="app-version" content="v2026.12.27.1">
 <meta name="copyright" content="© 莊政遠 版權所有，未經授權請勿轉載、重製或作商業使用">
 <script>/* 防盜用:① 網站被整份複製到別的網址 ② 被別人的網頁用框架嵌入 → 不顯示內容,只給官方網址(本機開檔與 localhost 測試不受影響) */
 (function(){
@@ -1476,7 +1476,7 @@ button{-webkit-tap-highlight-color:transparent}
 .rk-tb td.rk-w{white-space:normal;min-width:170px;font-size:12.5px}.rk-box.bad{border-left:5px solid #CF3A3A}.rk-ok{color:#1A8F57;font-weight:800}.rk-dp{font-size:13.5px;font-weight:700;color:#CF3A3A}.rk-tags{margin:4px 0}
 /* ===== 版本號 ===== */
 .brand p .app-ver{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.02em;border:1px solid currentColor;border-radius:6px;padding:0 5px;margin-right:6px;opacity:.85;vertical-align:1px}
-.ft-ver{font-size:12px;color:var(--sub);margin-top:2px}.ft-ver .app-ver{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.app-ver{cursor:pointer}#verBar small{display:block}.ft-ver{font-size:12px;color:var(--sub);margin-top:2px}.ft-ver .app-ver{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 /* ===== 二代健保開關 ===== */
 .nhi-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;opacity:.95}
 .nhi-t{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 10px 2px 6px;cursor:pointer;font-weight:700;font-size:12.5px;user-select:none}
@@ -2146,7 +2146,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="top">
     <div class="brand"><img class="logo" src="logo.svg" alt="柴犬博士" width="64" height="64" onclick="admTapLogo()">
       <div><h1><span class="bm">巴菲遠</span>不負責任財富系統</h1>
-      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.24.2</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
+      <p><span class="app-ver" title="網站版本（年.月.日.當天第幾版）">v2026.12.27.1</span>ETF 配息・專家選股・全球大盤・股利・退休規劃，一站看懂</p></div>
     </div>
     <div class="clk" id="clk" aria-live="off"></div>
     <div class="hacts">
@@ -2275,7 +2275,7 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 
 <footer><div class="hp-row"><button id="hpBtn" class="hp-btn" hidden>🩺 資料健康</button><button id="ipBtn" class="hp-btn" hidden>🛡️ 每週巡檢</button></div>
-  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.24.2</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
+  <div class="ft-brand"><div class="ft-logo"><img src="logo.svg" alt="" width="34" height="34">巴菲遠不負責任財富系統</div><div class="cp">© <span id="cpY">2026</span> 莊政遠 版權所有</div><div class="ft-ver">網站版本 <span class="app-ver">v2026.12.27.1</span></div><small>未經授權請勿轉載、重製或作商業使用。</small></div>
   <div class="ft-nav"><b>功能</b><a href="#mkt">📉 大盤儀表板</a><a href="#macro">🛢️ 總經指標</a><a href="#etf">📊 ETF 總覽</a><a href="#vp">🧠 專家選股</a><a href="#calc">💰 我的配息試算</a><a href="#plan">🎯 退休規劃</a><a href="#learn">📚 投資教學</a></div>
   <div class="ft-src"><b>資料來源</b><span>臺灣證券交易所、證券櫃檯買賣中心、臺灣期貨交易所、公開資訊觀測站、FinMind、Yahoo Finance、MoneyDJ。每個交易日收盤後自動更新。</span>
     <span class="ft-disc">本站內容為公開資料整理與統計推估，僅供參考，不構成任何投資建議；配息以各投信公告為準。</span></div>
@@ -8553,16 +8553,26 @@ try { console.info("巴菲遠不負責任財富系統 " + APP_VER); } catch (e) 
 /* ================= 🆕 新版本提醒:網站改版後,還開著舊版的人會看到提示,按一下就更新(version.json 由 tools/stamp_version.sh 產生) ================= */
 const verNew = (a, b) => { const x = String(a).match(/\d+/g) || [], y = String(b).match(/\d+/g) || []; for (let i = 0; i < 4; i++) { const d = (+x[i] || 0) - (+y[i] || 0); if (d) return d > 0; } return false; };   // a 比 b 新
 let VERHOLD = 0, VERT = 0, VERW = 0;
+async function verGet(){ const d = await fetch("version.json", {cache: "no-store"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); return {v: d.v || "", n: d.n || ""}; }
 async function verCheck(){
   if (document.hidden || Date.now() < VERHOLD || Date.now() - VERT < 60e3 || $("#verBar")) return; if (document.querySelector(".mf-pop") && !document.body.classList.contains("need-login") && VERW++ < 4) return void setTimeout(verCheck, 15e3); VERT = Date.now(); VERW = 0;   // 總經快訊卡還開著先讓它,最多等 1 分鐘
-  let v = ""; try { v = (await fetch("version.json", {cache: "no-store"}).then(r => r.ok ? r.json() : {})).v || ""; } catch (e) { return; }
-  if (!APP_VER || !v || !verNew(v, APP_VER) || $("#verBar")) return;
+  let d; try { d = await verGet(); } catch (e) { return; }
+  if (APP_VER && d.v && verNew(d.v, APP_VER)) verBar(d);
+}
+function verBar(d){                          // d.n=這次更新內容(tools/更新內容.txt),沒寫就用通用說明
+  if ($("#verBar")) return;
   const el = document.createElement("div"); el.id = "verBar"; el.setAttribute("role", "status");
-  el.innerHTML = `<span><b>🆕 網站有新版本</b><small>${esc(v)}，更新後才會看到最新功能</small></span><button type="button" data-k="go">立即更新</button><button type="button" data-k="no">稍後</button>`;
+  el.innerHTML = `<span><b>🆕 網站有新版本</b><small>${esc(APP_VER)} → ${esc(d.v)}</small><small>${esc(d.n ? "這次更新：" + d.n : "更新後才會看到最新功能")}</small></span><button type="button" data-k="go">立即更新</button><button type="button" data-k="no">稍後</button>`;
   el.onclick = async e => { const k = e.target.dataset.k; if (k == "no") { VERHOLD = Date.now() + 30 * 60e3; el.remove(); }
-    if (k == "go") { e.target.disabled = true; e.target.textContent = "更新中…"; try { await fetch(location.pathname + location.search, {cache: "reload"}); } catch (x) {} location.reload(); } };
+    if (k == "go") { e.target.disabled = true; e.target.textContent = "更新中…"; try { sessionStorage.setItem("bfy_upd", APP_VER); } catch (x) {} try { await fetch(location.pathname + location.search, {cache: "reload"}); } catch (x) {} location.reload(); } };
   document.body.appendChild(el);
 }
+async function verAsk(){                     // 點版本號:自己檢查有沒有新版
+  if ($("#verBar")) return; let d; try { d = await verGet(); } catch (e) { return toast("暫時檢查不到，請確認網路後再試", 2500); }
+  if (APP_VER && d.v && verNew(d.v, APP_VER)) { VERHOLD = 0; verBar(d); } else toast(`✅ 已是最新版本 ${APP_VER}`, 2500);
+}
+document.querySelectorAll(".app-ver").forEach(x => { x.setAttribute("role", "button"); x.tabIndex = 0; x.title = "點一下檢查有沒有新版本"; x.onclick = verAsk; x.onkeydown = e => { if (e.key == "Enter" || e.key == " ") { e.preventDefault(); verAsk(); } }; });
+try { const o = sessionStorage.getItem("bfy_upd"); if (o) { sessionStorage.removeItem("bfy_upd"); setTimeout(() => toast(verNew(APP_VER, o) ? `✅ 已更新到 ${APP_VER}` : "新版還在送達中，請過幾分鐘再按一次更新", 4000), 1500); } } catch (e) {}
 setTimeout(verCheck, 5000); setInterval(verCheck, 10 * 60e3); document.addEventListener("visibilitychange", verCheck);
 
 /* ================= 分頁列右邊小字放不下就先藏起來(不要被切一半) ================= */
